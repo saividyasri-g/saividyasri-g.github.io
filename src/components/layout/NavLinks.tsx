@@ -16,19 +16,25 @@ export const navItems: NavItem[] = [
   { label: 'Resume', to: '/Resume-Product-Designer.pdf', external: true },
 ]
 
+/* Per Figma spec: 14px / weight 400 / no tracking / centered inside a 4px×8px pill
+   whose radius stays effectively fully rounded. Hover uses a solid surface-sidebar
+   background (see .nav-link:not(.nav--active):hover in index.css) — no fill-sweep. */
 const linkStyle: React.CSSProperties = {
   position: 'relative',
-  overflow: 'hidden',
   display: 'inline-flex',
   alignItems: 'center',
-  padding: 'var(--space-2) var(--space-4)',
-  borderRadius: 'var(--radius-lg)',
-  fontSize: 'var(--text-base)',
+  justifyContent: 'center',
+  padding: 'var(--space-1) var(--space-2)',
+  borderRadius: 'var(--radius-full)',
+  fontSize: 'var(--text-sm)',
+  fontWeight: 400,
+  lineHeight: 1.2,
+  letterSpacing: 0,
   textDecoration: 'none',
-  transition: 'var(--transition-theme)',
+  transition: 'background var(--duration-hover) var(--ease-standard), var(--transition-theme)',
 }
 
-const baseClass = 'fill-btn fill-btn--subtle nav-link'
+const baseClass = 'nav-link'
 
 export default function NavLinks() {
   return (

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import HoloAvatar from '../components/HoloAvatar'
+import TopBar from '../components/layout/TopBar'
 import Footer from '../components/ui/Footer'
 
 interface LabTile {
@@ -130,7 +131,7 @@ function LabCard({ tile }: { tile: LabTile }) {
         </div>
         <p
           style={{
-            fontSize: 'var(--text-base)',
+            fontSize: 'var(--text-sm)',
             lineHeight: 1.55,
             fontWeight: 400,
             color: 'var(--color-text-title)',
@@ -297,10 +298,11 @@ export default function Lab() {
         transition: 'var(--transition-theme)',
       }}
     >
-      <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: '120px var(--space-12) 88px' }}>
+      <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: 'var(--space-20) var(--space-10) var(--space-20)', background: 'var(--color-surface-main)', transition: 'var(--transition-theme)' }}>
+        <TopBar />
         <h1
           style={{
-            fontSize: 'var(--text-base)',
+            fontSize: 'var(--text-md)',
             lineHeight: 1.4,
             fontWeight: 600,
             letterSpacing: '-0.005em',
@@ -313,7 +315,7 @@ export default function Lab() {
         </h1>
         <p
           style={{
-            fontSize: 'var(--text-base)',
+            fontSize: 'var(--text-sm)',
             lineHeight: 1.55,
             fontWeight: 400,
             color: 'var(--color-text-secondary)',
@@ -324,8 +326,9 @@ export default function Lab() {
           In-progress experiments, agents I've built for myself, and things I make by hand.
         </p>
 
-        {/* Top block — two independent flex columns (not a row-locked grid), so each stack's total height is free to differ. */}
-        <div style={{ display: 'flex', gap: colGap }}>
+        {/* Top block — two independent flex columns (not a row-locked grid), so each stack's total height is free to differ.
+            Both rows collapse to a single stacked column on mobile via .lab-cards-row (see index.css ≤768). */}
+        <div className="lab-cards-row" style={{ display: 'flex', gap: colGap }}>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: colGap }}>
             <LabCard tile={holoTile} />
             <LabCard tile={researchAgentTile} />
@@ -337,7 +340,7 @@ export default function Lab() {
         </div>
 
         {/* Bottom row — comics narrower, painting wider. */}
-        <div style={{ display: 'flex', gap: colGap, marginTop: colGap }}>
+        <div className="lab-cards-row" style={{ display: 'flex', gap: colGap, marginTop: colGap }}>
           <div style={{ flex: '1' }}>
             <LabCard tile={comicsTile} />
           </div>

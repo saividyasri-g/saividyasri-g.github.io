@@ -32,3 +32,7 @@ npm-debug.log*
 # Local archives / cleanup notes
 _quarantine/
 cleanup-inventory/
+
+# Private local-only notes (tracked in a separate private repo)
+notes/
+public/notes/

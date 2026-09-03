@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Card from '../components/ui/Card'
 import HoloAvatar from '../components/HoloAvatar'
+import TopBar from '../components/layout/TopBar'
 import Footer from '../components/ui/Footer'
 
 const toolkit = [
@@ -60,29 +61,24 @@ const values = [
 ]
 
 function SectionHeader({ label }: { label: string }) {
+  /* New small-page-heading treatment: sentence case, 14px, weight 500, title
+     color, no letter-spacing, no border-bottom. Same visual language as the
+     main page h1 but at a smaller scale — reads as a page sub-header. */
   return (
-    <div
+    <h2
       style={{
-        borderBottom: '1px solid var(--color-border-hair)',
-        paddingBottom: '18px',
-        marginBottom: '32px',
+        margin: `0 0 var(--space-6)`,
+        fontFamily: 'var(--font-sans)',
+        fontSize: 'var(--text-sm)',
+        fontWeight: 500,
+        lineHeight: 1.3,
+        letterSpacing: 0,
+        color: 'var(--color-text-title)',
         transition: 'var(--transition-theme)',
       }}
     >
-      <span
-        style={{
-          fontFamily: 'var(--font-sans)',
-          fontSize: 'var(--text-xs)',
-          letterSpacing: '.16em',
-          textTransform: 'uppercase',
-          color: 'var(--color-text-body)',
-          fontWeight: 500,
-          transition: 'var(--transition-theme)',
-        }}
-      >
-        {label}
-      </span>
-    </div>
+      {label}
+    </h2>
   )
 }
 
@@ -217,11 +213,13 @@ export default function About() {
   const [emailCopied, setEmailCopied] = useState(false)
   const [emailHovered, setEmailHovered] = useState(false)
 
+  /* Treat the About bio like the intro description on Home/Lab: 14px, same
+     secondary color and comfortable line-height. */
   const bio: React.CSSProperties = {
-    fontSize: 'var(--text-base)',
-    lineHeight: 1.65,
+    fontSize: 'var(--text-sm)',
+    lineHeight: 1.55,
     color: 'var(--color-text-secondary)',
-    margin: '0 0 18px',
+    margin: '0 0 var(--space-4)',
     transition: 'var(--transition-theme)',
   }
 
@@ -233,100 +231,108 @@ export default function About() {
         transition: 'var(--transition-theme)',
       }}
     >
-      <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: '120px var(--space-12) 88px' }}>
+      <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: 'var(--space-20) var(--space-10) var(--space-20)', background: 'var(--color-surface-main)', transition: 'var(--transition-theme)' }}>
+        <TopBar />
 
-            {/* ── Intro ── */}
-            <section style={{ maxWidth: '660px', marginBottom: '56px' }}>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', flexWrap: 'wrap', marginBottom: 'var(--space-3)' }}>
-                <h1
-                  style={{
-                    fontSize: 'var(--text-base)',
-                    lineHeight: 1.4,
-                    fontWeight: 600,
-                    letterSpacing: '-0.005em',
-                    margin: 0,
-                    color: 'var(--color-text-title)',
-                    transition: 'var(--transition-theme)',
-                  }}
-                >
-                  Hi! I'm Sai
-                </h1>
-                <span
-                  style={{
-                    fontSize: 'var(--text-sm)',
-                    color: 'var(--color-text-secondary)',
-                    transition: 'var(--transition-theme)',
-                  }}
-                >
-                  (/sai/ &mdash; rhymes with &ldquo;hi&rdquo;)
-                </span>
-              </div>
-
-              <p style={bio}>
-                I design end-to-end digital product solutions to be intuitive. Along the way,
-                I like having a good time with the people I build them with.
-                I studied biotechnology &amp; bioinformatics. Before design, I was an analyst in
-                pharmaceutical R&amp;D, where I helped build{' '}
-                <span
-                  style={{
-                    background: 'var(--color-highlight-bg)',
-                    color: 'var(--color-highlight-text)',
-                    padding: '1px 5px',
-                    borderRadius: 'var(--radius-highlight)',
-                    transition: 'var(--transition-theme)',
-                  }}
-                >
-                  seewise
-                </span>{' '}
-                &mdash; a tool to manage and visualise clinical trial data. That was my window into
-                UX &amp; design.
-              </p>
-              <p style={{ ...bio, margin: 0 }}>
-                Outside of work, I enjoy exploring new recipes, watching cooking videos, doodling
-                comics from my childhood, reading, and occasionally painting. I&rsquo;m learning to
-                grow into adulthood while keeping my inner child alive.
-              </p>
-            </section>
-
-            {/* ── Identity card ── */}
-            <section
-              className="about-identity-card"
+            {/* ── Page header — matches the Home/Lab h1 treatment for consistency ── */}
+            <h1
               style={{
-                display: 'grid',
-                gridTemplateColumns: '260px 1fr',
-                border: '1px solid var(--color-border-hair)',
-                borderRadius: 'var(--radius-project-card)',
-                overflow: 'hidden',
-                marginBottom: '56px',
+                fontSize: 'var(--text-md)',
+                lineHeight: 1.4,
+                fontWeight: 600,
+                letterSpacing: '-0.005em',
+                /* Matches Home/Lab header → description spacing (12px). */
+                margin: '0 0 var(--space-3)',
+                color: 'var(--color-text-title)',
                 transition: 'var(--transition-theme)',
               }}
             >
-              {/* Left — hologram avatar */}
-              <div
-                className="about-identity-avatar"
+              Hi, My name is Sai
+            </h1>
+
+            {/* ── Two-column intro: text left, sticky identity card right.
+                20px column gap + 40px row gap (for the ≤768px stacked state). ── */}
+            <div
+              className="about-intro-grid"
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'minmax(0, 1fr) 300px',
+                columnGap: 'var(--space-5)',
+                rowGap: 'var(--space-10)',
+                alignItems: 'start',
+                marginBottom: 'var(--space-16)',
+              }}
+            >
+              {/* Left column — bio */}
+              <section>
+                <p style={bio}>
+                  I design end-to-end digital product solutions to be intuitive. Along the way,
+                  I like having a good time with the people I build them with.
+                  I studied biotechnology &amp; bioinformatics. Before design, I was an analyst in
+                  pharmaceutical R&amp;D, where I helped build{' '}
+                  <span
+                    style={{
+                      background: 'var(--color-highlight-bg)',
+                      color: 'var(--color-highlight-text)',
+                      padding: '1px 5px',
+                      borderRadius: 'var(--radius-highlight)',
+                      transition: 'var(--transition-theme)',
+                    }}
+                  >
+                    seewise
+                  </span>{' '}
+                  &mdash; a tool to manage and visualise clinical trial data. That was my window into
+                  UX &amp; design.
+                </p>
+                <p style={{ ...bio, margin: 0 }}>
+                  Outside of work, I enjoy exploring new recipes, watching cooking videos, doodling
+                  comics from my childhood, reading, and occasionally painting. I&rsquo;m learning to
+                  grow into adulthood while keeping my inner child alive.
+                </p>
+              </section>
+
+              {/* Right column — identity card. Sticky-then-releases: sticks at
+                  top: var(--space-20) (below FloatingNav) while the grid parent is in
+                  view, releases when the grid ends. Card is now vertically stacked
+                  (avatar on top, info below) to fit the 300px right column. */}
+              <section
+                className="about-identity-card"
                 style={{
-                  position: 'relative',
-                  background: 'var(--color-surface-card)',
-                  borderRight: '1px solid var(--color-border-hair)',
+                  position: 'sticky',
+                  top: 'var(--space-20)',
+                  border: '1px solid var(--color-border-hair)',
+                  borderRadius: 'var(--radius-project-card)',
                   overflow: 'hidden',
                   transition: 'var(--transition-theme)',
                 }}
               >
-                <HoloAvatar />
-              </div>
+                {/* Top — hologram avatar (full-width, square) */}
+                <div
+                  className="about-identity-avatar"
+                  style={{
+                    position: 'relative',
+                    aspectRatio: '1 / 1',
+                    background: 'var(--color-surface-card)',
+                    borderBottom: '1px solid var(--color-border-hair)',
+                    overflow: 'hidden',
+                    transition: 'var(--transition-theme)',
+                  }}
+                >
+                  <HoloAvatar />
+                </div>
 
-              {/* Right — name / role / previously / education */}
-              <div
-                style={{
-                  padding: '20px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'flex-start',
-                  gap: '28px',
-                  background: 'var(--color-surface-card)',
-                  transition: 'var(--transition-theme)',
-                }}
-              >
+                {/* Bottom — name / role / education / contacts */}
+                <div
+                  style={{
+                    padding: 'var(--space-5)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'flex-start',
+                    gap: 'var(--space-6)',
+                    background: 'var(--color-surface-card)',
+                    transition: 'var(--transition-theme)',
+                  }}
+                >
                 {/* Name + pronouns */}
                 <div>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', flexWrap: 'wrap' }}>
@@ -504,7 +510,8 @@ export default function About() {
                   ))}
                 </div>
               </div>
-            </section>
+              </section>
+            </div>
 
             {/* ── Toolkit ── */}
             <section style={{ marginBottom: '60px' }}>

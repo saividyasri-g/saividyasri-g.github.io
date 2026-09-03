@@ -10,6 +10,7 @@
   --text-xs: var(--text-xs);
   --text-sm: var(--text-sm);
   --text-base: var(--text-base);
+  --text-md: var(--text-md);
   --text-lg: var(--text-lg);
   --text-xl: var(--text-xl);
   --text-2xl: var(--text-2xl);
@@ -52,7 +53,12 @@ html, body {
   text-rendering: optimizelegibility;
 }
 
-html.has-scrollbar {
+/* Reserve scrollbar space on both sides of every route so centered content
+   stays visually centered regardless of whether a page is tall enough to
+   require a scrollbar. Applied globally — the previous per-route toggle
+   caused TopBar / content to shift horizontally between Home/Lab/About
+   (no reservation) and case-study pages (both-edges reservation). */
+html {
   scrollbar-gutter: stable both-edges;
 }
 
@@ -106,6 +112,34 @@ a { text-decoration: none; }
 
 /* Nav: active link is clearly selected */
 .nav-link.nav--active .fill-btn-label { color: var(--color-text-title); }
+
+/* Nav hover — solid surface-sidebar tint on inactive tabs (per Figma). Active tab
+   stays transparent so the underlying nav pill background reads through. */
+.nav-link:not(.nav--active):hover,
+.nav-link:not(.nav--active):focus-visible {
+  background: var(--color-surface-sidebar);
+}
+
+/* Top-bar logo hover — crossfade between the default logo and the hover-state
+   logo. Both images are stacked with opacity toggled on hover/focus-visible. */
+.top-bar-logo__default,
+.top-bar-logo__hover {
+  transition: opacity var(--duration-hover) var(--ease-standard);
+}
+
+.top-bar-logo__hover {
+  opacity: 0;
+}
+
+.top-bar-logo:hover .top-bar-logo__default,
+.top-bar-logo:focus-visible .top-bar-logo__default {
+  opacity: 0;
+}
+
+.top-bar-logo:hover .top-bar-logo__hover,
+.top-bar-logo:focus-visible .top-bar-logo__hover {
+  opacity: 1;
+}
 
 .fill-btn::before {
   content: "";
@@ -266,7 +300,9 @@ a { text-decoration: none; }
 .fill-btn:hover .arrow-icon--up-right,
 .fill-btn:focus-visible .arrow-icon--up-right,
 .outline-next-project:hover .arrow-icon--up-right,
-.outline-next-project:focus-visible .arrow-icon--up-right {
+.outline-next-project:focus-visible .arrow-icon--up-right,
+.nav-link:hover .arrow-icon--up-right,
+.nav-link:focus-visible .arrow-icon--up-right {
   transform: translate(0.8px, -0.8px);
 }
 
@@ -450,6 +486,18 @@ a { text-decoration: none; }
   flex-shrink: 0;
 }
 
+/* Case study body grid — two columns: main content on the left, Outline
+   sidebar on the right, both inside the 860px layout-content wrapper. The
+   sidebar is a grid sibling of the main content, so its top edge naturally
+   aligns with the h1 of the case study. The Outline uses its own sticky
+   positioning (via .layout-sidebar) to stay visible while scrolling.
+   Collapses to a single column at ≤768 so mobile stacks main → sidebar. */
+@media (width <= 768px) {
+  .case-study-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 /* Responsive annotation grids — columns defined by CSS, not inline styles */
 .annotation-grid {
   display: grid;
@@ -512,19 +560,20 @@ a { text-decoration: none; }
     display: none !important;
   }
 
-  /* Tighter padding for phones */
+  /* Phone side padding stays at 24px (--space-6) for readability parity with
+     tablet. Vertical spacing still tightens elsewhere. */
   .layout-main-pad {
-    padding-left: var(--space-4) !important;
-    padding-right: var(--space-4) !important;
+    padding-left: var(--space-6) !important;
+    padding-right: var(--space-6) !important;
   }
 
   .layout-header-pad {
-    padding-left: var(--space-4) !important;
-    padding-right: var(--space-4) !important;
+    padding-left: var(--space-6) !important;
+    padding-right: var(--space-6) !important;
   }
 
   .diagram-breakout {
-    max-width: min(var(--content-width-media-max), calc(100vw - 2 * var(--space-4)));
+    max-width: min(var(--content-width-media-max), calc(100vw - 2 * var(--space-6)));
   }
 
   /* Annotation grids collapse to a single column */
@@ -547,9 +596,42 @@ a { text-decoration: none; }
     width: 100% !important;
   }
 
-  /* Home / About: reduce top padding and horizontal gutter on phones */
+  /* Home / About / Lab: shorten vertical padding on phones; keep 24px sides
+     to match layout-main-pad / layout-header-pad for cross-page consistency. */
   .page-outer-pad {
-    padding: 72px var(--space-4) 60px var(--space-4) !important;
+    padding: 72px var(--space-6) 60px var(--space-6) !important;
+  }
+
+  /* Tighten TopBar spacing on phones so the logo + nav pill can fit inside
+     the 24px page gutters without overflowing. Overrides the inline gap values
+     via !important since the components use inline styles. */
+  .top-bar {
+    gap: var(--space-2) !important;
+  }
+
+  .nav-pill {
+    gap: var(--space-1) !important;
+  }
+
+  /* Theme toggle collapses to a single-icon button on mobile: hide the
+     inactive slot and the sliding knob; shrink the track to just wrap the
+     active icon. Tapping still fires toggle() — on the next render the
+     component swaps which slot has `--active`, so the visible icon flips. */
+  .theme-toggle__slot--inactive,
+  .theme-toggle__knob {
+    display: none !important;
+  }
+
+  .theme-toggle {
+    width: auto !important;
+    padding: var(--space-1) !important;
+  }
+
+  /* Lab: the two flex rows collapse to a single column so all cards stack
+     vertically on phones. Desktop keeps the 2×2 top block + 1:1.8 bottom row
+     defined in Lab.tsx. */
+  .lab-cards-row {
+    flex-direction: column !important;
   }
 
   /* Home: project card title scales down on narrow screens */
@@ -560,12 +642,21 @@ a { text-decoration: none; }
   /* About: identity card stacks avatar on top, info below */
   .about-identity-card {
     grid-template-columns: 1fr !important;
+
+    /* Cancel sticky on mobile — the card should stack under the bio and scroll
+       with it, not remain pinned in a narrow viewport. */
+    position: static !important;
   }
 
   .about-identity-avatar {
     border-right: none !important;
     border-bottom: 1px solid var(--color-border-hair);
     min-height: 220px;
+  }
+
+  /* About: intro grid collapses from 2 col → 1 col, stacking bio then card. */
+  .about-intro-grid {
+    grid-template-columns: 1fr !important;
   }
 
   /* About: toolkit 2-col and principles/values 3-col all collapse to 1 */

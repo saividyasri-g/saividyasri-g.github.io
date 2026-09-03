@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import ThemeToggle from '../components/ui/ThemeToggle'
-import NavLinks from '../components/layout/NavLinks'
+import TopBar from '../components/layout/TopBar'
 import Modal from '../components/ui/Modal'
 import Footer from '../components/ui/Footer'
 import { eyebrowStyle, pStyle, h2Style, Carousel } from '../components/case-study'
@@ -35,7 +34,7 @@ const projects: Project[] = [
   },
   {
     tags: ['Enterprise', 'Internal Compliance Tool'],
-    title: 'Supervisory Workstation - Compliance Tool',
+    title: 'Supervision Investigation Tool',
     desc: 'Redesigned how managers at Fidelity Investments find the associate responsible for a compliance incident and file a supervision report.',
     img: '/fidelity/thumbnail.png',
     imgAlt: 'Fidelity compliance system redesign — dashboard overview',
@@ -112,13 +111,13 @@ const conceptProjects: Project[] = [
         </div>
         <div style={{ marginBottom: 'var(--space-8)' }}>
           <span style={eyebrowStyle}>Problem overview</span>
-          <h3 style={{ ...h2Style, fontSize: 'var(--text-base)', margin: '0 0 8px' }}>
+          <h3 style={{ ...h2Style, fontSize: 'var(--text-sm)', margin: '0 0 8px' }}>
             ATI developed a novel nickel alloy and needed a route to market
           </h3>
           <p style={{ ...pStyle, margin: '0 0 20px' }}>
             ATI is a materials science company selling specialty alloys into aerospace, defense, energy, and medical markets. They developed a nickel alloy that replaces Ni-201 in green hydrogen electrolysis at 20% lower cost and half the lead time. The brief was to commercialise it.
           </p>
-          <h3 style={{ ...h2Style, fontSize: 'var(--text-base)', margin: '0 0 8px' }}>
+          <h3 style={{ ...h2Style, fontSize: 'var(--text-sm)', margin: '0 0 8px' }}>
             Plant economics hold back green hydrogen production
           </h3>
           <p style={{ ...pStyle, margin: 0 }}>
@@ -127,13 +126,13 @@ const conceptProjects: Project[] = [
         </div>
         <div>
           <span style={eyebrowStyle}>Solution</span>
-          <h3 style={{ ...h2Style, fontSize: 'var(--text-base)', margin: '0 0 8px' }}>
+          <h3 style={{ ...h2Style, fontSize: 'var(--text-sm)', margin: '0 0 8px' }}>
             HydroPort rents a trailer-mounted electrolyser by the month
           </h3>
           <p style={{ ...pStyle, margin: '0 0 20px' }}>
             We worked with ATI as a team of designers and engineers to change what a buyer commits to. HydroPort puts a 1 MW electrolyser on a trailer, delivers it to the buyer's site, and rents it at $8,600 per month. Buyers add capacity by renting more units and stop without stranding capital. ATI does not build electrolysers, so the model runs through a venture with electrolyser manufacturers: ATI supplies the alloy, manufacturers build the units, and the venture rents them.
           </p>
-          <h3 style={{ ...h2Style, fontSize: 'var(--text-base)', margin: '0 0 8px' }}>
+          <h3 style={{ ...h2Style, fontSize: 'var(--text-sm)', margin: '0 0 8px' }}>
             Replacing the plates every three years turns a one-time alloy sale into recurring demand
           </h3>
           <p style={{ ...pStyle, margin: 0 }}>
@@ -324,7 +323,7 @@ function ProjectCard({ project, dimmed, onMouseEnter, onMouseLeave, onOpenModal,
       </div>
 
       {/* Text */}
-      <div style={{ padding: '24px 28px 28px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+      <div style={{ padding: 'var(--space-5)', display: 'flex', flexDirection: 'column', flex: 1 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', marginBottom: '14px' }}>
           {project.tags.map(tag => (
             <span
@@ -345,7 +344,7 @@ function ProjectCard({ project, dimmed, onMouseEnter, onMouseLeave, onOpenModal,
         <h3
           className="project-card-title"
           style={{
-            fontSize: '22px',
+            fontSize: 'var(--text-lg)',
             lineHeight: 1.2,
             fontWeight: 600,
             letterSpacing: '-0.018em',
@@ -359,7 +358,7 @@ function ProjectCard({ project, dimmed, onMouseEnter, onMouseLeave, onOpenModal,
         {project.desc && (
           <p
             style={{
-              fontSize: 'var(--text-base)',
+              fontSize: 'var(--text-sm)',
               lineHeight: 1.55,
               fontWeight: 400,
               color: 'var(--color-text-secondary)',
@@ -388,11 +387,13 @@ export default function Home() {
         transition: 'var(--transition-theme)',
       }}
     >
-      <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: '120px var(--space-12) 88px' }}>
-        <header style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 'var(--space-6)' }}>
+      <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: 'var(--space-20) var(--space-10) var(--space-20)', background: 'var(--color-surface-main)', transition: 'var(--transition-theme)' }}>
+        <TopBar />
+
+        <header>
           <h1
             style={{
-              fontSize: 'var(--text-base)',
+              fontSize: 'var(--text-md)',
               lineHeight: 1.4,
               fontWeight: 600,
               letterSpacing: '-0.005em',
@@ -403,12 +404,11 @@ export default function Home() {
           >
             Sai Vidyasri Giridharan
           </h1>
-          <ThemeToggle />
         </header>
 
         <p
           style={{
-            fontSize: 'var(--text-base)',
+            fontSize: 'var(--text-sm)',
             lineHeight: 1.55,
             fontWeight: 400,
             color: 'var(--color-text-secondary)',
@@ -420,13 +420,7 @@ export default function Home() {
           I help make complex, data-heavy tools intuitive and effortless to work with.
         </p>
 
-        <nav style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2px', margin: 'var(--space-10) 0 0' }}>
-          <NavLinks />
-        </nav>
-
-        <div id="home-inline-nav-sentinel" aria-hidden style={{ height: 1 }} />
-
-        <div className="project-card-grid project-card-grid--work" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gridAutoRows: '1fr', gap: 'var(--space-6)', marginTop: 'var(--space-10)' }}>
+        <div className="project-card-grid project-card-grid--work" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gridAutoRows: '1fr', gap: 'var(--space-6)', marginTop: 'var(--space-16)' }}>
           {projects.map((project, i) => (
             <ProjectCard
               key={project.title}

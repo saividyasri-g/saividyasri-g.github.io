@@ -4,16 +4,15 @@ import ThemeToggle from '../ui/ThemeToggle'
 import NavLinks from './NavLinks'
 
 const CASE_STUDY_PATHS = ['/hmc', '/fidelity', '/marketplace', '/multi-stakeholder', '/ai-inference-tools']
-const SENTINEL_PATHS = ['/']
+const SENTINEL_ID = 'page-nav-sentinel'
 
 export default function FloatingNav() {
   const location = useLocation()
   const isCaseStudy = CASE_STUDY_PATHS.includes(location.pathname)
-  const revealAfterSentinel = SENTINEL_PATHS.includes(location.pathname)
   const [hidden, setHidden] = useState(false)
   const lastY = useRef(0)
 
-  // Case-study pages: hide on scroll-down, show on scroll-up.
+  // Case-study pages: hide on scroll-down, show on scroll-up (no TopBar here).
   useEffect(() => {
     if (!isCaseStudy) return
     const onScroll = () => {
@@ -25,12 +24,15 @@ export default function FloatingNav() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [isCaseStudy])
 
-  // Home page: stay hidden while the inline hero tabs are visible, reveal once scrolled past them.
+  // Pages with a TopBar (Home / Lab / About): stay hidden while the TopBar's sentinel
+  // is in view, reveal once the user scrolls past it. Rerun on route change so the
+  // observer attaches to the newly-mounted sentinel.
   useEffect(() => {
-    if (!revealAfterSentinel) return
-    const sentinel = document.getElementById('home-inline-nav-sentinel')
+    if (isCaseStudy) return
+    const sentinel = document.getElementById(SENTINEL_ID)
     if (!sentinel) {
-      setHidden(true)
+      // No sentinel on this route → default to always-visible.
+      setHidden(false)
       return
     }
     setHidden(true)
@@ -40,13 +42,7 @@ export default function FloatingNav() {
     )
     observer.observe(sentinel)
     return () => observer.disconnect()
-  }, [revealAfterSentinel])
-
-  // All other pages: always visible.
-  useEffect(() => {
-    if (isCaseStudy || revealAfterSentinel) return
-    setHidden(false)
-  }, [isCaseStudy, revealAfterSentinel])
+  }, [isCaseStudy, location.pathname])
 
   return (
     <nav

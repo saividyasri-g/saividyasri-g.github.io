@@ -14,6 +14,7 @@ import {
   SectionDivider,
   ZoomableImage,
 } from '../../components/case-study'
+import TopBar from '../../components/layout/TopBar'
 
 const outlineItems = [
   { id: 'overview',        num: '', label: 'Overview' },
@@ -138,34 +139,47 @@ export default function Fidelity() {
       }}
     >
 
-      {/* ── Hero image (full-bleed, outside the sidebar+content pair) ── */}
-      <section style={{ paddingTop: 'var(--space-10)' }}>
-        <div className="layout-header-pad" style={{ padding: '0 var(--space-12)' }}>
-          <div
-            style={{
-              background: 'var(--color-surface-card)',
-              borderRadius: 'var(--radius-card)',
-              padding: 'var(--space-8)',
-              transition: 'var(--transition-theme)',
-            }}
-          >
-            <img
-              src="/fidelity/casestudy-thumbnail.png"
-              alt="Fidelity compliance system redesign — dashboard overview"
-              style={{ width: '50%', display: 'block', borderRadius: 'var(--radius-sm)', margin: '0 auto' }}
-            />
-          </div>
+      {/* ── Centered content — same 860px container as Home/Lab/About. ── */}
+      <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: 'var(--space-20) var(--space-10) var(--space-20)', background: 'var(--color-surface-main)', transition: 'var(--transition-theme)' }}>
+        <TopBar />
+
+        {/* Hero image */}
+        <div
+          style={{
+            background: 'var(--color-surface-card)',
+            borderRadius: 'var(--radius-card)',
+            padding: 'var(--space-8)',
+            marginBottom: 'var(--space-10)',
+            transition: 'var(--transition-theme)',
+          }}
+        >
+          <img
+            src="/fidelity/casestudy-thumbnail.png"
+            alt="Fidelity compliance system redesign — dashboard overview"
+            style={{ width: '50%', display: 'block', borderRadius: 'var(--radius-sm)', margin: '0 auto' }}
+          />
         </div>
-      </section>
 
-      {/* ── Sidebar + body grid ── */}
-      <div className="layout-grid-body">
-        <Outline items={outlineItems} />
-
-        <main style={{ background: 'var(--color-surface-main)', minWidth: 0, transition: 'var(--transition-theme)' }}>
-          <div className="layout-main-pad" style={{ padding: 'var(--space-10) var(--space-12) 60px' }}>
-            <div className="layout-content layout-content--centered layout-content--prose">
-
+        {/* Case study body — 2-column grid. Main content on the left; Outline
+            sidebar in a fixed 200px column on the right. Sidebar aligned with
+            the h1 as a grid sibling; sticks while scrolling via its own
+            .layout-sidebar class. Collapses to a single column on mobile via
+            .case-study-grid (see index.css ≤768).
+            Negative right margin (= layout-content's right padding) extends
+            the grid past the padded area so the sidebar column sits flush
+            against layout-content's outer right edge — TopBar and hero above
+            still respect the normal 40px padding on both sides. */}
+        <div
+          className="case-study-grid"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'minmax(0, 1fr) var(--content-width-outline)',
+            gap: 'var(--space-8)',
+            alignItems: 'start',
+            marginRight: 'calc(-1 * var(--space-10))',
+          }}
+        >
+          <div style={{ minWidth: 0 }}>
             <section id="overview" style={{ ...sectionStyle, paddingTop: 0 }}>
             <h1
               style={{
@@ -610,9 +624,11 @@ export default function Fidelity() {
 
               <CaseStudyNav next={{ title: 'Marketplace Onboarding & Activation', href: '#/marketplace' }} />
 
-            </div>
           </div>
-        </main>
+          <div>
+            <Outline items={outlineItems} />
+          </div>
+        </div>
       </div>
     </div>
   )

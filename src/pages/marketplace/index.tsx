@@ -11,6 +11,7 @@ import {
   SectionDivider,
   ZoomableImage,
 } from '../../components/case-study'
+import TopBar from '../../components/layout/TopBar'
 
 const outlineItems = [
   { id: 'overview',          num: '', label: 'Overview' },
@@ -164,7 +165,10 @@ export default function Marketplace() {
     >
 
       {/* ── Hero thumbnail ── */}
-      <section style={{ paddingTop: 'var(--space-10)' }}>
+      <div className="layout-header-pad" style={{ padding: 'var(--space-10) var(--space-12) 0' }}>
+        <TopBar />
+      </div>
+      <section style={{ paddingTop: 0 }}>
         <div className="layout-header-pad" style={{ padding: '0 var(--space-12)' }}>
           <div
             style={{
