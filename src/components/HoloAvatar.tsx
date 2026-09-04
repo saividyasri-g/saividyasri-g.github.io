@@ -55,11 +55,11 @@ export default function HoloAvatar() {
     }
   }, [])
 
-  // Light mode: use a very light blue so multiply doesn't darken the face.
-  // Dark mode: use a soft cool blue-grey (highlight-text) rather than the
-  // saturated accent, so multiplying the video against it doesn't produce
-  // a heavy accent overcast on the face.
-  const holoColor = theme === 'dark' ? 'var(--primitive-dark-hl-text)' : 'var(--color-highlight-bg)'
+  // Use the fixed pale-blue / cool blue-grey primitives directly, not the
+  // accent-derived --color-highlight-bg. The hologram tint needs a specific
+  // pale hue that multiplies cleanly with the video; letting it drift with
+  // the palette's accent would produce heavy overcast at some accent values.
+  const holoColor = theme === 'dark' ? 'var(--primitive-dark-hl-text)' : 'var(--primitive-light-hl-bg)'
 
   const ghostStyle: React.CSSProperties = {
     position: 'absolute', inset: 0,

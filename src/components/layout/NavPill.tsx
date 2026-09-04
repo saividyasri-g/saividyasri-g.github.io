@@ -14,7 +14,7 @@ export default function NavPill() {
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: 'var(--space-5)',
+        gap: 'var(--space-4)',
         /* Vertical padding matches Figma's 4px; horizontal snaps to --space-2 (8px)
            instead of Figma's 10px so it stays on the 4/8 grid — 2px imperceptible. */
         padding: 'var(--space-1) var(--space-2)',

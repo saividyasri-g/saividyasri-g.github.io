@@ -216,7 +216,7 @@ export default function About() {
   /* Treat the About bio like the intro description on Home/Lab: 14px, same
      secondary color and comfortable line-height. */
   const bio: React.CSSProperties = {
-    fontSize: 'var(--text-sm)',
+    fontSize: 'var(--text-base)',
     lineHeight: 1.55,
     color: 'var(--color-text-secondary)',
     margin: '0 0 var(--space-4)',
@@ -247,7 +247,7 @@ export default function About() {
                 transition: 'var(--transition-theme)',
               }}
             >
-              Hi, My name is Sai
+              About
             </h1>
 
             {/* ── Two-column intro: text left, sticky identity card right.
@@ -334,45 +334,22 @@ export default function About() {
                   }}
                 >
                 {/* Name + pronouns */}
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', flexWrap: 'wrap' }}>
                     <span
                       style={{
                         fontFamily: 'var(--font-sans)',
-                        fontSize: 'var(--text-base)',
+                        fontSize: 'var(--text-sm)',
                         fontWeight: 400,
                         color: 'var(--color-text-title)',
                         letterSpacing: '-0.01em',
                         transition: 'var(--transition-theme)',
                       }}
                     >
-                      Sai Vidyasri Giridharan
-                    </span>
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-sans)',
-                        fontSize: 'var(--text-sm)',
-                        color: 'var(--color-text-secondary)',
-                        transition: 'var(--transition-theme)',
-                      }}
-                    >
-                      she/her
+                      Sai Vidyasri Giridharan (she/her)
                     </span>
                   </div>
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-sans)',
-                      fontSize: 'var(--text-sm)',
-                      color: 'var(--color-accent)',
-                      marginTop: '6px',
-                      transition: 'var(--transition-theme)',
-                    }}
-                  >
-                    Designing for 4+ years
-                  </div>
-                </div>
 
-                {/* Education */}
+                {/* Education
                 <div>
                   <div
                     style={{
@@ -387,10 +364,10 @@ export default function About() {
                     <br />
                     M.Des, Human-Centered Design @ SMI, India
                   </div>
-                </div>
+                </div> */}
 
                 {/* Contact — icon + handle links, matches the identity card's info-row style */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px' }}>
                   {[
                     {
                       label: 'LinkedIn',
@@ -403,7 +380,7 @@ export default function About() {
                       icon: '/icons/github.svg',
                     },
                     {
-                      label: 'vidya1997@gmail.com',
+                      label: 'Email',
                       href: 'mailto:vidya1997@gmail.com',
                       icon: '/icons/mail.svg',
                     },
@@ -434,7 +411,7 @@ export default function About() {
                           style={{
                             display: 'inline-flex',
                             alignItems: 'center',
-                            gap: '7px',
+                            gap: '4px',
                             fontFamily: 'var(--font-sans)',
                             fontSize: 'var(--text-sm)',
                             color: 'var(--color-text-secondary)',
@@ -449,8 +426,8 @@ export default function About() {
                             className="hover-accent-icon"
                             style={{
                               display: 'block',
-                              width: '15px',
-                              height: '15px',
+                              width: '14px',
+                              height: '14px',
                               flexShrink: 0,
                               maskImage: `url(${contact.icon})`,
                               WebkitMaskImage: `url(${contact.icon})`,

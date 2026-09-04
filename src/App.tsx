@@ -11,6 +11,7 @@ import Fidelity from './pages/fidelity'
 import FidelityScroll from './pages/fidelity-scroll'
 import AiInferenceTools from './pages/ai-inference-tools'
 import About from './pages/About'
+import Palette from './pages/palette'
 
 /** Each route starts at the top of its own page — scroll position from the
     previous page shouldn't carry over on navigation. */
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/fidelity-scroll" element={<FidelityScroll />} />
           <Route path="/ai-inference-tools" element={<AiInferenceTools />} />
           <Route path="/about" element={<About />} />
+          <Route path="/palette" element={<Palette />} />
         </Routes>
       </HashRouter>
     </ThemeProvider>

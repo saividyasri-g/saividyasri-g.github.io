@@ -402,13 +402,13 @@ export default function Home() {
               transition: 'var(--transition-theme)',
             }}
           >
-            Sai Vidyasri Giridharan
+          Hi, I'm Sai Vidyasri Giridharan
           </h1>
         </header>
 
         <p
           style={{
-            fontSize: 'var(--text-sm)',
+            fontSize: 'var(--text-base)',
             lineHeight: 1.55,
             fontWeight: 400,
             color: 'var(--color-text-secondary)',
@@ -416,8 +416,8 @@ export default function Home() {
             transition: 'var(--transition-theme)',
           }}
         >
-          I'm a Product Designer based in San Francisco Bay Area.<br />
-          I help make complex, data-heavy tools intuitive and effortless to work with.
+          I'm a data analyst turned Product designer. Based in San Francisco Bay Area.<br />
+          I like to bring clarity to ambiguous, complex and data-dense problems.
         </p>
 
         <div className="project-card-grid project-card-grid--work" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gridAutoRows: '1fr', gap: 'var(--space-6)', marginTop: 'var(--space-16)' }}>

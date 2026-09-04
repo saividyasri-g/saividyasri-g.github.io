@@ -113,11 +113,12 @@ a { text-decoration: none; }
 /* Nav: active link is clearly selected */
 .nav-link.nav--active .fill-btn-label { color: var(--color-text-title); }
 
-/* Nav hover — solid surface-sidebar tint on inactive tabs (per Figma). Active tab
-   stays transparent so the underlying nav pill background reads through. */
+/* Nav hover — accent-derived tint (--color-highlight-bg) on inactive tabs so
+   the hover affordance stays in sync with the accent hue. Active tab stays
+   transparent so the underlying nav pill background reads through. */
 .nav-link:not(.nav--active):hover,
 .nav-link:not(.nav--active):focus-visible {
-  background: var(--color-surface-sidebar);
+  background: var(--color-highlight-bg);
 }
 
 /* Top-bar logo hover — crossfade between the default logo and the hover-state
@@ -196,7 +197,8 @@ a { text-decoration: none; }
 /* Project card container — border stays a neutral hair on hover; the accent
    affordance is carried by the tags flipping color, not by border/fill wash.
    Fill-sweep pseudo is re-tinted to a theme-neutral grey via the --fill-color
-   override below, matching the older subtle-grey wash. */
+   override below, matching the older subtle-grey wash. Accent-derived hover
+   fills live on the top nav bar (nav-link) instead. */
 .fill-btn--card {
   --fill-color: var(--color-text-secondary);
   --fill-opacity-target: 0.04;

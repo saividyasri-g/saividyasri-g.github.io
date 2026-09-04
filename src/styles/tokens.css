@@ -62,8 +62,8 @@
   --primitive-light-page: #f5f6f7;
   --primitive-light-sidebar: #eceef0;
   --primitive-light-main: #f7f8f9;
-  --primitive-light-card: #fff;
-  --primitive-light-card-hover: #fff;
+  --primitive-light-card: #fcfcfc;
+  --primitive-light-card-hover: #fcfcfc;
   --primitive-light-text: #191b1e;
   --primitive-light-title: #111316;
   --primitive-light-secondary: #3f454c;
@@ -127,8 +127,12 @@
   --color-border-hair: var(--primitive-light-hair);
   --color-border-hair-hover: var(--primitive-light-hair-hover);
   --color-border-tag: var(--primitive-light-tag-border);
-  --color-highlight-bg: var(--primitive-light-hl-bg);
-  --color-highlight-text: var(--primitive-light-hl-text);
+
+  /* Highlight bg + text are derived from the accent hue so they stay in sync
+     when the accent changes (both selection and inline "sticker" highlights).
+     bg = pale tint of accent; text = darker accent for readable contrast. */
+  --color-highlight-bg: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  --color-highlight-text: color-mix(in srgb, var(--color-accent) 80%, #000);
   --color-accent: var(--primitive-light-accent);
   --color-pivot-fill: var(--primitive-light-pivot-fill);
   --color-pivot-text: var(--primitive-light-pivot-text);
@@ -161,8 +165,13 @@
   --color-border-hair: var(--primitive-dark-hair);
   --color-border-hair-hover: var(--primitive-dark-hair-hover);
   --color-border-tag: var(--primitive-dark-tag-border);
-  --color-highlight-bg: var(--primitive-dark-hl-bg);
-  --color-highlight-text: var(--primitive-dark-hl-text);
+
+  /* Dark-mode highlights follow the same accent-derived pattern; the pale-tint
+     bg reads on dark surfaces because color-mix with transparent (not with a
+     dark color) doesn't wash out — the accent hue stays visible. Text uses a
+     lighter shade of accent for legibility on the pale-accent bg. */
+  --color-highlight-bg: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  --color-highlight-text: color-mix(in srgb, var(--color-accent) 60%, #fff);
   --color-accent: var(--primitive-dark-accent);
   --color-diagram-title: var(--primitive-dark-title);
   --color-knob: var(--primitive-dark-knob);

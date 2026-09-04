@@ -47,7 +47,7 @@ export default function ThemeToggle() {
         height: `${TRACK_HEIGHT}px`,
         padding: `${V_PADDING}px var(--space-2)`,
         borderRadius: 'var(--radius-lg)',
-        background: 'var(--color-toggle-track)',
+        background: 'var(--color-surface-main)',
         border: 'none',
         cursor: 'pointer',
         transition: 'background var(--duration-theme)',
@@ -67,7 +67,7 @@ export default function ThemeToggle() {
           height: `${SLOT_SIZE}px`,
           borderRadius: 'var(--radius-lg)',
           background: 'var(--color-knob)',
-          boxShadow: '0 1px 3px rgba(0, 0, 0, 0.15)',
+          boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)',
           transform: dark ? `translateX(${KNOB_TRAVEL}px)` : 'translateX(0)',
           transition: 'transform var(--duration-toggle) var(--ease-standard), background var(--duration-theme)',
           willChange: 'transform',
@@ -83,9 +83,10 @@ export default function ThemeToggle() {
 function Slot({ src, active }: { src: string; active: boolean; alt: string }) {
   /* Icon rendered via CSS mask so we can recolor it — the SVG file's baked fill is
      discarded and the icon takes whatever color we set here. Active state uses the
-     title color (high contrast against the knob); inactive uses the meta color. On
-     mobile, only the active slot is rendered (see .theme-toggle__slot--inactive
-     display:none in index.css) so the toggle collapses to a single-icon button. */
+     accent (theme-aware — light indigo-500, dark indigo-400); inactive uses the
+     meta color. On mobile, only the active slot is rendered (see
+     .theme-toggle__slot--inactive display:none in index.css) so the toggle
+     collapses to a single-icon button. */
   return (
     <span
       aria-hidden
@@ -107,7 +108,7 @@ function Slot({ src, active }: { src: string; active: boolean; alt: string }) {
           display: 'block',
           width: `${ICON_SIZE}px`,
           height: `${ICON_SIZE}px`,
-          background: active ? 'var(--color-text-title)' : 'var(--color-text-meta)',
+          background: active ? 'var(--color-accent)' : 'var(--color-text-meta)',
           WebkitMaskImage: `url(${src})`,
           maskImage: `url(${src})`,
           WebkitMaskRepeat: 'no-repeat',

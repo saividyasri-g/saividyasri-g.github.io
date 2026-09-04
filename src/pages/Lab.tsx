@@ -315,7 +315,7 @@ export default function Lab() {
         </h1>
         <p
           style={{
-            fontSize: 'var(--text-sm)',
+            fontSize: 'var(--text-base)',
             lineHeight: 1.55,
             fontWeight: 400,
             color: 'var(--color-text-secondary)',
