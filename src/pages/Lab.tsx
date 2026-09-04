@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import HoloAvatar from '../components/HoloAvatar'
 import TopBar from '../components/layout/TopBar'
+import MediaCard from '../components/ui/MediaCard'
 import Footer from '../components/ui/Footer'
 
 interface LabTile {
@@ -16,66 +17,61 @@ interface LabTile {
   icon?: string
 }
 
-const cardBg = 'var(--color-surface-main)'
-
-/** Grey card matching Work's ProjectCard structure — same radius and 1px hair border,
-    picks up the accent-on-hover border via .fill-btn--card. */
+/** Lab tile — same visual language as Work's ProjectCard. MediaCard renders the
+    thumbnail/placeholder shell; below it, an optional icon glyph, tags row, and
+    a 14px/light description sit in an 8px h-padded region separated from the
+    card by an 8px gap. */
 function LabCard({ tile }: { tile: LabTile }) {
   const [imgLoaded, setImgLoaded] = useState(false)
   const hasThumb = !!(tile.thumbNode || tile.thumb)
   const clickable = !!tile.href
 
-  /* Border + border-color transition live on the .fill-btn--card class (see
-     index.css). Non-clickable tiles don't get that class, so we set a matching
-     resting border here to keep them visually consistent. */
-  const cardStyle: React.CSSProperties = {
+  const outerStyle: React.CSSProperties = {
     position: 'relative',
-    overflow: 'hidden',
     display: 'flex',
     flexDirection: 'column',
-    background: cardBg,
-    borderRadius: 'var(--radius-project-card)',
+    /* 8px gap between MediaCard and the text region, matching ProjectCard + spec. */
+    gap: 'var(--space-2)',
     textDecoration: 'none',
     cursor: clickable ? 'pointer' : 'default',
     transition: 'var(--transition-theme)',
-    ...(clickable ? {} : { border: '1px solid var(--color-border-hair)' }),
   }
 
   const content = (
     <>
-      {hasThumb && (
-        <div
-          className="card-thumb-wrap"
-          style={{
-            position: 'relative',
-            aspectRatio: tile.thumbAspect ?? '1 / 1',
-            overflow: 'hidden',
-            flexShrink: 0,
-            background: 'var(--color-surface-card)',
-            transition: 'var(--transition-theme)',
-          }}
-        >
-          {tile.thumbNode ?? (
-            <img
-              src={tile.thumb}
-              alt=""
-              className="card-thumb"
-              onLoad={() => setImgLoaded(true)}
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                opacity: imgLoaded ? 1 : 0,
-                transition: 'opacity 0.5s ease-out, transform 0.55s var(--ease-standard)',
-              }}
-            />
-          )}
-        </div>
-      )}
+      {/* MediaCard shell — 4px padding + 12px radius + hair border, inner surface
+          fills with --color-surface-main. Thumbnail (image or live component) sits
+          inside the inner surface; non-thumbnail cards get an empty surface. */}
+      <MediaCard innerStyle={{ position: 'relative', aspectRatio: tile.thumbAspect ?? '1 / 1' }}>
+        {hasThumb && (
+          <div
+            className="card-thumb-wrap"
+            style={{ position: 'absolute', inset: 0 }}
+          >
+            {tile.thumbNode ?? (
+              <img
+                src={tile.thumb}
+                alt=""
+                className="card-thumb"
+                onLoad={() => setImgLoaded(true)}
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  opacity: imgLoaded ? 1 : 0,
+                  transition: 'opacity 0.5s ease-out, transform 0.55s var(--ease-standard)',
+                }}
+              />
+            )}
+          </div>
+        )}
+      </MediaCard>
 
-      <div style={{ padding: '20px 24px 24px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+      {/* Text region below the card. 8px inline padding matches the annotated spec;
+          contents (icon → tags → description) stack vertically. */}
+      <div style={{ padding: '0 var(--space-2)', display: 'flex', flexDirection: 'column' }}>
         {tile.icon && (
           /* --icon-color set on the wrapper feeds .hover-accent-icon's background,
              which lets the card-level hover selector override it with the accent. */
@@ -88,7 +84,7 @@ function LabCard({ tile }: { tile: LabTile }) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              marginBottom: '16px',
+              marginBottom: 'var(--space-4)',
               transition: 'var(--transition-theme)',
               ['--icon-color' as string]: 'var(--color-text-title)',
             }}
@@ -112,7 +108,7 @@ function LabCard({ tile }: { tile: LabTile }) {
             />
           </div>
         )}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', marginBottom: '14px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)', marginBottom: 'var(--space-2)' }}>
           {tile.tags.map(tag => (
             <span
               key={tag}
@@ -129,12 +125,14 @@ function LabCard({ tile }: { tile: LabTile }) {
             </span>
           ))}
         </div>
+        {/* Description — 14px, light weight, 150% line-height, secondary color.
+            Matches the spec shared with ProjectCard's description column. */}
         <p
           style={{
             fontSize: 'var(--text-sm)',
-            lineHeight: 1.55,
-            fontWeight: 400,
-            color: 'var(--color-text-title)',
+            fontWeight: 300,
+            lineHeight: 1.5,
+            color: 'var(--color-text-secondary)',
             margin: 0,
             transition: 'var(--transition-theme)',
           }}
@@ -146,11 +144,11 @@ function LabCard({ tile }: { tile: LabTile }) {
   )
 
   if (!clickable) {
-    return <div style={cardStyle}>{content}</div>
+    return <div className="lab-card" style={outerStyle}>{content}</div>
   }
 
   return (
-    <a href={tile.href} target="_blank" rel="noopener noreferrer" className="fill-btn fill-btn--subtle fill-btn--card" style={cardStyle}>
+    <a href={tile.href} target="_blank" rel="noopener noreferrer" className="lab-card" style={outerStyle}>
       {content}
     </a>
   )

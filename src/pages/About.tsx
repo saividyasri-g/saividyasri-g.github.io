@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Card from '../components/ui/Card'
 import HoloAvatar from '../components/HoloAvatar'
 import TopBar from '../components/layout/TopBar'
+import MediaCard from '../components/ui/MediaCard'
 import Footer from '../components/ui/Footer'
 
 const toolkit = [
@@ -61,15 +62,16 @@ const values = [
 ]
 
 function SectionHeader({ label }: { label: string }) {
-  /* New small-page-heading treatment: sentence case, 14px, weight 500, title
-     color, no letter-spacing, no border-bottom. Same visual language as the
-     main page h1 but at a smaller scale — reads as a page sub-header. */
+  /* Small-page-heading treatment: sentence case, 16px, weight 500, title color,
+     no letter-spacing, no border-bottom. Slightly taller than body copy so the
+     three About sub-sections (Toolkit / Ethics / Current values) read as
+     distinct rest points as you scroll. */
   return (
     <h2
       style={{
         margin: `0 0 var(--space-6)`,
         fontFamily: 'var(--font-sans)',
-        fontSize: 'var(--text-sm)',
+        fontSize: 'var(--text-base)',
         fontWeight: 500,
         lineHeight: 1.3,
         letterSpacing: 0,
@@ -134,7 +136,7 @@ function IconCard({
         style={{
           fontSize: 'var(--text-base)',
           fontWeight: 600,
-          letterSpacing: '-0.01em',
+          letterSpacing: 0,
           color: 'var(--color-text-title)',
           marginBottom: '10px',
           transition: 'var(--transition-theme)',
@@ -184,7 +186,6 @@ function ValueCard({
         style={{
           fontSize: 'var(--text-base)',
           fontWeight: 600,
-          letterSpacing: '-0.01em',
           color: 'var(--color-text-title)',
           marginBottom: '10px',
           transition: 'var(--transition-theme)',
@@ -240,7 +241,7 @@ export default function About() {
                 fontSize: 'var(--text-md)',
                 lineHeight: 1.4,
                 fontWeight: 600,
-                letterSpacing: '-0.005em',
+                
                 /* Matches Home/Lab header → description spacing (12px). */
                 margin: '0 0 var(--space-3)',
                 color: 'var(--color-text-title)',
@@ -291,107 +292,80 @@ export default function About() {
                 </p>
               </section>
 
-              {/* Right column — identity card. Sticky-then-releases: sticks at
-                  top: var(--space-20) (below FloatingNav) while the grid parent is in
-                  view, releases when the grid ends. Card is now vertically stacked
-                  (avatar on top, info below) to fit the 300px right column. */}
-              <section
+              {/* Right column — identity card. Same MediaCard shell as
+                  ProjectCard/LabCard; the text region sits INSIDE the outer
+                  card via MediaCard's contentAfter prop, matching the
+                  annotated identity-card wireframe. Sticky-then-releases:
+                  sticks at top: var(--space-20) while the grid parent is in
+                  view; releases when the grid ends. */}
+              <MediaCard
                 className="about-identity-card"
                 style={{
                   position: 'sticky',
                   top: 'var(--space-20)',
-                  border: '1px solid var(--color-border-hair)',
-                  borderRadius: 'var(--radius-project-card)',
-                  overflow: 'hidden',
-                  transition: 'var(--transition-theme)',
                 }}
-              >
-                {/* Top — hologram avatar (full-width, square) */}
-                <div
-                  className="about-identity-avatar"
-                  style={{
-                    position: 'relative',
-                    aspectRatio: '1 / 1',
-                    background: 'var(--color-surface-card)',
-                    borderBottom: '1px solid var(--color-border-hair)',
-                    overflow: 'hidden',
-                    transition: 'var(--transition-theme)',
-                  }}
-                >
-                  <HoloAvatar />
-                </div>
+                innerStyle={{ aspectRatio: '1 / 1', position: 'relative' }}
+                contentAfter={
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', padding: '0 var(--space-2)' }}>
+                    {/* Name row — name left, "she/her" right (flex space-between). */}
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--space-2)' }}>
+                      <span
+                        style={{
+                          fontFamily: 'var(--font-sans)',
+                          fontSize: 'var(--text-sm)',
+                          fontWeight: 500,
+                          lineHeight: 1.5,
+                          color: 'var(--color-text-title)',
+                          transition: 'var(--transition-theme)',
+                        }}
+                      >
+                        Sai Vidyasri Giridharan
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: 'var(--font-sans)',
+                          fontSize: 'var(--text-sm)',
+                          lineHeight: 1.5,
+                          color: 'var(--color-text-meta)',
+                          transition: 'var(--transition-theme)',
+                        }}
+                      >
+                        she/her
+                      </span>
+                    </div>
 
-                {/* Bottom — name / role / education / contacts */}
-                <div
-                  style={{
-                    padding: 'var(--space-5)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'flex-start',
-                    gap: 'var(--space-6)',
-                    background: 'var(--color-surface-card)',
-                    transition: 'var(--transition-theme)',
-                  }}
-                >
-                {/* Name + pronouns */}
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', flexWrap: 'wrap' }}>
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-sans)',
-                        fontSize: 'var(--text-sm)',
-                        fontWeight: 400,
-                        color: 'var(--color-text-title)',
-                        letterSpacing: '-0.01em',
-                        transition: 'var(--transition-theme)',
-                      }}
-                    >
-                      Sai Vidyasri Giridharan (she/her)
-                    </span>
-                  </div>
-
-                {/* Education
-                <div>
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-sans)',
-                      fontSize: 'var(--text-sm)',
-                      color: 'var(--color-text-secondary)',
-                      lineHeight: 1.6,
-                      transition: 'var(--transition-theme)',
-                    }}
-                  >
-                    MS, Product &amp; Service Innovation @ Carnegie Mellon University
-                    <br />
-                    M.Des, Human-Centered Design @ SMI, India
-                  </div>
-                </div> */}
-
-                {/* Contact — icon + handle links, matches the identity card's info-row style */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px' }}>
-                  {[
-                    {
-                      label: 'LinkedIn',
-                      href: 'https://www.linkedin.com/in/sai-vidyasri-giridharan-a98270146/',
-                      icon: '/icons/linkedin.svg',
-                    },
-                    {
-                      label: 'GitHub',
-                      href: 'https://github.com/saividyasri-g',
-                      icon: '/icons/github.svg',
-                    },
-                    {
-                      label: 'Email',
-                      href: 'mailto:vidya1997@gmail.com',
-                      icon: '/icons/mail.svg',
-                    },
-                  ].map(contact => (
-                    /* Hover treatment matches the Work/Lab/About nav tabs (NavLinks.tsx): same fill-btn/--subtle classes, same mechanism — the sweep itself has no radius, it's clipped by this element's own overflow:hidden + border-radius, so it automatically matches whatever radius the element has. The fill-btn lives on this outer span (not the <a>) so the copy button sits inside the same fill as the link, not beside it. */
+                    {/* Contact links row — flex space-between; LinkedIn gets
+                        a left-side reserve equal to the copy icon (22px) reserved
+                        on the right of Email, keeping the row visually balanced. */}
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    {[
+                      {
+                        label: 'LinkedIn',
+                        href: 'https://www.linkedin.com/in/sai-vidyasri-giridharan-a98270146/',
+                        icon: '/icons/linkedin.svg',
+                      },
+                      {
+                        label: 'GitHub',
+                        href: 'https://github.com/saividyasri-g',
+                        icon: '/icons/github.svg',
+                      },
+                      {
+                        label: 'Email',
+                        href: 'mailto:vidya1997@gmail.com',
+                        icon: '/icons/mail.svg',
+                      },
+                    ].map(contact => (
+                    /* Hover treatment matches the Work/Lab/About nav tabs (NavLinks.tsx):
+                       .nav-link's hover CSS applies a solid --color-highlight-bg background
+                       (accent-derived, theme-aware). The .hover-accent-icon child transitions
+                       to --color-accent via the extended .nav-link hover selector in
+                       index.css. Wrapper is a <span> so the copy button sits inside the
+                       same highlight fill as the link, not beside it. */
                     <span
                       key={contact.label}
-                      className="fill-btn fill-btn--subtle"
+                      className="nav-link"
                       style={{
                         position: 'relative',
-                        overflow: 'hidden',
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '4px',
@@ -414,7 +388,9 @@ export default function About() {
                             gap: '4px',
                             fontFamily: 'var(--font-sans)',
                             fontSize: 'var(--text-sm)',
-                            color: 'var(--color-text-secondary)',
+                            /* Rest color matches nav tabs (--color-text-meta via .nav-link .fill-btn-label).
+                               The icon (.hover-accent-icon) inherits currentColor from this anchor. */
+                            color: 'var(--color-text-meta)',
                             textDecoration: 'none',
                           }}
                         >
@@ -485,9 +461,12 @@ export default function About() {
                       </span>
                     </span>
                   ))}
-                </div>
-              </div>
-              </section>
+                    </div>
+                  </div>
+                }
+              >
+                <HoloAvatar />
+              </MediaCard>
             </div>
 
             {/* ── Toolkit ── */}

@@ -221,7 +221,11 @@ a { text-decoration: none; }
 }
 
 .fill-btn--card:hover .card-tag,
-.fill-btn--card:focus-visible .card-tag {
+.fill-btn--card:focus-visible .card-tag,
+.project-card:hover .card-tag,
+.project-card:focus-visible .card-tag,
+.lab-card:hover .card-tag,
+.lab-card:focus-visible .card-tag {
   color: var(--color-accent);
 }
 
@@ -327,7 +331,13 @@ a { text-decoration: none; }
 
 .fill-btn:hover .hover-accent-icon,
 .fill-btn:focus-visible .hover-accent-icon,
-.fill-btn:focus-within .hover-accent-icon {
+.fill-btn:focus-within .hover-accent-icon,
+.nav-link:hover .hover-accent-icon,
+.nav-link:focus-visible .hover-accent-icon,
+.nav-link:focus-within .hover-accent-icon,
+.lab-card:hover .hover-accent-icon,
+.lab-card:focus-visible .hover-accent-icon,
+.lab-card:focus-within .hover-accent-icon {
   --icon-color: var(--color-accent);
 }
 
@@ -641,19 +651,12 @@ a { text-decoration: none; }
     font-size: 17px !important;
   }
 
-  /* About: identity card stacks avatar on top, info below */
+  /* About: identity card cancels sticky on mobile — the card should stack
+     under the bio and scroll with it, not remain pinned in a narrow viewport.
+     Grid-template-columns override is no longer needed since MediaCard is
+     flex-column (was previously a 2-col grid). */
   .about-identity-card {
-    grid-template-columns: 1fr !important;
-
-    /* Cancel sticky on mobile — the card should stack under the bio and scroll
-       with it, not remain pinned in a narrow viewport. */
     position: static !important;
-  }
-
-  .about-identity-avatar {
-    border-right: none !important;
-    border-bottom: 1px solid var(--color-border-hair);
-    min-height: 220px;
   }
 
   /* About: intro grid collapses from 2 col → 1 col, stacking bio then card. */

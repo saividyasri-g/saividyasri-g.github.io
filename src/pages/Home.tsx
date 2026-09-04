@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import TopBar from '../components/layout/TopBar'
 import Modal from '../components/ui/Modal'
+import MediaCard from '../components/ui/MediaCard'
 import Footer from '../components/ui/Footer'
 import { eyebrowStyle, pStyle, h2Style, Carousel } from '../components/case-study'
 
@@ -178,14 +179,14 @@ function ProjectCard({ project, dimmed, onMouseEnter, onMouseLeave, onOpenModal,
 
   return (
     <div
-      className="fill-btn fill-btn--subtle fill-btn--card"
+      className="project-card"
       style={{
         position: 'relative',
-        overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
-        background: 'var(--color-surface-main)',
-        borderRadius: 'var(--radius-project-card)',
+        /* 8px gap between the MediaCard (thumbnail) and the text region below,
+           matching the annotated spec shared with LabCard. */
+        gap: 'var(--space-2)',
         cursor: isClickable ? 'pointer' : 'default',
         opacity: dimmed ? 0.45 : 1,
         transition: 'opacity 0.3s ease-out',
@@ -229,149 +230,152 @@ function ProjectCard({ project, dimmed, onMouseEnter, onMouseLeave, onOpenModal,
           Coming soon
         </span>
       )}
-      {/* Thumbnail */}
-      <div
-        className="card-thumb-wrap"
-        style={{
-          position: 'relative',
-          aspectRatio: '16 / 10',
-          overflow: 'hidden',
-          borderRadius: 'var(--radius-project-card) var(--radius-project-card) 0 0',
-          flexShrink: 0,
-          transition: 'var(--transition-theme)',
-        }}
-        role="img"
-        aria-label={project.imgAlt || undefined}
-      >
+      {/* MediaCard shell + thumbnail. The MediaCard renders the outer 4px frame
+          + 12px radius + hair border; the inner surface hosts the thumbnail
+          with its own aspect-ratio and overflow clipping. */}
+      <MediaCard innerStyle={{ position: 'relative', aspectRatio: '16 / 10' }}>
         <div
+          className="card-thumb-wrap"
           style={{
             position: 'absolute',
             inset: 0,
-            /* Themed backdrop. In the corner variant the tile never fills the band, so the
-               backdrop is always visible. In the fill variant a full-bleed cover image
-               replaces it entirely (imgContained keeps it visible as a matte around the icon). */
-            background: 'var(--color-surface-card)',
-            opacity: thumbVariant === 'fill' && project.img && imgLoaded && !project.imgContained ? 0 : 1,
-            transition: 'opacity 0.4s ease-out, background var(--transition-theme)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          {!project.img && (
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: 'var(--text-xs)',
-                letterSpacing: '.14em',
-                textTransform: 'uppercase' as const,
-                color: 'var(--color-text-eyebrow)',
-                transition: 'var(--transition-theme)',
-              }}
-            >
-              {project.comingSoon ? 'Coming soon' : 'Case study'}
-            </span>
-          )}
-        </div>
-
-        {project.img && thumbVariant === 'corner' && (
-          /* Corner-tile pattern: image is pinned flush to the bottom-right of the top
-             band and scales up from its bottom-right origin on hover — growth extends
-             toward the top-left while the anchor stays pinned inside the wrap, so the
-             tile never appears to detach from the card edge. */
-          <img
-            src={project.img}
-            alt={project.imgAlt}
-            className="card-thumb"
-            onLoad={() => setImgLoaded(true)}
-            style={{
-              position: 'absolute',
-              right: 0,
-              bottom: 0,
-              width: '62%',
-              height: '82%',
-              objectFit: 'cover',
-              objectPosition: 'top left',
-              opacity: imgLoaded ? 1 : 0,
-              transform: isHovered ? 'scale(1.2)' : 'scale(1)',
-              transformOrigin: 'bottom right',
-              transition: 'opacity 0.5s ease-out, transform 0.6s var(--ease-standard)',
-            }}
-          />
-        )}
-
-        {project.img && thumbVariant === 'fill' && (
-          /* Fill pattern: image fills the top band (or sits contained with padding for
-             icon-style thumbs). Hover zoom is handled by the shared .card-thumb CSS rule
-             — no inline transform so it doesn't override. */
-          <img
-            src={project.img}
-            alt={project.imgAlt}
-            className="card-thumb"
-            onLoad={() => setImgLoaded(true)}
-            style={{
-              position: 'absolute',
-              inset: project.imgContained ? 'var(--space-5)' : 0,
-              width: project.imgContained ? 'calc(100% - 2 * var(--space-5))' : '100%',
-              height: project.imgContained ? 'calc(100% - 2 * var(--space-5))' : '100%',
-              objectFit: project.imgContained ? 'contain' : 'cover',
-              opacity: imgLoaded ? 1 : 0,
-              transition: 'opacity 0.5s ease-out, transform 0.55s var(--ease-standard)',
-            }}
-          />
-        )}
-      </div>
-
-      {/* Text */}
-      <div style={{ padding: 'var(--space-5)', display: 'flex', flexDirection: 'column', flex: 1 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', marginBottom: '14px' }}>
-          {project.tags.map(tag => (
-            <span
-              key={tag}
-              className="card-tag"
-              style={{
-                fontFamily: 'var(--font-sans)',
-                fontSize: 'var(--text-xs)',
-                fontWeight: 500,
-                letterSpacing: '.09em',
-                textTransform: 'uppercase' as const,
-              }}
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-        <h3
-          className="project-card-title"
-          style={{
-            fontSize: 'var(--text-lg)',
-            lineHeight: 1.2,
-            fontWeight: 600,
-            letterSpacing: '-0.018em',
-            color: 'var(--color-text-title)',
-            margin: '0 0 14px',
             transition: 'var(--transition-theme)',
           }}
+          role="img"
+          aria-label={project.imgAlt || undefined}
         >
-          {project.title}
-        </h3>
+          {!project.img && (
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: 'var(--text-xs)',
+                  letterSpacing: '.14em',
+                  textTransform: 'uppercase' as const,
+                  color: 'var(--color-text-eyebrow)',
+                  transition: 'var(--transition-theme)',
+                }}
+              >
+                {project.comingSoon ? 'Coming soon' : 'Case study'}
+              </span>
+            </div>
+          )}
+
+          {project.img && thumbVariant === 'corner' && (
+            /* Corner-tile pattern: image is pinned flush to the bottom-right of the inner
+               surface and scales up from its bottom-right origin on hover — growth extends
+               toward the top-left while the anchor stays pinned inside the wrap, so the
+               tile never appears to detach from the card edge. */
+            <img
+              src={project.img}
+              alt={project.imgAlt}
+              className="card-thumb"
+              onLoad={() => setImgLoaded(true)}
+              style={{
+                position: 'absolute',
+                right: 0,
+                bottom: 0,
+                width: '62%',
+                height: '82%',
+                objectFit: 'cover',
+                objectPosition: 'top left',
+                opacity: imgLoaded ? 1 : 0,
+                transform: isHovered ? 'scale(1.2)' : 'scale(1)',
+                transformOrigin: 'bottom right',
+                transition: 'opacity 0.5s ease-out, transform 0.6s var(--ease-standard)',
+              }}
+            />
+          )}
+
+          {project.img && thumbVariant === 'fill' && (
+            /* Fill pattern: image fills the inner surface (or sits contained with padding for
+               icon-style thumbs). Hover zoom is handled by the shared .card-thumb CSS rule. */
+            <img
+              src={project.img}
+              alt={project.imgAlt}
+              className="card-thumb"
+              onLoad={() => setImgLoaded(true)}
+              style={{
+                position: 'absolute',
+                inset: project.imgContained ? 'var(--space-5)' : 0,
+                width: project.imgContained ? 'calc(100% - 2 * var(--space-5))' : '100%',
+                height: project.imgContained ? 'calc(100% - 2 * var(--space-5))' : '100%',
+                objectFit: project.imgContained ? 'contain' : 'cover',
+                opacity: imgLoaded ? 1 : 0,
+                transition: 'opacity 0.5s ease-out, transform 0.55s var(--ease-standard)',
+              }}
+            />
+          )}
+        </div>
+      </MediaCard>
+
+      {/* Text region below the card. 2-column grid: title + tags on the left,
+          description on the right; 40px column gap per the annotated spec.
+          8px inline padding on the row matches the LabCard treatment. */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
+          columnGap: 'var(--space-10)',
+          padding: '0 var(--space-2)',
+        }}
+      >
+        <div>
+          <h3 style={cardTitleStyle}>{project.title}</h3>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)', marginTop: 'var(--space-1)' }}>
+            {project.tags.map(tag => (
+              <span
+                key={tag}
+                className="card-tag"
+                style={{
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: 'var(--text-xs)',
+                  fontWeight: 500,
+                  letterSpacing: '.09em',
+                  textTransform: 'uppercase' as const,
+                }}
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
         {project.desc && (
-          <p
-            style={{
-              fontSize: 'var(--text-sm)',
-              lineHeight: 1.55,
-              fontWeight: 400,
-              color: 'var(--color-text-secondary)',
-              margin: 0,
-              transition: 'var(--transition-theme)',
-            }}
-          >
-            {project.desc}
-          </p>
+          <p style={cardDescStyle}>{project.desc}</p>
         )}
       </div>
     </div>
   )
+}
+
+/* Shared text styles for the ProjectCard and LabCard text regions — 16px title
+   and 14px light description per the card-redesign-brief spec. Kept inline
+   here (not extracted to a component) since only two consumers exist. */
+const cardTitleStyle: React.CSSProperties = {
+  fontSize: 'var(--text-base)',
+  fontWeight: 500,
+  lineHeight: 1.2,
+  letterSpacing: 0,
+  color: 'var(--color-text-title)',
+  margin: 0,
+  transition: 'var(--transition-theme)',
+}
+
+const cardDescStyle: React.CSSProperties = {
+  fontSize: 'var(--text-sm)',
+  fontWeight: 300,
+  lineHeight: 1.5,
+  color: 'var(--color-text-secondary)',
+  margin: 0,
+  transition: 'var(--transition-theme)',
 }
 
 export default function Home() {

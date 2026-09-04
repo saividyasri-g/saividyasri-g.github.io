@@ -218,6 +218,7 @@
   --radius-card: var(--primitive-radius-10);
   --radius-btn: var(--primitive-radius-11);
   --radius-widget: var(--primitive-radius-12);
+  --radius-media-card: var(--primitive-radius-12); /* Shared shell for ProjectCard / LabCard / About identity card. Semantic alias of --radius-widget so the media-card contract is independent of the widget one. */
   --radius-project-card: var(--primitive-radius-14);
   --radius-lg: var(--primitive-radius-16);
   --radius-toggle: var(--primitive-radius-20);
