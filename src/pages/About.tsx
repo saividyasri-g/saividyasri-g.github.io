@@ -220,7 +220,7 @@ export default function About() {
     fontSize: 'var(--text-base)',
     lineHeight: 1.55,
     color: 'var(--color-text-secondary)',
-    margin: '0 0 var(--space-4)',
+    margin: 'var(--space-2) 0 var(--space-4)',
     transition: 'var(--transition-theme)',
   }
 
@@ -235,36 +235,220 @@ export default function About() {
       <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: 'var(--space-20) var(--space-10) var(--space-20)', background: 'var(--color-surface-main)', transition: 'var(--transition-theme)' }}>
         <TopBar />
 
-            {/* ── Page header — matches the Home/Lab h1 treatment for consistency ── */}
+            {/* ── Page header — h1 + description, matches the Home/Lab treatment.
+                Description uses the same 14px secondary style with var(--space-3)
+                top margin per the annotated About frame. ── */}
             <h1
               style={{
                 fontSize: 'var(--text-md)',
                 lineHeight: 1.4,
                 fontWeight: 600,
-                
-                /* Matches Home/Lab header → description spacing (12px). */
-                margin: '0 0 var(--space-3)',
+                margin: 0,
                 color: 'var(--color-text-title)',
                 transition: 'var(--transition-theme)',
               }}
             >
               About
             </h1>
+            <p
+              style={{
+                fontSize: 'var(--text-base)',
+                lineHeight: 1.55,
+                fontWeight: 400,
+                color: 'var(--color-text-meta)',
+                margin: 'var(--space-3) 0 0',
+                transition: 'var(--transition-theme)',
+              }}
+            >
+              Hey there, my name is Sai. (rhymes with hi). I'm a product designer based in San Francisco Bay Area.
+            </p>
 
-            {/* ── Two-column intro: text left, sticky identity card right.
-                20px column gap + 40px row gap (for the ≤768px stacked state). ── */}
+            {/* Connect row — flows under the description as part of the header
+                block (no top margin), matching the Lab page pattern. */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
+              <span
+                style={{
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: 'var(--text-base)',
+                  lineHeight: 1.55,
+                  color: 'var(--color-text-meta)',
+                  transition: 'var(--transition-theme)',
+                }}
+              >
+                Connect with me on -
+              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-5)' }}>
+                {[
+                  {
+                    label: 'LinkedIn',
+                    href: 'https://www.linkedin.com/in/sai-vidyasri-giridharan-a98270146/',
+                    icon: '/icons/linkedin.svg',
+                  },
+                  {
+                    label: 'Email',
+                    href: 'mailto:vidya1997@gmail.com',
+                    icon: '/icons/mail.svg',
+                  },
+                ].map(contact => (
+                  /* Same nav-link hover treatment as Lab — see NavLinks.tsx. */
+                  <span
+                    key={contact.label}
+                    className="nav-link"
+                    style={{
+                      position: 'relative',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      padding: '0 6px',
+                      margin: '0 -6px',
+                      borderRadius: 'var(--radius-lg)',
+                      transition: 'var(--transition-theme)',
+                    }}
+                    onMouseEnter={() => { if (contact.icon === '/icons/mail.svg') setEmailHovered(true) }}
+                    onMouseLeave={() => { if (contact.icon === '/icons/mail.svg') setEmailHovered(false) }}
+                  >
+                    <span style={{ position: 'relative', zIndex: 1, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <a
+                        href={contact.href}
+                        target={contact.href.startsWith('mailto:') ? undefined : '_blank'}
+                        rel={contact.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          fontFamily: 'var(--font-sans)',
+                          fontSize: 'var(--text-base)',
+                          color: 'var(--color-text-meta)',
+                          textDecoration: 'none',
+                        }}
+                      >
+                        <span
+                          role="img"
+                          aria-label=""
+                          className="hover-accent-icon"
+                          style={{
+                            display: 'block',
+                            width: '14px',
+                            height: '14px',
+                            flexShrink: 0,
+                            maskImage: `url(${contact.icon})`,
+                            WebkitMaskImage: `url(${contact.icon})`,
+                            maskSize: 'contain',
+                            WebkitMaskSize: 'contain',
+                            maskRepeat: 'no-repeat',
+                            WebkitMaskRepeat: 'no-repeat',
+                            maskPosition: 'center',
+                            WebkitMaskPosition: 'center',
+                          }}
+                        />
+                        {contact.label}
+                      </a>
+                      {contact.icon === '/icons/mail.svg' && (
+                        <button
+                          type="button"
+                          aria-label={emailCopied ? 'Email address copied' : 'Copy email address'}
+                          tabIndex={emailHovered ? 0 : -1}
+                          onClick={e => {
+                            navigator.clipboard.writeText('vidya1997@gmail.com')
+                            setEmailCopied(true)
+                            e.currentTarget.blur()
+                            window.setTimeout(() => setEmailCopied(false), 1500)
+                          }}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '4px',
+                            height: '22px',
+                            padding: 0,
+                            border: 'none',
+                            background: 'none',
+                            color: emailCopied ? 'var(--color-accent)' : 'var(--color-text-meta)',
+                            cursor: 'pointer',
+                            opacity: emailCopied ? 1 : emailHovered ? 1 : 0,
+                            pointerEvents: emailHovered ? 'auto' : 'none',
+                            fontSize: 'var(--text-xs)',
+                            transition: 'color var(--duration-hover) var(--ease-standard), opacity var(--duration-hover) var(--ease-standard)',
+                          }}
+                          onMouseEnter={e => { if (!emailCopied) e.currentTarget.style.color = 'var(--color-accent)' }}
+                          onMouseLeave={e => { if (!emailCopied) e.currentTarget.style.color = 'var(--color-text-meta)' }}
+                        >
+                          {emailCopied ? (
+                            <>
+                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                                <path d="M20 6 9 17l-5-5" />
+                              </svg>
+                              Copied
+                            </>
+                          ) : (
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                              <rect x="9" y="9" width="13" height="13" rx="2" />
+                              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                            </svg>
+                          )}
+                        </button>
+                      )}
+                    </span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* ── Two-column intro: identity card left, bio right.
+                64px top gap from the header block per annotation. ── */}
             <div
               className="about-intro-grid"
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'minmax(0, 1fr) 300px',
+                gridTemplateColumns: '300px minmax(0, 1fr)',
                 columnGap: 'var(--space-5)',
                 rowGap: 'var(--space-10)',
                 alignItems: 'start',
+                marginTop: 'var(--space-16)',
                 marginBottom: 'var(--space-16)',
               }}
             >
-              {/* Left column — bio */}
+              {/* Left column — identity card. Sticky-then-releases: pins at
+                  top: var(--space-20) while the grid parent is in view. */}
+              <MediaCard
+                className="about-identity-card"
+                style={{
+                  position: 'sticky',
+                  top: 'var(--space-20)',
+                }}
+                innerStyle={{ aspectRatio: '1 / 1', position: 'relative' }}
+                contentAfter={
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--space-2)', padding: '0 var(--space-1)' }}>
+                    <span
+                      style={{
+                        fontFamily: 'var(--font-sans)',
+                        fontSize: 'var(--text-sm)',
+                        fontWeight: 300,
+                        lineHeight: 1.5,
+                        color: 'var(--color-text-meta)',
+                        transition: 'var(--transition-theme)',
+                      }}
+                    >
+                      Sai Vidyasri Giridharan
+                    </span>
+                    <span
+                      style={{
+                        fontFamily: 'var(--font-sans)',
+                        fontSize: 'var(--text-sm)',
+                        fontWeight: 300,
+                        lineHeight: 1.5,
+                        color: 'var(--color-text-meta)',
+                        transition: 'var(--transition-theme)',
+                      }}
+                    >
+                      she/her
+                    </span>
+                  </div>
+                }
+              >
+                <HoloAvatar />
+              </MediaCard>
+
+              {/* Right column — bio. */}
               <section>
                 <p style={bio}>
                   I design end-to-end digital product solutions to be intuitive. Along the way,
@@ -291,182 +475,6 @@ export default function About() {
                   grow into adulthood while keeping my inner child alive.
                 </p>
               </section>
-
-              {/* Right column — identity card. Same MediaCard shell as
-                  ProjectCard/LabCard; the text region sits INSIDE the outer
-                  card via MediaCard's contentAfter prop, matching the
-                  annotated identity-card wireframe. Sticky-then-releases:
-                  sticks at top: var(--space-20) while the grid parent is in
-                  view; releases when the grid ends. */}
-              <MediaCard
-                className="about-identity-card"
-                style={{
-                  position: 'sticky',
-                  top: 'var(--space-20)',
-                }}
-                innerStyle={{ aspectRatio: '1 / 1', position: 'relative' }}
-                contentAfter={
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', padding: '0 var(--space-2)' }}>
-                    {/* Name row — name left, "she/her" right (flex space-between). */}
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--space-2)' }}>
-                      <span
-                        style={{
-                          fontFamily: 'var(--font-sans)',
-                          fontSize: 'var(--text-sm)',
-                          fontWeight: 500,
-                          lineHeight: 1.5,
-                          color: 'var(--color-text-title)',
-                          transition: 'var(--transition-theme)',
-                        }}
-                      >
-                        Sai Vidyasri Giridharan
-                      </span>
-                      <span
-                        style={{
-                          fontFamily: 'var(--font-sans)',
-                          fontSize: 'var(--text-sm)',
-                          lineHeight: 1.5,
-                          color: 'var(--color-text-meta)',
-                          transition: 'var(--transition-theme)',
-                        }}
-                      >
-                        she/her
-                      </span>
-                    </div>
-
-                    {/* Contact links row — flex space-between; LinkedIn gets
-                        a left-side reserve equal to the copy icon (22px) reserved
-                        on the right of Email, keeping the row visually balanced. */}
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    {[
-                      {
-                        label: 'LinkedIn',
-                        href: 'https://www.linkedin.com/in/sai-vidyasri-giridharan-a98270146/',
-                        icon: '/icons/linkedin.svg',
-                      },
-                      {
-                        label: 'GitHub',
-                        href: 'https://github.com/saividyasri-g',
-                        icon: '/icons/github.svg',
-                      },
-                      {
-                        label: 'Email',
-                        href: 'mailto:vidya1997@gmail.com',
-                        icon: '/icons/mail.svg',
-                      },
-                    ].map(contact => (
-                    /* Hover treatment matches the Work/Lab/About nav tabs (NavLinks.tsx):
-                       .nav-link's hover CSS applies a solid --color-highlight-bg background
-                       (accent-derived, theme-aware). The .hover-accent-icon child transitions
-                       to --color-accent via the extended .nav-link hover selector in
-                       index.css. Wrapper is a <span> so the copy button sits inside the
-                       same highlight fill as the link, not beside it. */
-                    <span
-                      key={contact.label}
-                      className="nav-link"
-                      style={{
-                        position: 'relative',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '4px',
-                        padding: '4px 8px',
-                        margin: '-4px -8px',
-                        borderRadius: 'var(--radius-lg)',
-                        transition: 'var(--transition-theme)',
-                      }}
-                      onMouseEnter={() => { if (contact.icon === '/icons/mail.svg') setEmailHovered(true) }}
-                      onMouseLeave={() => { if (contact.icon === '/icons/mail.svg') setEmailHovered(false) }}
-                    >
-                      <span style={{ position: 'relative', zIndex: 1, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        <a
-                          href={contact.href}
-                          target={contact.href.startsWith('mailto:') ? undefined : '_blank'}
-                          rel={contact.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '4px',
-                            fontFamily: 'var(--font-sans)',
-                            fontSize: 'var(--text-sm)',
-                            /* Rest color matches nav tabs (--color-text-meta via .nav-link .fill-btn-label).
-                               The icon (.hover-accent-icon) inherits currentColor from this anchor. */
-                            color: 'var(--color-text-meta)',
-                            textDecoration: 'none',
-                          }}
-                        >
-                          {/* .hover-accent-icon owns background (defaults to currentColor so
-                              the glyph follows this link's text) and the hover→accent transition. */}
-                          <span
-                            role="img"
-                            aria-label=""
-                            className="hover-accent-icon"
-                            style={{
-                              display: 'block',
-                              width: '14px',
-                              height: '14px',
-                              flexShrink: 0,
-                              maskImage: `url(${contact.icon})`,
-                              WebkitMaskImage: `url(${contact.icon})`,
-                              maskSize: 'contain',
-                              WebkitMaskSize: 'contain',
-                              maskRepeat: 'no-repeat',
-                              WebkitMaskRepeat: 'no-repeat',
-                              maskPosition: 'center',
-                              WebkitMaskPosition: 'center',
-                            }}
-                          />
-                          {contact.label}
-                        </a>
-                        {contact.icon === '/icons/mail.svg' && (
-                          /* Always mounted (space reserved even when hidden) so its appearance on hover never changes this row's wrap/height. */
-                          <button
-                            type="button"
-                            aria-label={emailCopied ? 'Email address copied' : 'Copy email address'}
-                            tabIndex={emailHovered ? 0 : -1}
-                            onClick={() => {
-                              navigator.clipboard.writeText('vidya1997@gmail.com')
-                              setEmailCopied(true)
-                              window.setTimeout(() => setEmailCopied(false), 1500)
-                            }}
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              width: '22px',
-                              height: '22px',
-                              padding: 0,
-                              border: 'none',
-                              background: 'none',
-                              color: emailCopied ? 'var(--color-accent)' : 'var(--color-text-meta)',
-                              cursor: 'pointer',
-                              opacity: emailHovered ? 1 : 0,
-                              pointerEvents: emailHovered ? 'auto' : 'none',
-                              transition: 'color var(--duration-hover) var(--ease-standard), opacity var(--duration-hover) var(--ease-standard)',
-                            }}
-                            onMouseEnter={e => { if (!emailCopied) e.currentTarget.style.color = 'var(--color-accent)' }}
-                            onMouseLeave={e => { if (!emailCopied) e.currentTarget.style.color = 'var(--color-text-meta)' }}
-                          >
-                            {emailCopied ? (
-                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                                <path d="M20 6 9 17l-5-5" />
-                              </svg>
-                            ) : (
-                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                                <rect x="9" y="9" width="13" height="13" rx="2" />
-                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                              </svg>
-                            )}
-                          </button>
-                        )}
-                      </span>
-                    </span>
-                  ))}
-                    </div>
-                  </div>
-                }
-              >
-                <HoloAvatar />
-              </MediaCard>
             </div>
 
             {/* ── Toolkit ── */}

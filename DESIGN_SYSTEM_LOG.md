@@ -131,3 +131,34 @@ The card's border is treated as the block's content edge, exactly like a text li
 **Known deviations from a literal reading of the brief**, for the record:
 - Tag examples in the brief ("Enterprise", "B2B", "100K+ downloads") were illustrative of the *format*, not literal required copy — actual chips use the project's real existing tags/status/year rather than inventing a metric that isn't part of the current case-study content.
 - Added a middot (`·`) separator between chips: several real tags are themselves two words ("Enterprise Design"), so adjacent chips with no separator read as one run-on string.
+
+---
+
+### Top-level page header block (h1 + description + inline label-links row)
+**Status:** Committed — 2026-09-10
+
+**Where used:** `src/pages/Home.tsx`, `src/pages/Lab.tsx`, `src/pages/About.tsx`. Any new top-level page (Work, Lab, About peers) follows this pattern.
+
+**Structure:** `h1` → `<p>` description → optional inline `<div>` label-links row. All three blocks share the same left edge; the label-links row flows directly under the description with no top margin, as if part of the same paragraph.
+
+**Type + color tokens (site-wide, aligned 2026-09-10):**
+
+| Element | Font size | Weight | Color | Notes |
+|---|---|---|---|---|
+| Page title (h1) | `var(--text-md)` | 600 | `--color-text-title` | `line-height: 1.4`, `letter-spacing: -0.005em` on Home/Lab; About omits letter-spacing. `margin: 0` — the description owns the top gap. |
+| Page description (`<p>`) | `var(--text-base)` | 400 | `--color-text-meta` | `line-height: 1.55`, `margin: var(--space-3) 0 0` (12px top gap from h1). Color changed from `--color-text-secondary` → `--color-text-meta` — meta reads as a lighter supporting layer that separates cleanly from the primary body copy used inside sections. |
+| Inline label ("Connect with me on:", "Find my experimental stuff at:") | `var(--text-base)` | 400 (default) | `--color-text-meta` | `line-height: 1.55` — matches the description so the row reads as a wrapped continuation. No top margin; the flex row sits directly under the description block. |
+| Link labels (LinkedIn, Email, Github, Instagram) | `var(--text-sm)` | 400 | `--color-text-meta` | 14px, meta color at rest; hover treatment inherited from `.nav-link` (accent-derived highlight fill) — see `NavLinks.tsx`. |
+
+**Layout tokens:**
+- Description → next content block: `var(--space-16)` (64px).
+- Label-links row → next content block: `var(--space-16)` on the row's `margin-bottom`.
+- Label ↔ links horizontal gap and inter-link gap: `var(--space-5)` (20px).
+
+**Why label size = description size:** the label reads as part of the description's second line rather than a distinct UI chrome element. Keeping them at the same 16px / same line-height means the row visually wraps under the description without introducing a new type step.
+
+**Why color = `--color-text-meta` (not `-secondary`):** description text on top-level pages sits *above* the section-level body copy (which uses `--color-text-secondary` inside components like `LabCard`, `ProjectCard`, case-study prose). Meta is the correct role for supporting sub-header copy; secondary is reserved for readable body text. This distinction lets a page introduction feel lighter than its section content, matching the annotated Figma frames.
+
+**Not part of this block** (kept as their own patterns):
+- Card descriptions inside `LabCard` / `ProjectCard` — still `--color-text-secondary` (body-copy role, not sub-header).
+- Case-study eyebrows and subheads — governed by the case-study vertical-rhythm entry above.

@@ -5,7 +5,6 @@ import MediaCard from '../components/ui/MediaCard'
 import Footer from '../components/ui/Footer'
 
 interface LabTile {
-  tags: string[]
   desc: string
   href?: string
   /** Static image thumbnail. */
@@ -13,14 +12,11 @@ interface LabTile {
   /** Live component thumbnail (e.g. the hologram effect) — takes precedence over `thumb`. */
   thumbNode?: ReactNode
   thumbAspect?: string
-  /** Small glyph shown above the tags row, for cards with no real screenshot to use as a thumbnail (e.g. agent tiles). */
-  icon?: string
 }
 
 /** Lab tile — same visual language as Work's ProjectCard. MediaCard renders the
-    thumbnail/placeholder shell; below it, an optional icon glyph, tags row, and
-    a 14px/light description sit in an 8px h-padded region separated from the
-    card by an 8px gap. */
+    thumbnail/placeholder shell; a 14px/light description sits below it in an
+    8px h-padded region separated from the card by an 8px gap. */
 function LabCard({ tile }: { tile: LabTile }) {
   const [imgLoaded, setImgLoaded] = useState(false)
   const hasThumb = !!(tile.thumbNode || tile.thumb)
@@ -69,77 +65,21 @@ function LabCard({ tile }: { tile: LabTile }) {
         )}
       </MediaCard>
 
-      {/* Text region below the card. 8px inline padding matches the annotated spec;
-          contents (icon → tags → description) stack vertically. */}
-      <div style={{ padding: '0 var(--space-2)', display: 'flex', flexDirection: 'column' }}>
-        {tile.icon && (
-          /* --icon-color set on the wrapper feeds .hover-accent-icon's background,
-             which lets the card-level hover selector override it with the accent. */
-          <div
-            style={{
-              width: '40px',
-              height: '40px',
-              borderRadius: 'var(--radius-sm)',
-              background: 'var(--color-surface-card)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginBottom: 'var(--space-4)',
-              transition: 'var(--transition-theme)',
-              ['--icon-color' as string]: 'var(--color-text-title)',
-            }}
-          >
-            <div
-              role="img"
-              aria-label=""
-              className="hover-accent-icon"
-              style={{
-                width: '22px',
-                height: '22px',
-                maskImage: `url(${tile.icon})`,
-                WebkitMaskImage: `url(${tile.icon})`,
-                maskSize: 'contain',
-                WebkitMaskSize: 'contain',
-                maskRepeat: 'no-repeat',
-                WebkitMaskRepeat: 'no-repeat',
-                maskPosition: 'center',
-                WebkitMaskPosition: 'center',
-              }}
-            />
-          </div>
-        )}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)', marginBottom: 'var(--space-2)' }}>
-          {tile.tags.map(tag => (
-            <span
-              key={tag}
-              className="card-tag"
-              style={{
-                fontFamily: 'var(--font-sans)',
-                fontSize: 'var(--text-xs)',
-                fontWeight: 500,
-                letterSpacing: '.09em',
-                textTransform: 'uppercase' as const,
-              }}
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-        {/* Description — 14px, light weight, 150% line-height, secondary color.
-            Matches the spec shared with ProjectCard's description column. */}
-        <p
-          style={{
-            fontSize: 'var(--text-sm)',
-            fontWeight: 300,
-            lineHeight: 1.5,
-            color: 'var(--color-text-secondary)',
-            margin: 0,
-            transition: 'var(--transition-theme)',
-          }}
-        >
-          {tile.desc}
-        </p>
-      </div>
+      {/* Description below the card — 14px, light weight, 150% line-height,
+          secondary color; 8px inline padding matches the annotated spec. */}
+      <p
+        style={{
+          padding: '0 var(--space-2)',
+          fontSize: 'var(--text-sm)',
+          fontWeight: 300,
+          lineHeight: 1.5,
+          color: 'var(--color-text-secondary)',
+          margin: 0,
+          transition: 'var(--transition-theme)',
+        }}
+      >
+        {tile.desc}
+      </p>
     </>
   )
 
@@ -236,7 +176,6 @@ export default function Lab() {
 
   // Column 1 (top block)
   const holoTile: LabTile = {
-    tags: ['CSS', 'Vibe-code'],
     desc: 'I made a css-layered hologram inspired from Kyle Turman’s website. It’s a pretty cool css trick.',
     thumbNode: (
       <div style={{ position: 'relative', width: '100%', height: '100%' }}>
@@ -249,21 +188,16 @@ export default function Lab() {
     href: '/experiments/hologram/index.html',
   }
   const researchAgentTile: LabTile = {
-    tags: ['Claude Code'],
     desc: 'A second agent for deeper company or domain research based on my rules and hands me a good material before conversations.',
     href: 'https://github.com/saividyasri-g/company-intel',
-    icon: '/icons/agent.svg',
   }
 
   // Column 2 (top block)
   const scraperAgentTile: LabTile = {
-    tags: ['Claude Code'],
     desc: 'A job-scraper agent I built for myself - pulls listings, adds company intel, tracks applications. Seems like a necessity in 2026.',
     href: 'https://github.com/saividyasri-g/job-scraper',
-    icon: '/icons/agent.svg',
   }
   const screenprintTile: LabTile = {
-    tags: ['Visual Effect'],
     desc: 'I explored screen print effect on images. Combining this with hologram trick led to some good outputs.',
     thumb: '/experiments/screenprint-thumb.png',
     href: '/experiments/screenprint/index.html',
@@ -271,14 +205,12 @@ export default function Lab() {
 
   // Bottom row
   const comicsTile: LabTile = {
-    tags: ['Illustration'],
     desc: 'I create comic illustrations in a weirdly ugly-cute aesthetic. An ongoing side thing.',
     thumb: '/comic.jpeg',
     thumbAspect: '2 / 3',
     href: 'https://www.instagram.com/imafartisttoo/',
   }
   const paintingTile: LabTile = {
-    tags: ['Painting'],
     desc: 'Painting was one of the many classes my mom signed me up for as a kid, and one of the few that stuck. Lately, trying to pick it back up.',
     thumbNode: (
       <FannedPhotos images={['/painting/IMG_7703.jpeg', '/painting/IMG_7704.jpeg', '/painting/IMG_7705.jpeg']} />
@@ -316,13 +248,97 @@ export default function Lab() {
             fontSize: 'var(--text-base)',
             lineHeight: 1.55,
             fontWeight: 400,
-            color: 'var(--color-text-secondary)',
-            margin: '0 0 var(--space-10)',
+            color: 'var(--color-text-meta)',
+            margin: 0,
             transition: 'var(--transition-theme)',
           }}
         >
-          In-progress experiments, agents I've built for myself, and things I make by hand.
+          In-progress experiments, agents I've built through AI-assisted coding, and a few things I make by hand.
         </p>
+
+        {/* "Find my experimental stuff at:" + GitHub / Instagram — flows directly
+            under the description as if it's part of the same paragraph (no top
+            margin). Same nav-link treatment as About's Connect row. 64px bottom
+            gap before the tile grid preserves the header→grid rhythm. */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 'var(--space-2)',
+            marginBottom: 'var(--space-16)',
+            flexWrap: 'wrap',
+          }}
+        >
+          <span
+            style={{
+              fontFamily: 'var(--font-sans)',
+              fontSize: 'var(--text-base)',
+              lineHeight: 1.55,
+              color: 'var(--color-text-meta)',
+              transition: 'var(--transition-theme)',
+            }}
+          >
+            Find my experimental stuff on -
+          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-5)' }}>
+            {[
+              { label: 'Github', href: 'https://github.com/saividyasri-g', icon: '/icons/github.svg' },
+              { label: 'Instagram', href: 'https://www.instagram.com/imafartisttoo/', icon: '/icons/instagram.svg' },
+            ].map(link => (
+              <span
+                key={link.label}
+                className="nav-link"
+                style={{
+                  position: 'relative',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  padding: '0 6px',
+                  margin: '0 -6px',
+                  borderRadius: 'var(--radius-lg)',
+                  transition: 'var(--transition-theme)',
+                }}
+              >
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    position: 'relative',
+                    zIndex: 1,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    fontFamily: 'var(--font-sans)',
+                    fontSize: 'var(--text-base)',
+                    color: 'var(--color-text-meta)',
+                    textDecoration: 'none',
+                  }}
+                >
+                  <span
+                    role="img"
+                    aria-label=""
+                    className="hover-accent-icon"
+                    style={{
+                      display: 'block',
+                      width: '14px',
+                      height: '14px',
+                      flexShrink: 0,
+                      maskImage: `url(${link.icon})`,
+                      WebkitMaskImage: `url(${link.icon})`,
+                      maskSize: 'contain',
+                      WebkitMaskSize: 'contain',
+                      maskRepeat: 'no-repeat',
+                      WebkitMaskRepeat: 'no-repeat',
+                      maskPosition: 'center',
+                      WebkitMaskPosition: 'center',
+                    }}
+                  />
+                  {link.label}
+                </a>
+              </span>
+            ))}
+          </div>
+        </div>
 
         {/* Top block — two independent flex columns (not a row-locked grid), so each stack's total height is free to differ.
             Both rows collapse to a single stacked column on mobile via .lab-cards-row (see index.css ≤768). */}
