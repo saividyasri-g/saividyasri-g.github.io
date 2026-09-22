@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import HoloAvatar from '../components/HoloAvatar'
 import TopBar from '../components/layout/TopBar'
 import MediaCard from '../components/ui/MediaCard'
@@ -12,6 +12,12 @@ interface LabTile {
   /** Live component thumbnail (e.g. the hologram effect) — takes precedence over `thumb`. */
   thumbNode?: ReactNode
   thumbAspect?: string
+  /** When true, the card fills its grid row height instead of sizing from `thumbAspect`.
+   *  Used to bottom-align a shorter tile with a taller sibling in the same row. */
+  fill?: boolean
+  /** Accent-colored cursor-follow tooltip label shown on hover (e.g. "View demo",
+   *  "View GitHub"). Omitted for cards without an href. */
+  tooltipLabel?: string
 }
 
 /** Lab tile — same visual language as Work's ProjectCard. MediaCard renders the
@@ -19,8 +25,44 @@ interface LabTile {
     8px h-padded region separated from the card by an 8px gap. */
 function LabCard({ tile }: { tile: LabTile }) {
   const [imgLoaded, setImgLoaded] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
+  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0, fromRight: false, fromBottom: false })
   const hasThumb = !!(tile.thumbNode || tile.thumb)
   const clickable = !!tile.href
+  const showTooltip = clickable && !!tile.tooltipLabel
+
+  const onMouseMove = (e: React.MouseEvent) => {
+    if (!showTooltip) return
+    const rect = e.currentTarget.getBoundingClientRect()
+    const x = e.clientX - rect.left
+    const y = e.clientY - rect.top
+    setCursorPos({ x, y, fromRight: x > rect.width / 2, fromBottom: y > rect.height / 2 })
+  }
+
+  const tooltip = showTooltip && isHovered ? (
+    <span
+      aria-hidden
+      style={{
+        position: 'absolute',
+        left: cursorPos.x,
+        top: cursorPos.y,
+        transform: `translate(${cursorPos.fromRight ? 'calc(-100% - 14px)' : '14px'}, ${cursorPos.fromBottom ? 'calc(-100% - 14px)' : '14px'})`,
+        zIndex: 2,
+        pointerEvents: 'none',
+        background: 'var(--color-accent)',
+        color: '#fff',
+        fontFamily: 'var(--font-sans)',
+        fontWeight: 500,
+        fontSize: 'var(--text-xs)',
+        letterSpacing: '0.01em',
+        padding: '6px 10px',
+        borderRadius: 'var(--radius-full)',
+        whiteSpace: 'nowrap',
+      }}
+    >
+      {tile.tooltipLabel}
+    </span>
+  ) : null
 
   const outerStyle: React.CSSProperties = {
     position: 'relative',
@@ -29,8 +71,14 @@ function LabCard({ tile }: { tile: LabTile }) {
     /* 8px gap between MediaCard and the text region, matching ProjectCard + spec. */
     gap: 'var(--space-2)',
     textDecoration: 'none',
+    /* Anchor the whole card to the secondary text color so the clickable
+       (<a>) variant doesn't inherit the browser default link color. */
+    color: 'var(--color-text-secondary)',
     cursor: clickable ? 'pointer' : 'default',
     transition: 'var(--transition-theme)',
+    /* fill mode: card fills its grid row height so a shorter tile bottom-aligns
+       with a taller sibling. MediaCard becomes flex:1 below. */
+    ...(tile.fill ? { height: '100%' } : null),
   }
 
   const content = (
@@ -38,7 +86,12 @@ function LabCard({ tile }: { tile: LabTile }) {
       {/* MediaCard shell — 4px padding + 12px radius + hair border, inner surface
           fills with --color-surface-main. Thumbnail (image or live component) sits
           inside the inner surface; non-thumbnail cards get an empty surface. */}
-      <MediaCard innerStyle={{ position: 'relative', aspectRatio: tile.thumbAspect ?? '1 / 1' }}>
+      <MediaCard
+        style={tile.fill ? { flex: 1 } : undefined}
+        innerStyle={tile.fill
+          ? { position: 'relative' }
+          : { position: 'relative', aspectRatio: tile.thumbAspect ?? '1 / 1' }}
+      >
         {hasThumb && (
           <div
             className="card-thumb-wrap"
@@ -72,7 +125,7 @@ function LabCard({ tile }: { tile: LabTile }) {
           padding: '0 var(--space-2)',
           fontSize: 'var(--text-sm)',
           fontWeight: 300,
-          lineHeight: 1.5,
+          lineHeight: 1.6,
           color: 'var(--color-text-secondary)',
           margin: 0,
           transition: 'var(--transition-theme)',
@@ -88,136 +141,154 @@ function LabCard({ tile }: { tile: LabTile }) {
   }
 
   return (
-    <a href={tile.href} target="_blank" rel="noopener noreferrer" className="lab-card" style={outerStyle}>
+    <a
+      href={tile.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="lab-card"
+      style={outerStyle}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onMouseMove={onMouseMove}
+    >
+      {tooltip}
       {content}
     </a>
   )
 }
 
-const SHUFFLE_S = 1.2
-const LIFT_SCALE = 1.18
+/** Hover-driven slideshow used as the painting card thumb. Fills the MediaCard
+ *  inner surface edge-to-edge (no padding, no per-image radius). On hover,
+ *  cycles images with a horizontal slide; on mouse leave, resets to the first. */
+function HoverSlideshow({ images, interval = 1200 }: { images: string[]; interval?: number }) {
+  const [index, setIndex] = useState(0)
+  const timerRef = useRef<number | null>(null)
 
-/** Painting photos laid out like a fanned-out stack of cards — centered, rotated outward from the middle image, middle image on top. Hovering a card that's peeking out from behind shuffles it to front: it lifts, carries over to the front slot, and settles back down — all one continuous `@keyframes` timeline (`painting-card-to-front` in index.css) rather than several transitions stitched together in JS, so the motion doesn't step between phases. The other cards in the stack ease over to their new offsets on a plain `transition` at the same time. */
-function FannedPhotos({ images }: { images: string[] }) {
-  const [order, setOrder] = useState(images)
-  const [lift, setLift] = useState<{ src: string; fromX: number; fromRot: number } | null>(null)
-
-  const bringToFront = (src: string) => {
-    if (lift) return
-    const mid = (order.length - 1) / 2
-    const fromIndex = order.indexOf(src)
-    if (fromIndex === mid) return
-    const fromOffset = fromIndex - mid
-    setLift({ src, fromX: fromOffset * 56, fromRot: fromOffset * 9 })
-    setOrder(prev => {
-      const rest = prev.filter(s => s !== src)
-      const insertAt = Math.floor(rest.length / 2)
-      return [...rest.slice(0, insertAt), src, ...rest.slice(insertAt)]
-    })
+  const stop = () => {
+    if (timerRef.current !== null) {
+      window.clearInterval(timerRef.current)
+      timerRef.current = null
+    }
+  }
+  const start = () => {
+    if (timerRef.current !== null) return
+    timerRef.current = window.setInterval(() => {
+      setIndex(i => (i + 1) % images.length)
+    }, interval)
   }
 
-  const mid = (order.length - 1) / 2
+  useEffect(() => stop, [])
 
   return (
-    <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-      {order.map((src, i) => {
-        const offset = i - mid
-        const isLifting = lift?.src === src
-
-        const style: React.CSSProperties = {
-          position: 'absolute',
-          top: '50%',
-          left: '50%',
-          width: '52%',
-          aspectRatio: '4 / 5',
-          zIndex: isLifting ? order.length + 1 : order.length - Math.abs(offset),
-          borderRadius: 'var(--radius-sm)',
-          overflow: 'hidden',
-          border: '4px solid #fff',
-          boxShadow: isLifting ? '0 20px 40px rgba(0,0,0,0.3)' : '0 10px 24px rgba(0,0,0,0.2)',
-        }
-
-        if (isLifting && lift) {
-          Object.assign(style, {
-            '--from-x': `${lift.fromX}px`,
-            '--from-rot': `${lift.fromRot}deg`,
-            '--to-x': `${offset * 56}px`,
-            '--to-rot': `${offset * 9}deg`,
-            '--lift-scale': LIFT_SCALE,
-            animation: `painting-card-to-front ${SHUFFLE_S}s var(--ease-standard) forwards`,
-          })
-        } else {
-          style.transform = `translate(-50%, -50%) translateX(${offset * 56}px) rotate(${offset * 9}deg) scale(1)`
-          style.transition = `transform ${SHUFFLE_S}s var(--ease-standard), box-shadow ${SHUFFLE_S}s var(--ease-standard)`
-        }
-
-        return (
-          <div
-            key={src}
-            className="painting-card"
-            onMouseEnter={() => bringToFront(src)}
-            onAnimationEnd={() => setLift(cur => (cur?.src === src ? null : cur))}
-            style={style}
-          >
-            <img
-              src={src}
-              alt=""
-              style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }}
-            />
-          </div>
-        )
-      })}
+    <div
+      onMouseEnter={start}
+      onMouseLeave={() => { stop(); setIndex(0) }}
+      style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}
+    >
+      {images.map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt=""
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            transform: `translateX(${(i - index) * 100}%)`,
+            transition: 'transform 0.5s var(--ease-standard)',
+            display: 'block',
+          }}
+        />
+      ))}
     </div>
   )
 }
 
+/** Autoplay-muted-loop video used as a LabCard thumbnail. Rendered inside the
+ *  absolutely-positioned .card-thumb-wrap so it fills the MediaCard inner surface. */
+function VideoThumb({ src }: { src: string }) {
+  return (
+    <video
+      src={src}
+      autoPlay
+      loop
+      muted
+      playsInline
+      style={{
+        position: 'absolute',
+        inset: 0,
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        display: 'block',
+      }}
+    />
+  )
+}
+
 export default function Lab() {
-  const colGap = 'var(--space-6)'
+  const colGap = 'var(--space-10)'
 
   // Column 1 (top block)
   const holoTile: LabTile = {
-    desc: 'I made a css-layered hologram inspired from Kyle Turman’s website. It’s a pretty cool css trick.',
+    desc: 'I made a css-layered hologram inspired from Kyle Turman’s website. Move your cursor over it.',
     thumbNode: (
       <div style={{ position: 'relative', width: '100%', height: '100%' }}>
         <HoloAvatar />
       </div>
     ),
-    // Shorter than the default 1/1 square — trims the column so this card's stack
-    // bottoms out flush with the Visual Effect card at the bottom of column 2.
-    thumbAspect: '15 / 14',
+    // Fills its grid row so its bottom aligns with the row's taller sibling
+    // (screenprint at 16/10 in the 2/3 slot).
+    fill: true,
     href: '/experiments/hologram/index.html',
+    tooltipLabel: 'View demo',
   }
-  const researchAgentTile: LabTile = {
-    desc: 'A second agent for deeper company or domain research based on my rules and hands me a good material before conversations.',
-    href: 'https://github.com/saividyasri-g/company-intel',
-  }
-
   // Column 2 (top block)
   const scraperAgentTile: LabTile = {
-    desc: 'A job-scraper agent I built for myself - pulls listings, adds company intel, tracks applications. Seems like a necessity in 2026.',
+    desc: 'Agent that pulls job openings of my interest and keeps track of them, upon the command - "jobs" on my terminal.',
+    thumbNode: <VideoThumb src="/lab/job-scraper.mp4" />,
+    thumbAspect: '16 / 10',
     href: 'https://github.com/saividyasri-g/job-scraper',
+    tooltipLabel: 'View GitHub',
   }
   const screenprintTile: LabTile = {
-    desc: 'I explored screen print effect on images. Combining this with hologram trick led to some good outputs.',
-    thumb: '/experiments/screenprint-thumb.png',
+    desc: 'I explored screen print effect on images. Combining this with hologram trick led to some fun outputs.',
+    thumbNode: <VideoThumb src="/lab/screenprint.mp4" />,
+    thumbAspect: '16 / 10',
     href: '/experiments/screenprint/index.html',
+    tooltipLabel: 'View demo',
+  }
+
+  // AI Inference tile temporarily hidden from the bento — screenprint occupies
+  // its slot in Row 2. Restore by adding it back into the grid below.
+  // const aiInferenceTile: LabTile = {
+  //   desc: 'Investigated buying journey of AI inference tools in mid-size companies, and how that should shape the intake interaction.',
+  //   thumb: '/ai_inference/header.png',
+  //   thumbAspect: '16 / 10',
+  //   href: '#/ai-inference-tools',
+  // }
+  const courseCompassTile: LabTile = {
+    desc: 'An AI-assisted course discovery concept that helps students identify curriculum paths based on goals, constraints, and prior knowledge.',
+    thumbNode: <VideoThumb src="/lab/course-compass.mp4" />,
+    thumbAspect: '16 / 10',
   }
 
   // Bottom row
   const comicsTile: LabTile = {
-    desc: 'I create comic illustrations in a weirdly ugly-cute aesthetic. An ongoing side thing.',
+    desc: 'I create comic illustrations. I post them on my Instagram, and sometimes I print them as zines.',
     thumb: '/comic.jpeg',
-    thumbAspect: '2 / 3',
+    thumbAspect: '4 / 3',
     href: 'https://www.instagram.com/imafartisttoo/',
+    tooltipLabel: 'View comics',
   }
   const paintingTile: LabTile = {
-    desc: 'Painting was one of the many classes my mom signed me up for as a kid, and one of the few that stuck. Lately, trying to pick it back up.',
+    desc: 'Painting was one of the many classes my mom signed me up for as a kid, and one of the few that stuck.',
     thumbNode: (
-      <FannedPhotos images={['/painting/IMG_7703.jpeg', '/painting/IMG_7704.jpeg', '/painting/IMG_7705.jpeg']} />
+      <HoverSlideshow images={['/painting/IMG_7703.jpeg', '/painting/IMG_7704.jpeg', '/painting/IMG_7705.jpeg']} />
     ),
-    // Taller than 4/3 — bottoms this card out flush with the Illustration
-    // card beside it in the bottom row.
-    thumbAspect: '6 / 5',
+    thumbAspect: '4 / 3',
   }
 
   return (
@@ -233,9 +304,8 @@ export default function Lab() {
         <h1
           style={{
             fontSize: 'var(--text-md)',
-            lineHeight: 1.4,
+            lineHeight: 1.2,
             fontWeight: 600,
-            letterSpacing: '-0.005em',
             margin: '0 0 var(--space-3)',
             color: 'var(--color-text-title)',
             transition: 'var(--transition-theme)',
@@ -246,7 +316,7 @@ export default function Lab() {
         <p
           style={{
             fontSize: 'var(--text-base)',
-            lineHeight: 1.55,
+            lineHeight: 1.6,
             fontWeight: 400,
             color: 'var(--color-text-meta)',
             margin: 0,
@@ -256,111 +326,67 @@ export default function Lab() {
           In-progress experiments, agents I've built through AI-assisted coding, and a few things I make by hand.
         </p>
 
-        {/* "Find my experimental stuff at:" + GitHub / Instagram — flows directly
-            under the description as if it's part of the same paragraph (no top
-            margin). Same nav-link treatment as About's Connect row. 64px bottom
-            gap before the tile grid preserves the header→grid rhythm. */}
-        <div
+        {/* Experimental-links line — inline underlined hyperlinks reading as one
+            sentence that continues from the description above. No pill/hover
+            chrome, no icons. 64px bottom gap preserves the header→grid rhythm. */}
+        <p
           style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 'var(--space-2)',
-            marginBottom: 'var(--space-16)',
-            flexWrap: 'wrap',
+            fontFamily: 'var(--font-sans)',
+            fontSize: 'var(--text-base)',
+            lineHeight: 1.6,
+            color: 'var(--color-text-meta)',
+            margin: 'var(--space-1) 0 var(--space-16)',
+            transition: 'var(--transition-theme)',
           }}
         >
-          <span
-            style={{
-              fontFamily: 'var(--font-sans)',
-              fontSize: 'var(--text-base)',
-              lineHeight: 1.55,
-              color: 'var(--color-text-meta)',
-              transition: 'var(--transition-theme)',
-            }}
+          See my work on{' '}
+          <a
+            href="https://github.com/saividyasri-g"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link"
           >
-            Find my experimental stuff on -
-          </span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-5)' }}>
-            {[
-              { label: 'Github', href: 'https://github.com/saividyasri-g', icon: '/icons/github.svg' },
-              { label: 'Instagram', href: 'https://www.instagram.com/imafartisttoo/', icon: '/icons/instagram.svg' },
-            ].map(link => (
-              <span
-                key={link.label}
-                className="nav-link"
-                style={{
-                  position: 'relative',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  padding: '0 6px',
-                  margin: '0 -6px',
-                  borderRadius: 'var(--radius-lg)',
-                  transition: 'var(--transition-theme)',
-                }}
-              >
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    position: 'relative',
-                    zIndex: 1,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    fontFamily: 'var(--font-sans)',
-                    fontSize: 'var(--text-base)',
-                    color: 'var(--color-text-meta)',
-                    textDecoration: 'none',
-                  }}
-                >
-                  <span
-                    role="img"
-                    aria-label=""
-                    className="hover-accent-icon"
-                    style={{
-                      display: 'block',
-                      width: '14px',
-                      height: '14px',
-                      flexShrink: 0,
-                      maskImage: `url(${link.icon})`,
-                      WebkitMaskImage: `url(${link.icon})`,
-                      maskSize: 'contain',
-                      WebkitMaskSize: 'contain',
-                      maskRepeat: 'no-repeat',
-                      WebkitMaskRepeat: 'no-repeat',
-                      maskPosition: 'center',
-                      WebkitMaskPosition: 'center',
-                    }}
-                  />
-                  {link.label}
-                </a>
-              </span>
-            ))}
-          </div>
-        </div>
+            Github
+          </a>
+          {' '}and{' '}
+          <a
+            href="https://www.instagram.com/imafartisttoo/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link"
+          >
+            Instagram
+          </a>
+          .
+        </p>
 
-        {/* Top block — two independent flex columns (not a row-locked grid), so each stack's total height is free to differ.
-            Both rows collapse to a single stacked column on mobile via .lab-cards-row (see index.css ≤768). */}
-        <div className="lab-cards-row" style={{ display: 'flex', gap: colGap }}>
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: colGap }}>
-            <LabCard tile={holoTile} />
-            <LabCard tile={researchAgentTile} />
-          </div>
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: colGap }}>
-            <LabCard tile={scraperAgentTile} />
-            <LabCard tile={screenprintTile} />
-          </div>
-        </div>
-
-        {/* Bottom row — comics narrower, painting wider. */}
-        <div className="lab-cards-row" style={{ display: 'flex', gap: colGap, marginTop: colGap }}>
-          <div style={{ flex: '1' }}>
-            <LabCard tile={comicsTile} />
-          </div>
-          <div style={{ flex: '1.8' }}>
-            <LabCard tile={paintingTile} />
-          </div>
+        {/* Bento grid — 6 equal columns so full-width, half-width, and 2/3-width
+            slots all divide cleanly. Every tile is 16/10 aspect so heights within
+            each row match automatically at equal widths.
+              Row 1: Course Compass (full-width, span 6)
+              Row 2: Hologram (1/3, span 2) | Screenprint (2/3, span 4)
+              Row 3: Scraper (full-width, span 6)
+              Row 4: Instagram/comics (span 3) | Painting (span 3)
+            Collapses to a single stacked column ≤768px via .lab-bento (index.css). */}
+        <div
+          className="lab-bento"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(6, 1fr)',
+            gap: colGap,
+            alignItems: 'stretch',
+          }}
+        >
+          {/* Row 1 — Course Compass full width */}
+          <div style={{ gridColumn: '1 / -1' }}><LabCard tile={courseCompassTile} /></div>
+          {/* Row 2 — Hologram (1/3) + Screenprint (2/3) */}
+          <div style={{ gridColumn: 'span 2' }}><LabCard tile={holoTile} /></div>
+          <div style={{ gridColumn: 'span 4' }}><LabCard tile={screenprintTile} /></div>
+          {/* Row 3 — Scraper full width */}
+          <div style={{ gridColumn: '1 / -1' }}><LabCard tile={scraperAgentTile} /></div>
+          {/* Row 4 — Instagram + Painting, equal halves */}
+          <div style={{ gridColumn: 'span 3' }}><LabCard tile={comicsTile} /></div>
+          <div style={{ gridColumn: 'span 3' }}><LabCard tile={paintingTile} /></div>
         </div>
         <Footer />
       </div>

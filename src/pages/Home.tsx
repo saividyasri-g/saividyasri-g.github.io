@@ -16,6 +16,13 @@ interface Project {
   desc: string
   imgAlt: string
   img: string | null
+  /** Optional looping video used as the default thumbnail (replaces `img` at rest).
+   *  Fills the card the same way `imgHover` does; used together with `imgHover`
+   *  to crossfade from a looping video to a still on hover. */
+  imgVideo?: string
+  /** Optional second thumbnail — corner-tile variant crossfades from `img`/`imgVideo`
+   *  to `imgHover` on hover (Figma-style smart animate between two frames). */
+  imgHover?: string
   href: string
   comingSoon?: boolean
   /** Fill-variant only: pad and object-fit: contain instead of cover — for icons/diagrams that shouldn't bleed to the edges. Ignored by the corner-tile variant. */
@@ -26,51 +33,47 @@ interface Project {
 
 const projects: Project[] = [
   {
-    tags: ['Enterprise - SaaS', '100K+ Downloads'],
-    title: 'Vehicle Service Management Tools',
+    tags: ['B2B', 'SaaS', 'Shipped • 2023'],
+    title: 'Vehicle Service Management Tool',
     desc: 'Dashboard and workshop floor visualisation tool for Service Managers to manage vehicle service operations efficiently.',
-    img: '/hmc/hmc-thumbnail.png',
+    img: '/hmc/thumbnail/hmc-thumbnail-default.png',
+    imgVideo: '/hmc/thumbnail/hmc-thumbnail.mp4',
     imgAlt: 'Service manager dashboard on tablet and mobile',
     href: '#/hmc',
   },
   {
-    tags: ['Enterprise', 'Internal Compliance Tool'],
-    title: 'Supervision Investigation Tool',
+    tags: ['Enterprise', 'Compliance','Shipped • 2024'],
+    title: 'Incident Supervision Workbench',
     desc: 'Redesigned how managers at Fidelity Investments find the associate responsible for a compliance incident and file a supervision report.',
     img: '/fidelity/thumbnail.png',
+    imgVideo: '/fidelity/fid-thumbnail.mp4',
     imgAlt: 'Fidelity compliance system redesign — dashboard overview',
     href: '#/fidelity',
   },
   {
-    tags: ['Enterprise - SaaS', '100K+ Downloads'],
-    title: 'Multi-Stakeholder Workflows Integration',
-    desc: 'Removed manual dependencies between Service Manager, Technician and Security Guard at vehicle service centres.',
-    img: '/workflow-thumbnail.png',
-    imgAlt: 'Multi-stakeholder service workflow across mobile screens',
-    href: '#/multi-stakeholder',
-    comingSoon: true,
-  },
-  {
-    tags: ['Product Strategy', '0 -> 1', 'B2B2C'],
+    tags: ['Product Strategy', 'B2B2C', 'Shipped • 2025'],
     title: 'Marketplace Onboarding & Activation',
     desc: 'Redesigned onboarding around early value delivery, reducing signup drop-off from 71.6% to 34%',
     img: '/marketplace/tbm.png',
+    imgVideo: '/marketplace/tbm-thumbnail.mp4',
     imgAlt: 'Marketplace supplier activation flow',
     href: '#/marketplace',
   },
+  /* Hidden for now — restore by un-commenting. */
+  // {
+  //   tags: ['Enterprise - SaaS', 'Shipped • 2023'],
+  //   title: 'Multi-Stakeholder Workflows Integration',
+  //   desc: 'Removed manual dependencies between Service Manager, Technician and Security Guard at vehicle service centres.',
+  //   img: '/workflow-thumbnail.png',
+  //   imgAlt: 'Multi-stakeholder service workflow across mobile screens',
+  //   href: '#/multi-stakeholder',
+  //   comingSoon: true,
+  // },
 ]
 
-/** School projects and self-directed concepts — shown in their own section below Work, using the same ProjectCard as the main grid. */
+/** School projects and self-directed concepts — shown in their own section below Work, using the same ProjectCard as the main grid.
+ *  Temporarily hidden from render; kept here so restoring the section is a comment-flip rather than a re-write. */
 const conceptProjects: Project[] = [
-  {
-    tags: ['Self-Directed Exploration', 'B2B'],
-    title: 'AI Inference Tools: Intake and Purchase Decision',
-    desc: 'Investigated buying journey of AI inference tools in mid-size companies, and how that should shape the intake interaction.',
-    img: '/ai_inference/header.png',
-    imgAlt: 'Competitive positioning quadrant — configuration burden vs. cost predictability across Groq, Together.ai, and Fireworks AI',
-    href: '#/ai-inference-tools',
-    imgContained: true,
-  },
   {
     tags: ['Service Design', ' B2B Innovation Strategy'],
     title: 'HydroPort - Electrolyser Rental Service Model',
@@ -143,15 +146,6 @@ const conceptProjects: Project[] = [
       </>
     ),
   },
-  {
-    tags: ['Recommendation System', 'Concept'],
-    title: 'Course Compass',
-    desc: 'An AI-assisted course discovery concept that helps students identify curriculum paths based on goals, constraints, and prior knowledge.',
-    img: '/course-compass-thumbnail.png',
-    imgAlt: 'Course Compass — AI course discovery concept',
-    href: '#',
-    comingSoon: true,
-  },
 ]
 
 interface CardProps {
@@ -186,7 +180,7 @@ function ProjectCard({ project, dimmed, onMouseEnter, onMouseLeave, onOpenModal,
         flexDirection: 'column',
         /* 8px gap between the MediaCard (thumbnail) and the text region below,
            matching the annotated spec shared with LabCard. */
-        gap: 'var(--space-2)',
+        gap: 'var(--space-4)',
         cursor: isClickable ? 'pointer' : 'default',
         opacity: dimmed ? 0.45 : 1,
         transition: 'opacity 0.3s ease-out',
@@ -199,14 +193,14 @@ function ProjectCard({ project, dimmed, onMouseEnter, onMouseLeave, onOpenModal,
       onMouseEnter={() => { setIsHovered(true); onMouseEnter() }}
       onMouseLeave={() => { setIsHovered(false); onMouseLeave() }}
       onMouseMove={e => {
-        if (!project.comingSoon) return
+        if (!project.comingSoon && !isClickable) return
         const rect = e.currentTarget.getBoundingClientRect()
         const x = e.clientX - rect.left
         const y = e.clientY - rect.top
         setCursorPos({ x, y, fromRight: x > rect.width / 2, fromBottom: y > rect.height / 2 })
       }}
     >
-      {isHovered && project.comingSoon && (
+      {isHovered && (project.comingSoon || isClickable) && (
         <span
           aria-hidden
           style={{
@@ -216,18 +210,18 @@ function ProjectCard({ project, dimmed, onMouseEnter, onMouseLeave, onOpenModal,
             transform: `translate(${cursorPos.fromRight ? 'calc(-100% - 14px)' : '14px'}, ${cursorPos.fromBottom ? 'calc(-100% - 14px)' : '14px'})`,
             zIndex: 2,
             pointerEvents: 'none',
-            background: 'var(--color-text-title)',
-            color: 'var(--color-surface-page)',
+            background: project.comingSoon ? 'var(--color-text-title)' : 'var(--color-accent)',
+            color: project.comingSoon ? 'var(--color-surface-page)' : '#fff',
             fontFamily: 'var(--font-sans)',
             fontWeight: 500,
             fontSize: 'var(--text-xs)',
             letterSpacing: '0.01em',
             padding: '6px 10px',
-            borderRadius: 'var(--radius-lg)',
+            borderRadius: 'var(--radius-full)',
             whiteSpace: 'nowrap',
           }}
         >
-          Coming soon
+          {project.comingSoon ? 'Coming soon' : 'View case study'}
         </span>
       )}
       {/* MediaCard shell + thumbnail. The MediaCard renders the outer 4px frame
@@ -269,7 +263,7 @@ function ProjectCard({ project, dimmed, onMouseEnter, onMouseLeave, onOpenModal,
             </div>
           )}
 
-          {project.img && thumbVariant === 'corner' && (
+          {project.img && thumbVariant === 'corner' && !project.imgHover && !project.imgVideo && (
             /* Corner-tile pattern: image is pinned flush to the bottom-right of the inner
                surface and scales up from its bottom-right origin on hover — growth extends
                toward the top-left while the anchor stays pinned inside the wrap, so the
@@ -295,6 +289,71 @@ function ProjectCard({ project, dimmed, onMouseEnter, onMouseLeave, onOpenModal,
             />
           )}
 
+          {thumbVariant === 'corner' && (project.imgHover || project.imgVideo) && (
+            /* Smart-animate variant: default (image or looping video) fills the inner
+               surface; hover crossfades to `imgHover` still. Video keeps looping in
+               the background regardless of hover state. */
+            <>
+              {project.imgVideo ? (
+                <video
+                  src={project.imgVideo}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  onLoadedData={() => setImgLoaded(true)}
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: 'center',
+                    opacity: imgLoaded ? (project.imgHover && isHovered ? 0 : 1) : 0,
+                    transition: 'opacity 0.35s ease-out',
+                  }}
+                />
+              ) : (
+                project.img && (
+                  <img
+                    src={project.img}
+                    alt={project.imgAlt}
+                    className="card-thumb"
+                    onLoad={() => setImgLoaded(true)}
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center',
+                      opacity: imgLoaded ? (isHovered ? 0 : 1) : 0,
+                      transition: 'opacity 0.35s ease-out',
+                    }}
+                  />
+                )
+              )}
+              {project.imgHover && (
+                <img
+                  src={project.imgHover}
+                  alt=""
+                  aria-hidden
+                  className="card-thumb"
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: 'center',
+                    opacity: isHovered ? 1 : 0,
+                    transition: 'opacity 0.35s ease-out',
+                  }}
+                />
+              )}
+            </>
+          )}
+
           {project.img && thumbVariant === 'fill' && (
             /* Fill pattern: image fills the inner surface (or sits contained with padding for
                icon-style thumbs). Hover zoom is handled by the shared .card-thumb CSS rule. */
@@ -317,20 +376,42 @@ function ProjectCard({ project, dimmed, onMouseEnter, onMouseLeave, onOpenModal,
         </div>
       </MediaCard>
 
-      {/* Text region below the card. 2-column grid: title + tags on the left,
-          description on the right; 40px column gap per the annotated spec.
-          8px inline padding on the row matches the LabCard treatment. */}
+      {/* Text region below the card. 2-column grid on desktop: title + tags on the left,
+          description on the right; 40px column gap per the annotated spec. On mobile
+          (≤768px) collapses to a single column so title → tags → description stack
+          vertically — see .project-card-text in index.css. 8px inline padding on the
+          row matches the LabCard treatment. */}
       <div
+        className="project-card-text"
         style={{
           display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          columnGap: 'var(--space-10)',
+          gridTemplateColumns: '0.8fr 1.2fr',
+          columnGap: 'var(--space-5)',
           padding: '0 var(--space-2)',
+          /* Baseline alignment so the title's first line and the description's
+             first line share a baseline across the two columns, regardless of
+             their different font-size / line-height. The left column is a
+             flex-column with space-between (title top, tags bottom); since the
+             description is typically taller than the title + tags stack, the
+             row height matches the description and the tags' bottom edge lines
+             up with the description's bottom edge as well. */
+          alignItems: 'baseline',
         }}
       >
+        {/* Title (22.4px line-box via 16 × 1.4) sits directly above the tag row
+            (22.4px line-box via 12 × 1.87). With zero gap between them and grid
+            `align-items: baseline` handling the first-line baseline pairing,
+            the tags land exactly one description-line-height below the title
+            baseline — i.e. on the description's second-line baseline. */}
         <div>
           <h3 style={cardTitleStyle}>{project.title}</h3>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)', marginTop: 'var(--space-1)' }}>
+          {/* 1px nudge compensates for the font-metric baseline offset between
+              the 16px title and the 12px tags at the same line-box height —
+              small fonts sit ~1px higher within an equal line-box. Once
+              `text-box-trim: trim-both cap alphabetic` (Chrome 133+, Safari 18.4+)
+              is broadly supported, replace this nudge with that on all three
+              text nodes. */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)', marginTop: '2px' }}>
             {project.tags.map(tag => (
               <span
                 key={tag}
@@ -338,8 +419,10 @@ function ProjectCard({ project, dimmed, onMouseEnter, onMouseLeave, onOpenModal,
                 style={{
                   fontFamily: 'var(--font-sans)',
                   fontSize: 'var(--text-xs)',
-                  fontWeight: 500,
-                  letterSpacing: '.09em',
+                  color: 'var(--color-text-eyebrow)',
+                  lineHeight: 1.87,
+                  fontWeight: 400,
+                  letterSpacing: '.08em',
                   textTransform: 'uppercase' as const,
                 }}
               >
@@ -362,7 +445,10 @@ function ProjectCard({ project, dimmed, onMouseEnter, onMouseLeave, onOpenModal,
 const cardTitleStyle: React.CSSProperties = {
   fontSize: 'var(--text-base)',
   fontWeight: 500,
-  lineHeight: 1.2,
+  /* 16 × 1.4 = 22.4px line-box — matches description (14 × 1.6) and tags
+     (12 × 1.87) so the three columns' text baselines line up on a shared
+     grid when combined with `align-items: baseline` in .project-card-text. */
+  lineHeight: 1.4,
   letterSpacing: 0,
   color: 'var(--color-text-title)',
   margin: 0,
@@ -371,8 +457,8 @@ const cardTitleStyle: React.CSSProperties = {
 
 const cardDescStyle: React.CSSProperties = {
   fontSize: 'var(--text-sm)',
-  fontWeight: 300,
-  lineHeight: 1.5,
+  fontWeight: 400,
+  lineHeight: 1.6,
   color: 'var(--color-text-secondary)',
   margin: 0,
   transition: 'var(--transition-theme)',
@@ -382,6 +468,9 @@ export default function Home() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const [conceptHoveredIndex, setConceptHoveredIndex] = useState<number | null>(null)
   const [modalProject, setModalProject] = useState<Project | null>(null)
+  /* Concept-section state + data preserved for when the section is un-commented
+     below. Referenced here so TS doesn't flag them as unused in the meantime. */
+  void conceptProjects; void conceptHoveredIndex; void setConceptHoveredIndex;
 
   return (
     <div
@@ -398,9 +487,8 @@ export default function Home() {
           <h1
             style={{
               fontSize: 'var(--text-md)',
-              lineHeight: 1.4,
+              lineHeight: 1.2,
               fontWeight: 600,
-              letterSpacing: '-0.005em',
               margin: 0,
               color: 'var(--color-text-title)',
               transition: 'var(--transition-theme)',
@@ -413,18 +501,29 @@ export default function Home() {
         <p
           style={{
             fontSize: 'var(--text-base)',
-            lineHeight: 1.55,
+            lineHeight: 1.6,
             fontWeight: 400,
             color: 'var(--color-text-meta)',
             margin: 'var(--space-3) 0 0',
             transition: 'var(--transition-theme)',
           }}
         >
-          I'm a data analyst turned Product designer. <br />
-          I like to bring clarity to ambiguous, complex and data-dense problems.
+          I'm a data analyst turned Product designer.
+        </p>
+        <p
+          style={{
+            fontSize: 'var(--text-base)',
+            lineHeight: 1.6,
+            fontWeight: 400,
+            color: 'var(--color-text-meta)',
+            margin: 'var(--space-1) 0 0',
+            transition: 'var(--transition-theme)',
+          }}
+        >
+          I bring clarity to ambiguous, complex and data-dense problems.
         </p>
 
-        <div className="project-card-grid project-card-grid--work" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 'var(--space-6)', marginTop: 'var(--space-16)' }}>
+        <div className="project-card-grid project-card-grid--work" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 'var(--space-12)', marginTop: 'var(--space-16)' }}>
           {projects.map((project, i) => (
             <ProjectCard
               key={project.title}
@@ -437,6 +536,11 @@ export default function Home() {
           ))}
         </div>
 
+        {/* "Other Projects & Concepts" section temporarily hidden — HydroPort is
+            the only remaining card after moving AI Inference + Course Compass to
+            Lab, and a single card in a 2-col grid reads sparse. Restore when a
+            second concept card is ready. */}
+        {/*
         <section style={{ marginTop: 'var(--space-16)' }}>
           <span
             style={{
@@ -467,6 +571,7 @@ export default function Home() {
             ))}
           </div>
         </section>
+        */}
         <Footer />
       </div>
 

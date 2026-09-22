@@ -1,9 +1,60 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import Card from '../components/ui/Card'
 import HoloAvatar from '../components/HoloAvatar'
 import TopBar from '../components/layout/TopBar'
 import MediaCard from '../components/ui/MediaCard'
 import Footer from '../components/ui/Footer'
+
+/** Inline text link with a dotted underline and a small autoplay-loop video
+ *  popup that follows the cursor while hovered. Popup is fixed-positioned so it
+ *  overlays layout; pointer-events disabled so it doesn't steal hover. */
+function HoverVideoLink({ href, src, children }: { href: string; src: string; children: ReactNode }) {
+  const [hover, setHover] = useState(false)
+  const [pos, setPos] = useState({ x: 0, y: 0 })
+  return (
+    <>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-link"
+        style={{ textDecorationStyle: 'dotted' }}
+        onMouseEnter={() => setHover(true)}
+        onMouseLeave={() => setHover(false)}
+        onMouseMove={e => setPos({ x: e.clientX, y: e.clientY })}
+      >
+        {children}
+      </a>
+      {hover && (
+        <div
+          style={{
+            position: 'fixed',
+            top: pos.y + 16,
+            left: pos.x + 12,
+            width: 260,
+            aspectRatio: '16 / 10',
+            borderRadius: 'var(--radius-sm)',
+            overflow: 'hidden',
+            border: '1px solid var(--color-border-hair)',
+            boxShadow: '0 12px 32px rgba(0,0,0,0.18)',
+            background: 'var(--color-surface-main)',
+            pointerEvents: 'none',
+            zIndex: 1000,
+          }}
+        >
+          <video
+            src={src}
+            autoPlay
+            loop
+            muted
+            playsInline
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+          />
+        </div>
+      )}
+    </>
+  )
+}
 
 const toolkit = [
   {
@@ -73,7 +124,7 @@ function SectionHeader({ label }: { label: string }) {
         fontFamily: 'var(--font-sans)',
         fontSize: 'var(--text-base)',
         fontWeight: 500,
-        lineHeight: 1.3,
+        lineHeight: 1.2,
         letterSpacing: 0,
         color: 'var(--color-text-title)',
         transition: 'var(--transition-theme)',
@@ -104,7 +155,7 @@ function IconCard({
   return (
     <Card
       style={{
-        border: `1px solid ${hovered ? 'var(--color-border-hair-hover)' : 'var(--color-border-hair)'}`,
+        border: `0.6px solid ${hovered ? 'var(--color-border-hair-hover)' : 'var(--color-border-hair)'}`,
         padding: '20px',
         cursor: 'default',
         transition: `var(--transition-theme), border-color var(--duration-fast) var(--ease-standard)`,
@@ -135,10 +186,11 @@ function IconCard({
       <div
         style={{
           fontSize: 'var(--text-base)',
-          fontWeight: 600,
+          fontWeight: 500,
           letterSpacing: 0,
+          lineHeight: 1.2,
           color: 'var(--color-text-title)',
-          marginBottom: '10px',
+          marginBottom: 'var(--space-2)',
           transition: 'var(--transition-theme)',
         }}
       >
@@ -147,7 +199,8 @@ function IconCard({
       <div
         style={{
           fontSize: 'var(--text-sm)',
-          lineHeight: 1.55,
+          lineHeight: 1.6,
+          fontWeight: 400,
           color: 'var(--color-text-secondary)',
           transition: 'var(--transition-theme)',
         }}
@@ -174,7 +227,7 @@ function ValueCard({
   return (
     <Card
       style={{
-        border: `1px solid ${hovered ? 'var(--color-border-hair-hover)' : 'var(--color-border-hair)'}`,
+        border: `0.6px solid ${hovered ? 'var(--color-border-hair-hover)' : 'var(--color-border-hair)'}`,
         padding: '20px',
         cursor: 'default',
         transition: `var(--transition-theme), border-color var(--duration-fast) var(--ease-standard)`,
@@ -185,9 +238,10 @@ function ValueCard({
       <div
         style={{
           fontSize: 'var(--text-base)',
-          fontWeight: 600,
+          fontWeight: 500,
+          lineHeight: 1.2,
           color: 'var(--color-text-title)',
-          marginBottom: '10px',
+          marginBottom: 'var(--space-2)',
           transition: 'var(--transition-theme)',
         }}
       >
@@ -196,7 +250,8 @@ function ValueCard({
       <div
         style={{
           fontSize: 'var(--text-sm)',
-          lineHeight: 1.55,
+          lineHeight: 1.6,
+          fontWeight: 400,
           color: 'var(--color-text-secondary)',
           transition: 'var(--transition-theme)',
         }}
@@ -211,14 +266,13 @@ export default function About() {
   const [toolkitHover, setToolkitHover] = useState<number | null>(null)
   const [principlesHover, setPrinciplesHover] = useState<number | null>(null)
   const [valuesHover, setValuesHover] = useState<number | null>(null)
-  const [emailCopied, setEmailCopied] = useState(false)
-  const [emailHovered, setEmailHovered] = useState(false)
 
   /* Treat the About bio like the intro description on Home/Lab: 14px, same
      secondary color and comfortable line-height. */
   const bio: React.CSSProperties = {
     fontSize: 'var(--text-base)',
-    lineHeight: 1.55,
+    lineHeight: 1.6,
+    fontWeight: 400,
     color: 'var(--color-text-secondary)',
     margin: 'var(--space-2) 0 var(--space-4)',
     transition: 'var(--transition-theme)',
@@ -241,7 +295,7 @@ export default function About() {
             <h1
               style={{
                 fontSize: 'var(--text-md)',
-                lineHeight: 1.4,
+                lineHeight: 1.2,
                 fontWeight: 600,
                 margin: 0,
                 color: 'var(--color-text-title)',
@@ -253,145 +307,47 @@ export default function About() {
             <p
               style={{
                 fontSize: 'var(--text-base)',
-                lineHeight: 1.55,
+                lineHeight: 1.6,
                 fontWeight: 400,
                 color: 'var(--color-text-meta)',
                 margin: 'var(--space-3) 0 0',
                 transition: 'var(--transition-theme)',
               }}
             >
-              Hey there, my name is Sai. (rhymes with hi). I'm a product designer based in San Francisco Bay Area.
+              Hey there! My name is Sai. I'm a Product Designer based in San Francisco Bay Area.
             </p>
 
-            {/* Connect row — flows under the description as part of the header
-                block (no top margin), matching the Lab page pattern. */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
-              <span
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: 'var(--text-base)',
-                  lineHeight: 1.55,
-                  color: 'var(--color-text-meta)',
-                  transition: 'var(--transition-theme)',
-                }}
+            {/* Connect line — inline underlined hyperlinks reading as one sentence
+                that continues from the description above. No pill/hover chrome,
+                no icons, no copy button. */}
+            <p
+              style={{
+                fontFamily: 'var(--font-sans)',
+                fontSize: 'var(--text-base)',
+                lineHeight: 1.5,
+                color: 'var(--color-text-meta)',
+                margin: 'var(--space-1) 0 0',
+                transition: 'var(--transition-theme)',
+              }}
+            >
+              Get in touch via{' '}
+              <a
+                href="https://www.linkedin.com/in/sai-vidyasri-giridharan-a98270146/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
               >
-                Connect with me on -
-              </span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-5)' }}>
-                {[
-                  {
-                    label: 'LinkedIn',
-                    href: 'https://www.linkedin.com/in/sai-vidyasri-giridharan-a98270146/',
-                    icon: '/icons/linkedin.svg',
-                  },
-                  {
-                    label: 'Email',
-                    href: 'mailto:vidya1997@gmail.com',
-                    icon: '/icons/mail.svg',
-                  },
-                ].map(contact => (
-                  /* Same nav-link hover treatment as Lab — see NavLinks.tsx. */
-                  <span
-                    key={contact.label}
-                    className="nav-link"
-                    style={{
-                      position: 'relative',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      padding: '0 6px',
-                      margin: '0 -6px',
-                      borderRadius: 'var(--radius-lg)',
-                      transition: 'var(--transition-theme)',
-                    }}
-                    onMouseEnter={() => { if (contact.icon === '/icons/mail.svg') setEmailHovered(true) }}
-                    onMouseLeave={() => { if (contact.icon === '/icons/mail.svg') setEmailHovered(false) }}
-                  >
-                    <span style={{ position: 'relative', zIndex: 1, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                      <a
-                        href={contact.href}
-                        target={contact.href.startsWith('mailto:') ? undefined : '_blank'}
-                        rel={contact.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '6px',
-                          fontFamily: 'var(--font-sans)',
-                          fontSize: 'var(--text-base)',
-                          color: 'var(--color-text-meta)',
-                          textDecoration: 'none',
-                        }}
-                      >
-                        <span
-                          role="img"
-                          aria-label=""
-                          className="hover-accent-icon"
-                          style={{
-                            display: 'block',
-                            width: '14px',
-                            height: '14px',
-                            flexShrink: 0,
-                            maskImage: `url(${contact.icon})`,
-                            WebkitMaskImage: `url(${contact.icon})`,
-                            maskSize: 'contain',
-                            WebkitMaskSize: 'contain',
-                            maskRepeat: 'no-repeat',
-                            WebkitMaskRepeat: 'no-repeat',
-                            maskPosition: 'center',
-                            WebkitMaskPosition: 'center',
-                          }}
-                        />
-                        {contact.label}
-                      </a>
-                      {contact.icon === '/icons/mail.svg' && (
-                        <button
-                          type="button"
-                          aria-label={emailCopied ? 'Email address copied' : 'Copy email address'}
-                          tabIndex={emailHovered ? 0 : -1}
-                          onClick={e => {
-                            navigator.clipboard.writeText('vidya1997@gmail.com')
-                            setEmailCopied(true)
-                            e.currentTarget.blur()
-                            window.setTimeout(() => setEmailCopied(false), 1500)
-                          }}
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '4px',
-                            height: '22px',
-                            padding: 0,
-                            border: 'none',
-                            background: 'none',
-                            color: emailCopied ? 'var(--color-accent)' : 'var(--color-text-meta)',
-                            cursor: 'pointer',
-                            opacity: emailCopied ? 1 : emailHovered ? 1 : 0,
-                            pointerEvents: emailHovered ? 'auto' : 'none',
-                            fontSize: 'var(--text-xs)',
-                            transition: 'color var(--duration-hover) var(--ease-standard), opacity var(--duration-hover) var(--ease-standard)',
-                          }}
-                          onMouseEnter={e => { if (!emailCopied) e.currentTarget.style.color = 'var(--color-accent)' }}
-                          onMouseLeave={e => { if (!emailCopied) e.currentTarget.style.color = 'var(--color-text-meta)' }}
-                        >
-                          {emailCopied ? (
-                            <>
-                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                                <path d="M20 6 9 17l-5-5" />
-                              </svg>
-                              Copied
-                            </>
-                          ) : (
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                              <rect x="9" y="9" width="13" height="13" rx="2" />
-                              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                            </svg>
-                          )}
-                        </button>
-                      )}
-                    </span>
-                  </span>
-                ))}
-              </div>
-            </div>
+                LinkedIn
+              </a>
+              {' '}or{' '}
+              <a
+                href="mailto:vidya1997@gmail.com"
+                className="text-link"
+              >
+                email
+              </a>
+              .
+            </p>
 
             {/* ── Two-column intro: identity card left, bio right.
                 64px top gap from the header block per annotation. ── */}
@@ -455,17 +411,9 @@ export default function About() {
                   I like having a good time with the people I build them with.
                   I studied biotechnology &amp; bioinformatics. Before design, I was an analyst in
                   pharmaceutical R&amp;D, where I helped build{' '}
-                  <span
-                    style={{
-                      background: 'var(--color-highlight-bg)',
-                      color: 'var(--color-highlight-text)',
-                      padding: '1px 5px',
-                      borderRadius: 'var(--radius-highlight)',
-                      transition: 'var(--transition-theme)',
-                    }}
-                  >
+                  <HoverVideoLink href="https://seewise.us/index.html" src="/lab/seewise.mp4">
                     seewise
-                  </span>{' '}
+                  </HoverVideoLink>{' '}
                   &mdash; a tool to manage and visualise clinical trial data. That was my window into
                   UX &amp; design.
                 </p>

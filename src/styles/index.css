@@ -121,6 +121,21 @@ a { text-decoration: none; }
   background: var(--color-highlight-bg);
 }
 
+/* Outline sidebar links (case-study TOC + scroll-to-top). Same solid
+   highlight-bg fill as the top-nav pill — no fill-btn sweep — so hover reads
+   as an identically-shaped pill at the exact 4/8 padding + radius-full
+   metrics used by Work/Lab/About. */
+.outline-link {
+  background: transparent;
+  border: none;
+  transition: background var(--duration-hover) var(--ease-standard), color var(--duration-fast);
+}
+
+.outline-link:hover,
+.outline-link:focus-visible {
+  background: var(--color-highlight-bg);
+}
+
 /* Top-bar logo hover — crossfade between the default logo and the hover-state
    logo. Both images are stacked with opacity toggled on hover/focus-visible. */
 .top-bar-logo__default,
@@ -341,6 +356,85 @@ a { text-decoration: none; }
   --icon-color: var(--color-accent);
 }
 
+/* Inline text hyperlink — underlined, offset from the baseline so the line
+   doesn't feel welded to the descenders. Use on <a> that sits inside prose
+   (About Connect line, Lab "See my work on" line, case-study body copy, etc.).
+   Do NOT use on chrome links (top-nav, breadcrumbs) — those have their own
+   nav-link treatment. */
+.text-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+
+  /* Small padding + negative margin gives the hover highlight some breathing
+     room without pushing surrounding text. Rounds the fill so it reads as a
+     marker highlight, not a code-tag pill. */
+  padding: 0 2px;
+  margin: 0 -2px;
+  border-radius: 2px;
+  transition:
+    background-color var(--duration-hover) var(--ease-standard),
+    color var(--duration-hover) var(--ease-standard);
+}
+
+.text-link:hover,
+.text-link:focus-visible {
+  background: var(--color-highlight-bg);
+  color: var(--color-highlight-text);
+}
+
+/* Inline text preview — dotted underline signals "hover to see", not "click to
+   navigate". On hover, the word gets the same highlight fill as .text-link and
+   a small image pops up above it. Markup pattern:
+     <span class="text-preview">
+       word
+       <img class="text-preview__img" src="/preview/foo.jpg" alt="" />
+     </span>
+   The img sits absolutely-positioned above the word and stays out of the text
+   flow. Cursor uses `help` (question-mark) rather than `pointer` since there's
+   nothing to click. */
+.text-preview {
+  position: relative;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: help;
+  transition: text-decoration-color var(--duration-hover) var(--ease-standard);
+}
+
+/* Only the underline color shifts on hover — no fill, no text-color change.
+   The word stays in its ambient color; the dotted line lights up in accent. */
+.text-preview:hover,
+.text-preview:focus-visible {
+  text-decoration-color: var(--color-accent);
+}
+
+.text-preview__img {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  max-width: 240px;
+  height: auto;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 18%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+  transition:
+    opacity var(--duration-hover) var(--ease-standard),
+    transform var(--duration-hover) var(--ease-standard);
+}
+
+.text-preview:hover .text-preview__img,
+.text-preview:focus-within .text-preview__img {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 /* Card fill: cover full height (cards are taller than wide, so the default
    padding-bottom:100% square undershoots). Override to use actual height. */
 .fill-btn--card::before {
@@ -369,34 +463,6 @@ a { text-decoration: none; }
   }
 }
 
-/* Lab painting stack — hovered photo lifts off the pile, carries to the front slot while
-   zoomed, then settles back to rest, all as one continuous timeline (not stitched
-   transitions) so the motion stays fluid instead of stepping between phases.
-   --from-x/--from-rot/--to-x/--to-rot are set inline per card by FannedPhotos. */
-@keyframes painting-card-to-front {
-  0% {
-    transform: translate(-50%, -50%) translateX(var(--from-x)) rotate(var(--from-rot)) scale(1);
-  }
-
-  38% {
-    transform: translate(-50%, -50%) translateX(var(--from-x)) rotate(var(--from-rot)) scale(var(--lift-scale));
-  }
-
-  72% {
-    transform: translate(-50%, -50%) translateX(var(--to-x)) rotate(var(--to-rot)) scale(var(--lift-scale));
-  }
-
-  100% {
-    transform: translate(-50%, -50%) translateX(var(--to-x)) rotate(var(--to-rot)) scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .painting-card {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
 
 /* Return-screensaver edge/corner impact flash — radial-gradient burst that grows
    outward and fades. Consumed by ReturnScreensaver.tsx per bounce; the size
@@ -420,6 +486,7 @@ a { text-decoration: none; }
 .layout-content {
   max-width: 860px;
   width: 100%;
+  min-width: 0;
 }
 
 .layout-content--centered {
@@ -498,6 +565,48 @@ a { text-decoration: none; }
   flex-shrink: 0;
 }
 
+/* Case-study outline sidebar, positioned OUTSIDE the main column, anchored
+   flush to the right viewport edge (right: 0). The 200px sidebar sits in the
+   right gutter; between 1000-1299px viewport the main content shrinks toward
+   its 560px floor to keep a 20px gap — see the .case-study-shell rule below.
+   Wrapper is height:100% so the sidebar's inner sticky positioning
+   (top: 70px, see .layout-sidebar) tracks scroll within the shell. */
+.case-study-outline-external {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--content-width-outline);
+  height: 100%;
+  pointer-events: none;
+}
+
+.case-study-outline-external > * {
+  pointer-events: auto;
+}
+
+/* Between 1000-1299px viewport, sidebar is visible AND main content is
+   actively shrinking to preserve the 20px gap. Content is centered on the
+   viewport, so preserving a 20px gap to a 200px right-anchored sidebar
+   requires: contentWidth <= viewport - (200 sidebar + 20 gap + 220 mirrored
+   left margin) = viewport - 440. Above 1300px this cap exceeds the 860 max
+   and has no effect; the 860 max still wins. Scoped to .case-study-shell so
+   Home/About/Lab (no sidebar) keep their static 860 cap. */
+@media (1000px <= width < 1300px) {
+  .case-study-shell .layout-content {
+    max-width: calc(100vw - 440px);
+  }
+}
+
+/* Hide the sidebar once the content column can no longer shrink further
+   while preserving the 20px gap. Content floor is 560px; sidebar hides when
+   viewport < 560 + 20 + 200 + 220 = 1000px. Below this, content re-expands
+   to its 860 cap in the freed space. */
+@media (width < 1000px) {
+  .case-study-outline-external {
+    display: none;
+  }
+}
+
 /* Case study body grid — two columns: main content on the left, Outline
    sidebar on the right, both inside the 860px layout-content wrapper. The
    sidebar is a grid sibling of the main content, so its top edge naturally
@@ -528,17 +637,12 @@ a { text-decoration: none; }
   /* Project card: image above text on mobile */
   .project-card-grid {
     grid-template-columns: 1fr !important;
-    gap: 20px !important;
   }
 
   /* About: principles and values drop from 3 to 2 columns at tablet */
   .about-card-grid-3 {
     grid-template-columns: repeat(2, 1fr) !important;
   }
-
-  /* Home: swap Multi-Stakeholder (3rd) below Marketplace (4th) in single-column view */
-  .project-card-grid--work > :nth-child(3) { order: 4; }
-  .project-card-grid--work > :nth-child(4) { order: 3; }
 
   /* Sidebar becomes a normal block (not sticky/full-height) on small screens */
   .layout-sidebar {
@@ -646,9 +750,29 @@ a { text-decoration: none; }
     flex-direction: column !important;
   }
 
+  /* Lab bento grid — collapse from 2fr/1fr asymmetric grid to a single stacked
+     column on phones. Full-row tiles (painting) already occupy the row, so no
+     override needed for those. */
+  .lab-bento {
+    grid-template-columns: 1fr !important;
+  }
+
+  .lab-bento > * {
+    grid-column: 1 !important;
+  }
+
   /* Home: project card title scales down on narrow screens */
   .project-card-title {
     font-size: 17px !important;
+  }
+
+  /* Home: project card text region — collapse the desktop 2-column grid
+     (title/tags left, description right) into a single stacked column so
+     title → tags → description read top-to-bottom on mobile. Row gap adds
+     breathing room between the title block and the description paragraph. */
+  .project-card-text {
+    grid-template-columns: 1fr !important;
+    row-gap: var(--space-3) !important;
   }
 
   /* About: identity card cancels sticky on mobile — the card should stack
