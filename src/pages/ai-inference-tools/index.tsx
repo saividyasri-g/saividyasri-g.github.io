@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import {
-  Outline,
+  CaseStudyShell,
   CaseStudyNav,
   sectionStyle,
   pStyle,
@@ -9,10 +9,8 @@ import {
   Block,
   ZoomableImage,
 } from '../../components/case-study'
-import TopBar from '../../components/layout/TopBar'
 
 const outlineItems = [
-  { id: 'overview',           num: '', label: 'Overview' },
   { id: 'buying-journey',     num: '', label: 'Research & Discovery' },
   { id: 'pricing',            num: '', label: 'Pricing Problem' },
   { id: 'competitive-audit',  num: '', label: 'Intake Problem' },
@@ -30,7 +28,7 @@ const findingCardEyebrow: React.CSSProperties = {
   marginBottom: 'var(--space-2)',
   fontFamily: 'var(--font-eyebrow)',
   fontSize: 'var(--text-xs)',
-  fontWeight: 600,
+  fontWeight: 500,
   letterSpacing: 'var(--tracking-badge-label)',
   textTransform: 'uppercase',
   color: 'var(--color-text-eyebrow)',
@@ -41,7 +39,7 @@ const findingCardHeader: React.CSSProperties = {
   margin: '0 0 8px',
   fontSize: 'var(--text-base)',
   fontWeight: 400,
-  lineHeight: 1.35,
+  lineHeight: 1.2,
   color: 'var(--color-text-body)',
   transition: 'var(--transition-theme)',
 }
@@ -49,7 +47,7 @@ const findingCardHeader: React.CSSProperties = {
 const findingCardDesc: React.CSSProperties = {
   fontSize: 'var(--text-sm)',
   fontWeight: 300,
-  lineHeight: 1.55,
+  lineHeight: 1.6,
   color: 'var(--color-text-secondary)',
   margin: 0,
   transition: 'var(--transition-theme)',
@@ -136,63 +134,37 @@ const subHeadStyle: React.CSSProperties = {
 
 export default function AiInferenceTools() {
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        background: 'var(--color-surface-page)',
-        color: 'var(--color-text-body)',
-        fontFamily: 'var(--font-sans)',
-        transition: 'var(--transition-theme)',
-      }}
+    <CaseStudyShell
+      outline={outlineItems}
+      title="AI Inference Tools: Intake and Purchase Decision"
+      tags={['Concept Exploration', '2026']}
+      overview={
+        <>
+          <p style={{ ...pStyle, margin: '0 0 16px' }}>
+            I started with no knowledge of this domain. I set out to find where an unsolved problem sits in AI infrastructure and design against it.
+          </p>
+          <p style={{ ...pStyle, margin: 0 }}>
+            I learned that the buying chain runs bottom-up over ~9 months, and that the ML engineer who discovers a tool becomes its salesperson inside their own company. Deals fail most often when that engineer escalates to their manager, because a technical trial does not produce a business case. I also learned that pricing and intake solve the same problem: whether the engineer can predict a cost and defend it to someone who will not read benchmarks.
+          </p>
+        </>
+      }
+      impact="From this I formed a hypothesis: ML engineers configuring an inference tool think in terms of what they are running (model, workload type, request volume, latency tolerance) not in terms of hardware. I designed an intake flow on that hypothesis, structured so the engineer reaches a result and a defensible cost estimate in the same session."
+      topMedia={
+        <img
+          src="/ai_inference/header.png"
+          alt="Competitive positioning quadrant — configuration burden vs. cost predictability across Groq, Together.ai, and Fireworks AI"
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+        />
+      }
+      meta={[
+        { label: 'Status', value: 'Concept Exploration • 2026' },
+        { label: 'Duration', value: '3 nights' },
+        { label: 'Skills', value: 'Market Research, Competitor Research, Journey Mapping' },
+        { label: 'Tools', value: 'Claude - Projects, Paper' },
+      ]}
     >
-      {/* ── Hero image, same framing as marketplace/hmc/fidelity's hero ── */}
-      <div className="layout-header-pad" style={{ padding: 'var(--space-10) var(--space-12) 0' }}>
-        <TopBar />
-      </div>
-      <section style={{ paddingTop: 0 }}>
-        <div className="layout-header-pad" style={{ padding: '0 var(--space-12)' }}>
-          <div
-            style={{
-              background: 'var(--color-surface-card)',
-              borderRadius: 'var(--radius-card)',
-              padding: 'var(--space-8)',
-              transition: 'var(--transition-theme)',
-            }}
-          >
-            <img
-              src="/ai_inference/header.png"
-              alt="Competitive positioning quadrant — configuration burden vs. cost predictability across Groq, Together.ai, and Fireworks AI"
-              style={{ width: '70%', display: 'block', borderRadius: 'var(--radius-sm)', margin: '0 auto' }}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ── Sidebar + body grid ── */}
-      <div className="layout-grid-body">
-        <Outline items={outlineItems} />
-
-        <main style={{ background: 'var(--color-surface-main)', minWidth: 0, transition: 'var(--transition-theme)' }}>
-          <div className="layout-main-pad" style={{ padding: 'var(--space-10) var(--space-12) 60px' }}>
-            <div className="layout-content layout-content--centered layout-content--prose">
-
-              {/* ════════════════════════════════════════ */}
-              {/* OVERVIEW                                */}
-              {/* ════════════════════════════════════════ */}
-              <section id="overview" style={{ ...sectionStyle, paddingTop: 0 }}>
-                <h1
-                  style={{
-                    fontSize: 'var(--text-2xl)',
-                    lineHeight: 1.1,
-                    fontWeight: 600,
-                    letterSpacing: '-0.025em',
-                    color: 'var(--color-text-title)',
-                    margin: '0 0 32px',
-                    transition: 'var(--transition-theme)',
-                  }}
-                >
-                  AI Inference Tools: Intake and Purchase Decision
-                </h1>
+              {/* Retained: research links + "How I worked" note that sat inside the old #overview section */}
+              <section style={{ ...sectionStyle, paddingTop: 0 }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', margin: '0 0 24px' }}>
                   <a
                     href="https://www.figma.com/design/Hk7utIeqU6j3bKIRppmrEC/AI-inference-research?node-id=0-1&t=UaY0cUAfejsmiDsJ-1"
@@ -211,39 +183,9 @@ export default function AiInferenceTools() {
                     Research log
                   </a>
                 </div>
-                <div className="case-study-block" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 'var(--space-10)' }}>
-                  <div>
-                    <span className="case-study-eyebrow" style={eyebrowStyle}>Status</span>
-                    <p style={{ ...pStyle, margin: 0 }}>Concept Exploration • 2026</p>
-                  </div>
-                  <div>
-                    <span className="case-study-eyebrow" style={eyebrowStyle}>Duration</span>
-                    <p style={{ ...pStyle, margin: 0 }}>3 nights</p>
-                  </div>
-                  <div>
-                    <span className="case-study-eyebrow" style={eyebrowStyle}>Skills</span>
-                    <p style={{ ...pStyle, margin: 0 }}>Market Research, Competitor Research, Journey Mapping</p>
-                  </div>
-                  <div>
-                    <span className="case-study-eyebrow" style={eyebrowStyle}>Tools</span>
-                    <p style={{ ...pStyle, margin: 0 }}>Claude - Projects, Paper</p>
-                  </div>
-                </div>
-                <div className="case-study-block">
-                  <span className="case-study-eyebrow" style={eyebrowStyle}>Overview</span>
-                  <p style={{ ...pStyle, margin: '8px 0 16px' }}>
-                    I started with no knowledge of this domain. I set out to find where an unsolved problem sits in AI infrastructure and design against it.
-                  </p>
-                  <p style={{ ...pStyle, margin: '0 0 16px' }}>
-                    I learned that the buying chain runs bottom-up over ~9 months, and that the ML engineer who discovers a tool becomes its salesperson inside their own company. Deals fail most often when that engineer escalates to their manager, because a technical trial does not produce a business case. I also learned that pricing and intake solve the same problem: whether the engineer can predict a cost and defend it to someone who will not read benchmarks.
-                  </p>
-                  <p style={{ ...pStyle, margin: '0 0 16px' }}>
-                    From this I formed a hypothesis: ML engineers configuring an inference tool think in terms of what they are running (model, workload type, request volume, latency tolerance) not in terms of hardware. I designed an intake flow on that hypothesis, structured so the engineer reaches a result and a defensible cost estimate in the same session.
-                  </p>
-                  <Note label="How I worked">
-                    I used Claude for the secondary research like finding sources, summarising community forums discussion, and building the buyer journey and positioning maps. I audited Groq, Fireworks AI, and Together.ai myself. I specified the intake flow and generated the wireframes by prompting in Paper.
-                  </Note>
-                </div>
+                <Note label="How I worked">
+                  I used Claude for the secondary research like finding sources, summarising community forums discussion, and building the buyer journey and positioning maps. I audited Groq, Fireworks AI, and Together.ai myself. I specified the intake flow and generated the wireframes by prompting in Paper.
+                </Note>
               </section>
 
               {/* ════════════════════════════════════════ */}
@@ -477,10 +419,6 @@ export default function AiInferenceTools() {
 
               <CaseStudyNav next={{ title: 'Vehicle Service Management Tools', href: '#/hmc' }} />
 
-            </div>
-          </div>
-        </main>
-      </div>
-    </div>
+    </CaseStudyShell>
   )
 }

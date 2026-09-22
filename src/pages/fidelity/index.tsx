@@ -1,5 +1,5 @@
 import {
-  Outline,
+  CaseStudyShell,
   DiagramSection,
   ProblemCostAnnotations,
   ConstraintPivotGrid,
@@ -14,10 +14,8 @@ import {
   SectionDivider,
   ZoomableImage,
 } from '../../components/case-study'
-import TopBar from '../../components/layout/TopBar'
 
 const outlineItems = [
-  { id: 'overview',        num: '', label: 'Overview' },
   { id: 'context',         num: '', label: 'Context' },
   { id: 'users',           num: '', label: 'Users' },
   { id: 'scope',           num: '', label: 'Scope' },
@@ -59,7 +57,7 @@ const findingCardEyebrow: React.CSSProperties = {
   marginBottom: 'var(--space-2)',
   fontFamily: 'var(--font-eyebrow)',
   fontSize: 'var(--text-xs)',
-  fontWeight: 600,
+  fontWeight: 500,
   letterSpacing: 'var(--tracking-badge-label)',
   textTransform: 'uppercase',
   color: 'var(--color-text-eyebrow)',
@@ -70,7 +68,7 @@ const findingCardHeader: React.CSSProperties = {
   margin: '0 0 8px',
   fontSize: 'var(--text-base)',
   fontWeight: 400,
-  lineHeight: 1.35,
+  lineHeight: 1.2,
   color: 'var(--color-text-body)',
   transition: 'var(--transition-theme)',
 }
@@ -78,7 +76,7 @@ const findingCardHeader: React.CSSProperties = {
 const findingCardDesc: React.CSSProperties = {
   fontSize: 'var(--text-sm)',
   fontWeight: 300,
-  lineHeight: 1.55,
+  lineHeight: 1.6,
   color: 'var(--color-text-secondary)',
   margin: 0,
   transition: 'var(--transition-theme)',
@@ -129,114 +127,41 @@ function Problem1Findings() {
 
 export default function Fidelity() {
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        background: 'var(--color-surface-page)',
-        color: 'var(--color-text-body)',
-        fontFamily: 'var(--font-sans)',
-        transition: 'var(--transition-theme)',
-      }}
+    <CaseStudyShell
+      outline={outlineItems}
+      title="Incident Supervision Workbench"
+      tags={['Enterprise', 'Compliance', 'Shipped • 2024']}
+      overview="A legacy vendor tool that Fidelity managers used to review incidents flagged against their associates and file supervision reports was being migrated to a low-code platform. Each incident was linked to a manager, not to the associate who caused it. For example, with one manager in between (user → manager → associate), the user needed about 7 clicks to reach the associate. And every additional level of management added more clicks."
+      impact="I redesigned the path from an incident to the associate responsible by convincing the dev team to resolve the supervision chain in the query, rather than making users click through each level. This reduced the path from about 7 clicks to 2. User testing revealed the new interaction was hard to discover, so I made it discoverable at the cost of one extra click, to avoid additional dev time."
+      topMedia={
+        <video
+          src="/fidelity/fid-thumbnail.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+        />
+      }
+      meta={[
+        { label: 'Duration', value: '6 weeks (2023)' },
+        { label: 'My Role', value: 'Sole UX Designer' },
+        { label: 'Team', value: 'Product Manager, Business Analysts, Engineering Team' },
+      ]}
     >
-
-      {/* ── Centered content — same 860px container as Home/Lab/About. ── */}
-      <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: 'var(--space-20) var(--space-10) var(--space-20)', background: 'var(--color-surface-main)', transition: 'var(--transition-theme)' }}>
-        <TopBar />
-
-        {/* Hero image */}
-        <div
-          style={{
-            background: 'var(--color-surface-card)',
-            borderRadius: 'var(--radius-card)',
-            padding: 'var(--space-8)',
-            marginBottom: 'var(--space-10)',
-            transition: 'var(--transition-theme)',
-          }}
-        >
-          <img
-            src="/fidelity/casestudy-thumbnail.png"
-            alt="Fidelity compliance system redesign — dashboard overview"
-            style={{ width: '50%', display: 'block', borderRadius: 'var(--radius-sm)', margin: '0 auto' }}
-          />
-        </div>
-
-        {/* Case study body — 2-column grid. Main content on the left; Outline
-            sidebar in a fixed 200px column on the right. Sidebar aligned with
-            the h1 as a grid sibling; sticks while scrolling via its own
-            .layout-sidebar class. Collapses to a single column on mobile via
-            .case-study-grid (see index.css ≤768).
-            Negative right margin (= layout-content's right padding) extends
-            the grid past the padded area so the sidebar column sits flush
-            against layout-content's outer right edge — TopBar and hero above
-            still respect the normal 40px padding on both sides. */}
-        <div
-          className="case-study-grid"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'minmax(0, 1fr) var(--content-width-outline)',
-            gap: 'var(--space-8)',
-            alignItems: 'start',
-            marginRight: 'calc(-1 * var(--space-10))',
-          }}
-        >
-          <div style={{ minWidth: 0 }}>
-            <section id="overview" style={{ ...sectionStyle, paddingTop: 0 }}>
-            <h1
-              style={{
-                fontSize: 'var(--text-2xl)',
-                lineHeight: 1.1,
-                fontWeight: 600,
-                letterSpacing: '-0.025em',
-                color: 'var(--color-text-title)',
-                margin: '0 0 32px',
-                transition: 'var(--transition-theme)',
-              }}
-            >
-              Supervisory Workstation for Managers and Supervisory Principals reviewing compliance incidents
-            </h1>
-            <div className="case-study-block">
-              <span className="case-study-eyebrow" style={eyebrowStyle}>Overview</span>
-              <p style={{ ...pStyle, margin: 0 }}>
-                Fidelity was migrating its compliance tools off a third-party vendor platform onto Microsoft PowerApps. Supervisory Workstation was one of the tools, used for over a decade daily by ~4,000 employees to review associates and file supervision reports. I joined as the sole designer on the team and took the associate review workflow from research through to shipped interface.
-              </p>
-            </div>
-
-            <div className="case-study-block">
-              <span className="case-study-eyebrow" style={eyebrowStyle}>Impact</span>
-              <p style={{ ...pStyle, margin: 0 }}>
-                I redesigned how users reach the associate responsible for a compliance incident, resolving the supervision chain in the query layer instead of the interaction. In concept testing with 5 users, the task completion time dropped from 5–7 mins to ~2 mins. The design shipped as part of the PowerApps migration.
-              </p>
-            </div>
-
-            <div className="case-study-block" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-10)' }}>
-              <div>
-                <span className="case-study-eyebrow" style={eyebrowStyle}>Duration</span>
-                <p style={{ ...pStyle, margin: 0 }}>6 weeks (2023)</p>
-              </div>
-              <div>
-                <span className="case-study-eyebrow" style={eyebrowStyle}>My Role</span>
-                <p style={{ ...pStyle, margin: 0 }}>Sole UX Designer</p>
-              </div>
-              <div>
-                <span className="case-study-eyebrow" style={eyebrowStyle}>Team</span>
-                <p style={{ ...pStyle, margin: 0 }}>Product Manager, Business Analysts, Engineering Team</p>
-              </div>
-            </div>
-            </section>
-
             {/* ════════════════════════════════════════ */}
             {/* CONTEXT                                 */}
             {/* ════════════════════════════════════════ */}
             <section id="context" style={sectionStyle}>
               <Block
                 eyebrow="Context"
-                header="Supervisory Workstation is a legacy vendor tool used to review associates and file supervision reports."
+                header="Incident Supervision Workbench is a legacy vendor tool used to review associates and file supervision reports."
               >
                 <p style={pStyle}>
-                  Supervisory Workstation is an enterprise tool hosted on third-party platforms and is used to perform the compliance review where a designated supervisor (or manager) performs on an associate after an incident is flagged.
+                  Incident Supervision Workbench is an enterprise tool hosted on third-party platforms and is used to perform the compliance review where a designated supervisor (or manager) performs on an associate after an incident is flagged.
                 </p>
                 <div style={{ background: '#fff', borderRadius: 'var(--radius-card)', padding: 'var(--space-5)', marginTop: 'var(--space-5)' }}>
-                  <ZoomableImage src="/fidelity/vendor-tool.png" alt="Supervisory Workstation on the legacy vendor platform" style={{ display: 'block', width: '100%' }} />
+                  <ZoomableImage src="/fidelity/vendor-tool.png" alt="Incident Supervision Workbench on the legacy vendor platform" style={{ display: 'block', width: '100%' }} />
                 </div>
                 <div
                   style={{
@@ -624,12 +549,6 @@ export default function Fidelity() {
 
               <CaseStudyNav next={{ title: 'Marketplace Onboarding & Activation', href: '#/marketplace' }} />
 
-          </div>
-          <div>
-            <Outline items={outlineItems} />
-          </div>
-        </div>
-      </div>
-    </div>
+    </CaseStudyShell>
   )
 }

@@ -1,9 +1,8 @@
 import {
-  Outline,
+  CaseStudyShell,
   CaseStudyNav,
   sectionStyle,
   pStyle,
-  eyebrowStyle,
   Block,
   SectionDivider,
   ZoomableImage,
@@ -61,7 +60,7 @@ const findingCardEyebrow: React.CSSProperties = {
   marginBottom: 'var(--space-2)',
   fontFamily: 'var(--font-eyebrow)',
   fontSize: 'var(--text-xs)',
-  fontWeight: 600,
+  fontWeight: 500,
   letterSpacing: 'var(--tracking-badge-label)',
   textTransform: 'uppercase',
   color: 'var(--color-text-eyebrow)',
@@ -72,7 +71,7 @@ const findingCardHeader: React.CSSProperties = {
   margin: '0 0 8px',
   fontSize: 'var(--text-base)',
   fontWeight: 400,
-  lineHeight: 1.35,
+  lineHeight: 1.2,
   color: 'var(--color-text-body)',
   transition: 'var(--transition-theme)',
 }
@@ -80,7 +79,7 @@ const findingCardHeader: React.CSSProperties = {
 const findingCardDesc: React.CSSProperties = {
   fontSize: 'var(--text-sm)',
   fontWeight: 300,
-  lineHeight: 1.55,
+  lineHeight: 1.6,
   color: 'var(--color-text-secondary)',
   margin: 0,
   transition: 'var(--transition-theme)',
@@ -90,62 +89,18 @@ const findingCardDesc: React.CSSProperties = {
 
 export default function FidelityScroll() {
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        background: 'var(--color-surface-page)',
-        color: 'var(--color-text-body)',
-        fontFamily: 'var(--font-sans)',
-        transition: 'var(--transition-theme)',
-      }}
+    <CaseStudyShell
+      outline={outlineItems}
+      title="Incident Supervision Workbench"
+      tags={['Supervisory Workstation']}
+      topMedia={
+        <img
+          src="/fidelity/casestudy-thumbnail.png"
+          alt="Incident Supervisor Tool — dashboard overview"
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+        />
+      }
     >
-
-      {/* ── Hero (laptop mockup + eyebrow + title) ── */}
-      <section style={{ paddingTop: 'var(--space-10)' }}>
-        <div className="layout-header-pad" style={{ padding: '0 var(--space-12)' }}>
-          <div
-            style={{
-              background: 'var(--color-surface-card)',
-              borderRadius: 'var(--radius-card)',
-              padding: 'var(--space-8)',
-              transition: 'var(--transition-theme)',
-            }}
-          >
-            <img
-              src="/fidelity/casestudy-thumbnail.png"
-              alt="Incident Supervisor Tool — dashboard overview"
-              style={{ width: '50%', display: 'block', borderRadius: 'var(--radius-sm)', margin: '0 auto' }}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ── Sidebar + body grid ── */}
-      <div className="layout-grid-body">
-        <Outline items={outlineItems} />
-
-        <main style={{ background: 'var(--color-surface-main)', minWidth: 0, transition: 'var(--transition-theme)' }}>
-          <div className="layout-main-pad" style={{ padding: 'var(--space-10) var(--space-12) 60px' }}>
-            <div className="layout-content layout-content--centered layout-content--prose">
-
-              {/* Page title + eyebrow (above the first section, not itself a scroll target) */}
-              <div style={{ padding: 'var(--space-10) 0 var(--space-4)' }}>
-                <span className="case-study-eyebrow" style={eyebrowStyle}>Supervisory Workstation</span>
-                <h1
-                  style={{
-                    fontSize: 'var(--text-2xl)',
-                    lineHeight: 1.1,
-                    fontWeight: 600,
-                    letterSpacing: '-0.025em',
-                    color: 'var(--color-text-title)',
-                    margin: 0,
-                    transition: 'var(--transition-theme)',
-                  }}
-                >
-                  Incident Supervision Workbench
-                </h1>
-              </div>
-
               {/* ════════════════════════════════════════ */}
               {/* 1. CONTEXT                              */}
               {/* ════════════════════════════════════════ */}
@@ -443,10 +398,6 @@ export default function FidelityScroll() {
 
               <CaseStudyNav next={{ title: 'Marketplace Onboarding & Activation', href: '#/marketplace' }} />
 
-            </div>
-          </div>
-        </main>
-      </div>
-    </div>
+    </CaseStudyShell>
   )
 }

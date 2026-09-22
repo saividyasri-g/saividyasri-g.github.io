@@ -1,20 +1,17 @@
 import type { ReactNode } from 'react'
 import {
-  Outline,
+  CaseStudyShell,
   ProblemCostAnnotations,
   CaseStudyNav,
   sectionStyle,
   pStyle,
-  eyebrowStyle,
   Block,
   ScenarioGroup,
   SectionDivider,
   ZoomableImage,
 } from '../../components/case-study'
-import TopBar from '../../components/layout/TopBar'
 
 const outlineItems = [
-  { id: 'overview',          num: '', label: 'Overview' },
   { id: 'context',           num: '', label: 'Context' },
   { id: 'problem-discovery', num: '', label: 'Problem discovery' },
   { id: 'reframe',           num: '', label: 'Reframe' },
@@ -36,7 +33,7 @@ const findingCardEyebrow: React.CSSProperties = {
   marginBottom: 'var(--space-2)',
   fontFamily: 'var(--font-eyebrow)',
   fontSize: 'var(--text-xs)',
-  fontWeight: 600,
+  fontWeight: 500,
   letterSpacing: 'var(--tracking-badge-label)',
   textTransform: 'uppercase',
   color: 'var(--color-text-eyebrow)',
@@ -47,7 +44,7 @@ const findingCardHeader: React.CSSProperties = {
   margin: '0 0 8px',
   fontSize: 'var(--text-base)',
   fontWeight: 400,
-  lineHeight: 1.35,
+  lineHeight: 1.2,
   color: 'var(--color-text-body)',
   transition: 'var(--transition-theme)',
 }
@@ -55,7 +52,7 @@ const findingCardHeader: React.CSSProperties = {
 const findingCardDesc: React.CSSProperties = {
   fontSize: 'var(--text-sm)',
   fontWeight: 300,
-  lineHeight: 1.55,
+  lineHeight: 1.6,
   color: 'var(--color-text-secondary)',
   margin: 0,
   transition: 'var(--transition-theme)',
@@ -154,96 +151,29 @@ function ImpactCards({ cards }: { cards: { title: string; description: string }[
 
 export default function Marketplace() {
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        background: 'var(--color-surface-page)',
-        color: 'var(--color-text-body)',
-        fontFamily: 'var(--font-sans)',
-        transition: 'var(--transition-theme)',
-      }}
+    <CaseStudyShell
+      outline={outlineItems}
+      title="Home Service Marketplace Onboarding & Activation"
+      tags={['Product Strategy', 'B2B2C', 'Shipped • 2025']}
+      overview="Builder Market is an early-stage two-sided marketplace connecting homeowners with home service professionals. The business had asked me to redesign the professional onboarding flow because 71.6% of professionals were dropping off. On investigation, the deeper problem was that the flow required professionals to invest 7–8 minutes completing a full business listing before the platform delivered any value."
+      impact="I proposed and aligned the team on a reframe: surface value first, then ask for commitment. I designed the abbreviated signup flow, the routing to a dashboard, and the flow professionals used to claim their first free suggested leads. Signup bounce dropped from 71.6% to 34% in the two weeks after launch."
+      topMedia={
+        <video
+          src="/marketplace/tbm-thumbnail.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+        />
+      }
+      meta={[
+        { label: 'Duration', value: '9 weeks (2025)' },
+        { label: 'My Role', value: 'UX Design Intern' },
+        { label: 'Team', value: '3 UX designers, 2 Visual Designers, CTO, CEO' },
+        { label: 'Tools', value: 'Web analytics, session recordings, heuristic evaluation, competitor analysis, wireframing, prototyping' },
+      ]}
     >
-
-      {/* ── Hero thumbnail ── */}
-      <div className="layout-header-pad" style={{ padding: 'var(--space-10) var(--space-12) 0' }}>
-        <TopBar />
-      </div>
-      <section style={{ paddingTop: 0 }}>
-        <div className="layout-header-pad" style={{ padding: '0 var(--space-12)' }}>
-          <div
-            style={{
-              background: 'var(--color-surface-card)',
-              borderRadius: 'var(--radius-card)',
-              padding: 'var(--space-8)',
-              transition: 'var(--transition-theme)',
-            }}
-          >
-            <img
-              src="/marketplace/thumbnail.png"
-              alt="Case study thumbnail — Builder Market onboarding"
-              style={{ width: '50%', display: 'block', borderRadius: 'var(--radius-sm)', margin: '0 auto' }}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ── Sidebar + body grid ── */}
-      <div className="layout-grid-body">
-        <Outline items={outlineItems} />
-
-        <main style={{ background: 'var(--color-surface-main)', minWidth: 0, transition: 'var(--transition-theme)' }}>
-          <div className="layout-main-pad" style={{ padding: 'var(--space-10) var(--space-12) 60px' }}>
-            <div className="layout-content layout-content--centered layout-content--prose">
-
-            {/* ════════════════════════════════════════ */}
-            {/* OVERVIEW                                */}
-            {/* ════════════════════════════════════════ */}
-            <section id="overview" style={{ ...sectionStyle, paddingTop: 0 }}>
-              <h1
-                style={{
-                  fontSize: 'var(--text-2xl)',
-                  lineHeight: 1.1,
-                  fontWeight: 600,
-                  letterSpacing: '-0.025em',
-                  color: 'var(--color-text-title)',
-                  margin: '0 0 32px',
-                  transition: 'var(--transition-theme)',
-                }}
-              >
-                Home Service Marketplace Onboarding & Activation
-              </h1>
-              <div className="case-study-block">
-                <span className="case-study-eyebrow" style={eyebrowStyle}>Overview</span>
-                <p style={{ ...pStyle, margin: 0 }}>
-                  Builder Market is an early-stage two-sided marketplace connecting homeowners with home service professionals. The business had asked me to redesign the professional onboarding flow because 71.6% of professionals were dropping off. On investigation, the deeper problem was that the flow required professionals to invest 7–8 minutes completing a full business listing before the platform delivered any value.
-                </p>
-              </div>
-              <div className="case-study-block">
-                <span className="case-study-eyebrow" style={eyebrowStyle}>Impact</span>
-                <p style={{ ...pStyle, margin: 0 }}>
-                  I proposed and aligned the team on a reframe: surface value first, then ask for commitment. I designed the abbreviated signup flow, the routing to a dashboard, and the flow professionals used to claim their first free suggested leads. Signup bounce dropped from 71.6% to 34% in the two weeks after launch.
-                </p>
-              </div>
-              <div className="case-study-block" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 'var(--space-10)' }}>
-                <div>
-                  <span className="case-study-eyebrow" style={eyebrowStyle}>Duration</span>
-                  <p style={{ ...pStyle, margin: 0 }}>9 weeks (2025)</p>
-                </div>
-                <div>
-                  <span className="case-study-eyebrow" style={eyebrowStyle}>My Role</span>
-                  <p style={{ ...pStyle, margin: 0 }}>UX Design Intern</p>
-                </div>
-                <div>
-                  <span className="case-study-eyebrow" style={eyebrowStyle}>Team</span>
-                  <p style={{ ...pStyle, margin: 0 }}>3 UX designers, 2 Visual Designers, CTO, CEO </p>
-                </div>
-                <div>
-                  <span className="case-study-eyebrow" style={eyebrowStyle}>Tools</span>
-                  <p style={{ ...pStyle, margin: 0 }}>Web analytics, session recordings, heuristic evaluation, competitor analysis, wireframing, prototyping</p>
-                </div>
-              </div>
-            </section>
-
             {/* ════════════════════════════════════════ */}
             {/* CONTEXT                                 */}
             {/* ════════════════════════════════════════ */}
@@ -410,10 +340,6 @@ export default function Marketplace() {
 
               <CaseStudyNav next={{ title: 'AI Inference Tools: Intake and Purchase Decision', href: '#/ai-inference-tools' }} />
 
-            </div>
-          </div>
-        </main>
-      </div>
-    </div>
+    </CaseStudyShell>
   )
 }

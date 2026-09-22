@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import {
-  Outline,
+  CaseStudyShell,
   Carousel,
   DiagramSection,
   ProblemCostAnnotations,
@@ -15,10 +15,8 @@ import {
   SectionDivider,
   ZoomableImage,
 } from '../../components/case-study'
-import TopBar from '../../components/layout/TopBar'
 
 const outlineItems = [
-  { id: 'overview',         num: '', label: 'Overview' },
   { id: 'context',          num: '', label: 'Context' },
   { id: 'why-it-mattered',  num: '', label: 'Why it mattered' },
   { id: 'scope',            num: '', label: 'Scope' },
@@ -50,7 +48,7 @@ const findingCardEyebrow: React.CSSProperties = {
   marginBottom: 'var(--space-2)',
   fontFamily: 'var(--font-eyebrow)',
   fontSize: 'var(--text-xs)',
-  fontWeight: 600,
+  fontWeight: 500,
   letterSpacing: 'var(--tracking-badge-label)',
   textTransform: 'uppercase',
   color: 'var(--color-text-eyebrow)',
@@ -61,7 +59,7 @@ const findingCardHeader: React.CSSProperties = {
   margin: '0 0 8px',
   fontSize: 'var(--text-base)',
   fontWeight: 400,
-  lineHeight: 1.35,
+  lineHeight: 1.2,
   color: 'var(--color-text-body)',
   transition: 'var(--transition-theme)',
 }
@@ -69,7 +67,7 @@ const findingCardHeader: React.CSSProperties = {
 const findingCardDesc: React.CSSProperties = {
   fontSize: 'var(--text-sm)',
   fontWeight: 300,
-  lineHeight: 1.55,
+  lineHeight: 1.6,
   color: 'var(--color-text-secondary)',
   margin: 0,
   transition: 'var(--transition-theme)',
@@ -78,7 +76,7 @@ const findingCardDesc: React.CSSProperties = {
 /* Sub-header rendered above the image/video inside a tab's diagram slot — used by Solution 1B's fullWidthTabs. Kept page-local since it is not yet a shared component. */
 const tabSubheaderStyle: React.CSSProperties = {
   fontSize: 'var(--text-base)',
-  lineHeight: 1.65,
+  lineHeight: 1.6,
   color: 'var(--color-text-secondary)',
   margin: '0 0 var(--space-4)',
   transition: 'var(--transition-theme)',
@@ -117,7 +115,7 @@ function ProblemFourTrio() {
             <div style={{ height: `${rowHeight}px`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end' }}>
               <ZoomableImage src={item.src} alt={item.alt} style={{ display: 'block', maxWidth: '100%', height: `${item.imgHeight}px`, maxHeight: '100%', objectFit: 'contain', objectPosition: 'center bottom' }} />
             </div>
-            <p style={{ fontFamily: 'var(--font-sans)', fontSize: 'var(--text-sm)', fontWeight: 400, lineHeight: 1.5, color: 'var(--color-text-secondary)', margin: 0, transition: 'var(--transition-theme)' }}>
+            <p style={{ fontFamily: 'var(--font-sans)', fontSize: 'var(--text-sm)', fontWeight: 400, lineHeight: 1.6, color: 'var(--color-text-secondary)', margin: 0, transition: 'var(--transition-theme)' }}>
               {item.caption}
             </p>
           </div>
@@ -230,7 +228,7 @@ function ImpactCards() {
               margin: '0 0 10px',
               fontSize: 'var(--text-lg)',
               fontWeight: 600,
-              lineHeight: 1.3,
+              lineHeight: 1.2,
               color: 'var(--color-text-title)',
               transition: 'var(--transition-theme)',
             }}
@@ -248,91 +246,41 @@ function ImpactCards() {
 
 export default function HeroMotoCorp() {
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        background: 'var(--color-surface-page)',
-        color: 'var(--color-text-body)',
-        fontFamily: 'var(--font-sans)',
-        transition: 'var(--transition-theme)',
-      }}
-    >
-
-      {/* ── Hero thumbnail ── */}
-      <div className="layout-header-pad" style={{ padding: 'var(--space-10) var(--space-12) 0' }}>
-        <TopBar />
-      </div>
-      <section style={{ paddingTop: 0 }}>
-        <div className="layout-header-pad" style={{ padding: '0 var(--space-12)' }}>
-          <div style={{ borderRadius: 'var(--radius-card)', overflow: 'hidden' }}>
-            <img src="/hmc/casestudy_thumbnail.png" alt="Hero image — service dashboard on tablet + mobile" style={{ width: '100%', height: 'auto', display: 'block' }} />
-          </div>
-        </div>
-      </section>
-
-      {/* ── Sidebar + body grid ── */}
-      <div className="layout-grid-body">
-        <Outline
-          items={outlineItems}
+    <CaseStudyShell
+      outline={outlineItems}
+      title="Vehicle Service Management Tool"
+      tags={['B2B', 'SaaS', 'Shipped • 2023']}
+      overview="Two-wheeler vehicle service centres ran on multiple staff roles working in physically separate zones. They relied on manually gathering information from each zone, causing delivery delays."
+      impact={
+        <>
+          I led the digitisation of service workflows and the app redesign. Testing showed the redesign cut documentation time by ~54%. The app shipped across Hero MotoCorp's authorised-dealer network, with{' '}
+          <a
+            href="https://play.google.com/store/apps/details?id=com.hero.serviceapp&hl=en_US"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link"
+          >
+            100K+ downloads
+          </a>.
+        </>
+      }
+      topMedia={
+        <video
+          src="/hmc/thumbnail/hmc-thumbnail.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
-
-        <main style={{ background: 'var(--color-surface-main)', minWidth: 0, transition: 'var(--transition-theme)' }}>
-          <div className="layout-main-pad" style={{ padding: 'var(--space-10) var(--space-12) 60px' }}>
-            <div className="layout-content layout-content--centered layout-content--prose">
-
-            {/* ════════════════════════════════════════ */}
-            {/* OVERVIEW                                */}
-            {/* ════════════════════════════════════════ */}
-            <section id="overview" style={{ ...sectionStyle, paddingTop: 0 }}>
-              <h1
-                style={{
-                  fontSize: 'var(--text-2xl)',
-                  lineHeight: 1.1,
-                  fontWeight: 600,
-                  letterSpacing: '-0.025em',
-                  color: 'var(--color-text-title)',
-                  margin: '0 0 32px',
-                  transition: 'var(--transition-theme)',
-                }}
-              >
-                Vehicle Service Management Tools for Service Managers running two-wheeler service centres.
-              </h1>
-              <div className="case-study-block">
-                <span className="case-study-eyebrow" style={eyebrowStyle}>Overview</span>
-                <p style={{ ...pStyle, margin: 0 }}>
-                  A two-wheeler service centre ran on multiple staff roles working in physically separate zones. One of these roles, the service manager, managed the entire centre's operations. They relied on manually gathering information from each zone, which caused increased waiting times, vehicle idle time, and delayed deliveries.
-                </p>
-              </div>
-              <div className="case-study-block">
-                <span className="case-study-eyebrow" style={eyebrowStyle}>Impact</span>
-                <p style={{ ...pStyle, margin: 0 }}>
-                  I led the design of service manager workflows and tools — dashboard, workshop floor visualisation, and documentation. Testing showed the redesign cut documentation completion time by ~54%. The app shipped across Hero MotoCorp's authorised-dealer network, with{' '}
-                  <a
-                    href="https://play.google.com/store/apps/details?id=com.hero.serviceapp&hl=en_US"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: 'var(--color-text-title)', textDecoration: 'underline', textUnderlineOffset: '2px', transition: 'var(--transition-theme)' }}
-                  >
-                    100K+ Play Store downloads
-                  </a>.
-                </p>
-              </div>
-              <div className="case-study-block" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-10)' }}>
-                <div>
-                  <span className="case-study-eyebrow" style={eyebrowStyle}>Duration</span>
-                  <p style={{ ...pStyle, margin: 0 }}>9 weeks (2023)</p>
-                </div>
-                <div>
-                  <span className="case-study-eyebrow" style={eyebrowStyle}>My Role</span>
-                  <p style={{ ...pStyle, margin: 0 }}>UX Designer &amp; Team Lead</p>
-                </div>
-                <div>
-                  <span className="case-study-eyebrow" style={eyebrowStyle}>Team</span>
-                  <p style={{ ...pStyle, margin: 0 }}>2 UX Designers, 2 Visual Designers</p>
-                </div>
-              </div>
-            </section>
-
+      }
+      meta={[
+        { label: 'Duration', value: '9 weeks (2023)' },
+        { label: 'My Role', value: 'UX Designer & Team Lead' },
+        { label: 'Team', value: '2 UX Designers, 2 Visual Designers' },
+        { label: 'Skills', value: 'Service & Product Design, User Testing' },
+      ]}
+    >
             {/* ════════════════════════════════════════ */}
             {/* 01 CONTEXT                              */}
             {/* ════════════════════════════════════════ */}
@@ -494,7 +442,7 @@ export default function HeroMotoCorp() {
                           its own eyebrow + title + content. */}
                       <div className="case-study-block" style={{ marginTop: 'var(--space-16)' }}>
                         <span className="case-study-eyebrow" style={eyebrowStyle}>Solution 1A · Final</span>
-                        <h2 style={{ fontSize: 'var(--text-xl)', lineHeight: 1.22, fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--color-text-title)', margin: '0 0 14px', maxWidth: 'var(--content-width-prose)', transition: 'var(--transition-theme)' }}>
+                        <h2 style={{ fontSize: 'var(--text-xl)', lineHeight: 1.2, fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--color-text-title)', margin: '0 0 14px', maxWidth: 'var(--content-width-prose)', transition: 'var(--transition-theme)' }}>
                           I pivoted to collecting availability in the technician app and feeding it to the manager's screen.
                         </h2>
                         <p style={{ ...pStyle, margin: '0 0 var(--space-6)' }}>
@@ -825,10 +773,6 @@ export default function HeroMotoCorp() {
 
               <CaseStudyNav next={{ title: 'Supervisory Workstation — Compliance Tool', href: '#/fidelity' }} />
 
-            </div>
-          </div>
-        </main>
-      </div>
-    </div>
+    </CaseStudyShell>
   )
 }

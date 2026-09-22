@@ -1,20 +1,17 @@
 import type { ReactNode } from 'react'
 import {
-  Outline,
+  CaseStudyShell,
   Learning,
   DiagramSection,
   sectionStyle,
   h2Style,
   pStyle,
-  eyebrowStyle,
   Block,
   ScenarioGroup,
   SectionDivider,
 } from '../../components/case-study'
-import TopBar from '../../components/layout/TopBar'
 
 const outlineItems = [
-  { id: 'overview',        num: '', label: 'Overview' },
   { id: 'context',         num: '', label: 'Context' },
   { id: 'why-it-mattered', num: '', label: 'Why it mattered' },
   { id: 'scenario-01',     num: '', label: 'Problem · Solution 1' },
@@ -107,7 +104,7 @@ function ImpactItem({ children }: { children: ReactNode }) {
         style={{
           fontFamily: 'var(--font-mono)',
           color: 'var(--color-text-faint)',
-          lineHeight: 1.65,
+          lineHeight: 1.6,
           userSelect: 'none' as const,
         }}
       >
@@ -122,79 +119,19 @@ function ImpactItem({ children }: { children: ReactNode }) {
 
 export default function MultiStakeholder() {
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        background: 'var(--color-surface-page)',
-        color: 'var(--color-text-body)',
-        fontFamily: 'var(--font-sans)',
-        transition: 'var(--transition-theme)',
-      }}
+    <CaseStudyShell
+      outline={outlineItems}
+      title="Integrating Complex Multi-Stakeholder Workflows Across a Two-Wheeler Service Centre."
+      tags={['Enterprise', 'Shipped 2023']}
+      overview="A two-wheeler service centre runs on four distinct roles — Security Guard, Service Manager, Technician, and Checkout — each working in a separate zone with no shared digital layer. Information moved between them verbally and on paper, creating avoidable idle times, delayed handoffs, and service bottlenecks."
+      impact="I designed cross-role digital workflows connecting Security Guard check-in, technician status reporting, and checkout confirmation into a single shared system — removing the verbal handoffs and idle wait times that accumulated across every vehicle's journey."
+      topMedia={<ImgStage label="Case study thumbnail — multi-stakeholder workflow" aspectRatio="16 / 10" />}
+      meta={[
+        { label: 'Duration', value: '12 weeks (2023)' },
+        { label: 'My Role', value: 'UX Designer' },
+        { label: 'Team', value: '2 UX Designers, 1 Product Manager' },
+      ]}
     >
-
-      {/* ── Hero thumbnail ── */}
-      <div className="layout-header-pad" style={{ padding: 'var(--space-10) var(--space-12) 0' }}>
-        <TopBar />
-      </div>
-      <section style={{ paddingTop: 0 }}>
-        <div className="layout-header-pad" style={{ padding: '0 var(--space-12)' }}>
-          <ImgStage label="Case study thumbnail — multi-stakeholder workflow" aspectRatio="21 / 9" />
-        </div>
-      </section>
-
-      {/* ── Sidebar + body grid ── */}
-      <div className="layout-grid-body">
-        <Outline items={outlineItems} />
-
-        <main style={{ background: 'var(--color-surface-main)', minWidth: 0, transition: 'var(--transition-theme)' }}>
-          <div className="layout-main-pad" style={{ padding: 'var(--space-10) var(--space-12) 60px' }}>
-            <div className="layout-content layout-content--centered layout-content--prose">
-
-            {/* ════════════════════════════════════════ */}
-            {/* OVERVIEW                                */}
-            {/* ════════════════════════════════════════ */}
-            <section id="overview" style={{ ...sectionStyle, paddingTop: 0 }}>
-              <h1
-                style={{
-                  fontSize: 'var(--text-2xl)',
-                  lineHeight: 1.1,
-                  fontWeight: 600,
-                  letterSpacing: '-0.025em',
-                  color: 'var(--color-text-title)',
-                  margin: '0 0 32px',
-                  transition: 'var(--transition-theme)',
-                }}
-              >
-                Integrating Complex Multi-Stakeholder Workflows Across a Two-Wheeler Service Centre.
-              </h1>
-              <div className="case-study-block">
-                <span className="case-study-eyebrow" style={eyebrowStyle}>Overview</span>
-                <p style={{ ...pStyle, margin: 0 }}>
-                  A two-wheeler service centre runs on four distinct roles — Security Guard, Service Manager, Technician, and Checkout — each working in a separate zone with no shared digital layer. Information moved between them verbally and on paper, creating avoidable idle times, delayed handoffs, and service bottlenecks.
-                </p>
-              </div>
-              <div className="case-study-block">
-                <span className="case-study-eyebrow" style={eyebrowStyle}>Impact</span>
-                <p style={{ ...pStyle, margin: 0 }}>
-                  I designed cross-role digital workflows connecting Security Guard check-in, technician status reporting, and checkout confirmation into a single shared system — removing the verbal handoffs and idle wait times that accumulated across every vehicle's journey.
-                </p>
-              </div>
-              <div className="case-study-block" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-10)' }}>
-                <div>
-                  <span className="case-study-eyebrow" style={eyebrowStyle}>Duration</span>
-                  <p style={{ ...pStyle, margin: 0 }}>12 weeks (2023)</p>
-                </div>
-                <div>
-                  <span className="case-study-eyebrow" style={eyebrowStyle}>My Role</span>
-                  <p style={{ ...pStyle, margin: 0 }}>UX Designer</p>
-                </div>
-                <div>
-                  <span className="case-study-eyebrow" style={eyebrowStyle}>Team</span>
-                  <p style={{ ...pStyle, margin: 0 }}>2 UX Designers, 1 Product Manager</p>
-                </div>
-              </div>
-            </section>
-
             {/* ════════════════════════════════════════ */}
             {/* 01 CONTEXT                              */}
             {/* ════════════════════════════════════════ */}
@@ -393,10 +330,6 @@ export default function MultiStakeholder() {
               <TbdCallout>Add any other reflections — on scope, on stakeholder buy-in, on what you would have pushed for earlier.</TbdCallout>
             </section>
 
-            </div>
-          </div>
-        </main>
-      </div>
-    </div>
+    </CaseStudyShell>
   )
 }
