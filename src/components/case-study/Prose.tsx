@@ -9,7 +9,7 @@ export const sectionStyle: CSSProperties = {
 
 export const h2Style: CSSProperties = {
   fontSize: 'var(--text-xl)',
-  lineHeight: 1.22,
+  lineHeight: 1.2,
   fontWeight: 500,
   letterSpacing: '-0.02em',
   color: 'var(--color-text-title)',
@@ -20,7 +20,7 @@ export const h2Style: CSSProperties = {
 
 export const pStyle: CSSProperties = {
   fontSize: 'var(--text-base)',
-  lineHeight: 1.65,
+  lineHeight: 1.6,
   color: 'var(--color-text-secondary)',
   margin: '0 0 16px',
   maxWidth: 'var(--content-width-prose)',
@@ -33,10 +33,10 @@ export const pStyle: CSSProperties = {
 export const eyebrowStyle: CSSProperties = {
   fontFamily: 'var(--font-eyebrow)',
   fontSize: 'var(--text-xs)',
-  fontWeight: 600,
+  fontWeight: 500,
   textTransform: 'uppercase',
   letterSpacing: '.12em',
-  marginBottom: 'var(--space-4)',
+  marginBottom: 'var(--space-2)',
   display: 'block',
 }
 

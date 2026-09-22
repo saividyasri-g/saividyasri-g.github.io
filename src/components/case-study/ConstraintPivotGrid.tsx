@@ -13,7 +13,7 @@ const cardEyebrow: React.CSSProperties = {
   marginBottom: 'var(--space-2)',
   fontFamily: 'var(--font-eyebrow)',
   fontSize: 'var(--text-xs)',
-  fontWeight: 600,
+  fontWeight: 500,
   letterSpacing: 'var(--tracking-badge-label)',
   textTransform: 'uppercase',
   color: 'var(--color-text-eyebrow)',
@@ -24,7 +24,7 @@ const cardHeader: React.CSSProperties = {
   margin: '0 0 8px',
   fontSize: 'var(--text-base)',
   fontWeight: 400,
-  lineHeight: 1.35,
+  lineHeight: 1.2,
   color: 'var(--color-text-body)',
   transition: 'var(--transition-theme)',
 }
@@ -32,7 +32,7 @@ const cardHeader: React.CSSProperties = {
 const cardDesc: React.CSSProperties = {
   fontSize: 'var(--text-sm)',
   fontWeight: 300,
-  lineHeight: 1.55,
+  lineHeight: 1.6,
   color: 'var(--color-text-secondary)',
   margin: 0,
   transition: 'var(--transition-theme)',
@@ -65,7 +65,7 @@ export function ConstraintPivotGrid({ entries }: ConstraintPivotGridProps) {
           <div className="finding-cost-panel" style={{ width: pivotCardWidth, flexShrink: 0, background: 'var(--color-pivot-fill)', borderRadius: 'var(--radius-card)', padding: 'var(--space-4) var(--space-5)' }}>
             <span style={{ ...cardEyebrow, marginBottom: 'var(--space-2)', color: 'var(--color-pivot-text)' }}>Pivot</span>
             {/* Fixed dark text — the pivot fill stays light in both themes (mirrors the business-cost card), so text must not follow the theme-swapping body-text token. */}
-            <span style={{ fontSize: 'var(--text-base)', fontWeight: 400, lineHeight: 1.35, color: 'var(--primitive-light-title)' }}>
+            <span style={{ fontSize: 'var(--text-base)', fontWeight: 400, lineHeight: 1.2, color: 'var(--primitive-light-title)' }}>
               {entry.pivot}
             </span>
           </div>

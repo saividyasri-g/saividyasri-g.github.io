@@ -55,7 +55,8 @@ const stageColors = {
 const monoEyebrow: React.CSSProperties = {
   fontFamily: 'var(--font-eyebrow)',
   fontSize: 'var(--text-xs)',
-  fontWeight: 600,
+  fontWeight: 500,
+  marginBottom: 'var(--space-2)',
   textTransform: 'uppercase',
   letterSpacing: '.12em',
   display: 'block',
@@ -248,7 +249,7 @@ export function DiagramSection({
                       margin: 0,
                       fontSize: 'var(--text-base)',
                       fontWeight: 500,
-                      lineHeight: 1.35,
+                      lineHeight: 1.2,
                       color: 'var(--color-diagram-title)',
                       flex: 1,
                       transition: 'var(--transition-theme)',
@@ -337,7 +338,7 @@ export function DiagramSection({
         <h2
           style={{
             fontSize: 'var(--text-xl)',
-            lineHeight: 1.22,
+            lineHeight: 1.2,
             fontWeight: 500,
             letterSpacing: '-0.02em',
             color: 'var(--color-text-title)',
@@ -355,7 +356,7 @@ export function DiagramSection({
         <div
           style={{
             fontSize: 'var(--text-base)',
-            lineHeight: 1.65,
+            lineHeight: 1.6,
             color: 'var(--color-text-secondary)',
             margin: '0 0 20px',
             maxWidth: 'var(--content-width-prose)',

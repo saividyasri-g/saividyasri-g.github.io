@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowIcon } from '../ui/ArrowIcon'
 
 interface OutlineItem {
@@ -14,9 +14,26 @@ interface OutlineProps {
 
 export default function Outline({ items, nextProject }: OutlineProps) {
   const [active, setActive] = useState(items[0]?.id ?? '')
-  const [indicator, setIndicator] = useState({ top: 0, height: 0 })
+  const [showTop, setShowTop] = useState(false)
   const navRef = useRef<HTMLElement>(null)
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
+
+  /*
+   * "Scroll to top" appears above the section list only when TopBar has left
+   * the viewport. Observing the TopBar element directly (rather than a scroll
+   * threshold) means the trigger always matches what the reader actually
+   * sees, regardless of TopBar height changes across breakpoints.
+   */
+  useEffect(() => {
+    const topBar = document.querySelector('.top-bar')
+    if (!topBar) return
+    const observer = new IntersectionObserver(
+      entries => { entries.forEach(e => setShowTop(!e.isIntersecting)) },
+      { threshold: 0 },
+    )
+    observer.observe(topBar)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const ids = items.map(i => i.id)
@@ -32,17 +49,6 @@ export default function Outline({ items, nextProject }: OutlineProps) {
     })
     return () => observer.disconnect()
   }, [items])
-
-  useLayoutEffect(() => {
-    const measure = () => {
-      const link = linkRefs.current[active]
-      if (!link) return
-      setIndicator({ top: link.offsetTop + (link.offsetHeight - 20) / 2, height: 20 })
-    }
-    measure()
-    window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
-  }, [active])
 
   /*
    * Mirror the active section id onto a data attribute so CSS can style content
@@ -70,21 +76,36 @@ export default function Outline({ items, nextProject }: OutlineProps) {
       }}
     >
       <div>
-        <nav ref={navRef} style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', marginTop: 'var(--space-2)' }}>
-          <span
-            aria-hidden
+        {showTop && (
+          <a
+            href="#/"
+            className="outline-link"
             style={{
-              position: 'absolute',
-              left: 0,
-              top: 0,
-              width: '2px',
-              height: `${indicator.height}px`,
-              background: 'var(--color-accent)',
-              borderRadius: 'var(--radius-highlight)',
-              transform: `translateY(${indicator.top}px)`,
-              transition: `transform var(--duration-fast) var(--ease-standard)`,
+              display: 'inline-flex',
+              width: 'fit-content',
+              alignItems: 'center',
+              justifyContent: 'flex-start',
+              textAlign: 'left',
+              gap: 'var(--space-2)',
+              padding: 'var(--space-1) var(--space-2)',
+              marginBottom: 'var(--space-4)',
+              borderRadius: 'var(--radius-full)',
+              fontFamily: 'var(--font-sans)',
+              fontSize: 'var(--text-sm)',
+              fontWeight: 400,
+              lineHeight: 1.2,
+              color: 'var(--color-text-meta)',
+              textDecoration: 'none',
+              cursor: 'pointer',
             }}
-          />
+          >
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
+              <path d="M2 6h8M6 2L2 6l4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Back
+          </a>
+        )}
+        <nav ref={navRef} style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--space-2)', marginTop: showTop ? 0 : 'var(--space-2)' }}>
           {items.map(item => {
             const on = active === item.id
             return (
@@ -92,26 +113,24 @@ export default function Outline({ items, nextProject }: OutlineProps) {
                 key={item.id}
                 ref={el => { linkRefs.current[item.id] = el }}
                 href={`#${item.id}`}
-                className="fill-btn fill-btn--subtle fill-btn--left"
+                className="outline-link"
                 onClick={e => {
                   e.preventDefault()
                   document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                 }}
                 style={{
-                  position: 'relative',
-                  overflow: 'hidden',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'flex-start',
                   textAlign: 'left',
-                  gap: '8px',
-                  padding: 'var(--space-2) var(--space-4)',
-                  borderRadius: 'var(--radius-lg)',
+                  gap: 'var(--space-2)',
+                  padding: 'var(--space-1) var(--space-2)',
+                  borderRadius: 'var(--radius-full)',
                   fontSize: 'var(--text-sm)',
-                  fontWeight: on ? 600 : 400,
-                  color: on ? 'var(--color-text-title)' : 'var(--color-text-secondary)',
+                  fontWeight: on ? 400 : 400,
+                  lineHeight: 1.2,
+                  color: on ? 'var(--color-text-title)' : 'var(--color-text-meta)',
                   textDecoration: 'none',
-                  transition: 'color var(--duration-fast)',
                   cursor: 'pointer',
                 }}
               >

@@ -12,7 +12,7 @@ export default function Learning({ children }: LearningProps) {
         paddingLeft: '22px',
         margin: '8px 0 12px',
         fontSize: 'var(--text-lg)',
-        lineHeight: 1.5,
+        lineHeight: 1.2,
         fontWeight: 500,
         color: 'var(--color-text-title)',
         maxWidth: 'var(--content-width-prose)',

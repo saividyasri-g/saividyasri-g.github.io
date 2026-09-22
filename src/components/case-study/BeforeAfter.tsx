@@ -52,7 +52,7 @@ export default function BeforeAfter({
               fontWeight: 600,
               color: 'var(--color-text-title)',
               margin: '0 0 8px',
-              lineHeight: 1.35,
+              lineHeight: 1.2,
               transition: 'var(--transition-theme)',
             }}
           >
@@ -60,7 +60,7 @@ export default function BeforeAfter({
           </h3>
         )}
         {beforeDesc && (
-          <p style={{ fontSize: 'var(--text-sm)', lineHeight: 1.55, color: 'var(--color-text-secondary)', margin: '0 0 16px', transition: 'var(--transition-theme)' }}>
+          <p style={{ fontSize: 'var(--text-sm)', lineHeight: 1.6, color: 'var(--color-text-secondary)', margin: '0 0 16px', transition: 'var(--transition-theme)' }}>
             {beforeDesc}
           </p>
         )}
@@ -83,7 +83,7 @@ export default function BeforeAfter({
               fontWeight: 600,
               color: 'var(--color-text-title)',
               margin: '0 0 8px',
-              lineHeight: 1.35,
+              lineHeight: 1.2,
               transition: 'var(--transition-theme)',
             }}
           >
@@ -91,7 +91,7 @@ export default function BeforeAfter({
           </h3>
         )}
         {afterDesc && (
-          <p style={{ fontSize: 'var(--text-sm)', lineHeight: 1.55, color: 'var(--color-text-secondary)', margin: '0 0 16px', transition: 'var(--transition-theme)' }}>
+          <p style={{ fontSize: 'var(--text-sm)', lineHeight: 1.6, color: 'var(--color-text-secondary)', margin: '0 0 16px', transition: 'var(--transition-theme)' }}>
             {afterDesc}
           </p>
         )}

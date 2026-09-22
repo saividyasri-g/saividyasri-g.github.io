@@ -35,7 +35,7 @@ export default function Overview({ items }: OverviewProps) {
           <div
             style={{
               fontSize: 'var(--text-base)',
-              lineHeight: 1.45,
+              lineHeight: 1.6,
               color: 'var(--color-text-body)',
               transition: 'var(--transition-theme)',
             }}

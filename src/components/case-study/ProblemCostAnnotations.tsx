@@ -28,7 +28,7 @@ const findingLabelStyle: React.CSSProperties = {
 const descStyle: React.CSSProperties = {
   fontSize: 'var(--text-sm)',
   fontWeight: 300,
-  lineHeight: 1.55,
+  lineHeight: 1.6,
   color: 'var(--color-text-secondary)',
   margin: 0,
   transition: 'var(--transition-theme)',
@@ -62,7 +62,7 @@ export function ProblemCostAnnotations({
           <div className="finding-card" style={dashedCard}>
             <div style={{ flex: 1 }}>
               <span style={findingLabelStyle}>Finding #{i + 1}</span>
-              <p style={{ margin: '0 0 8px', fontSize: 'var(--text-base)', fontWeight: 400, lineHeight: 1.35, color: 'var(--color-text-body)', transition: 'var(--transition-theme)' }}>
+              <p style={{ margin: '0 0 8px', fontSize: 'var(--text-base)', fontWeight: 400, lineHeight: 1.2, color: 'var(--color-text-body)', transition: 'var(--transition-theme)' }}>
                 {col.problem}
               </p>
               <p style={descStyle}>
@@ -86,7 +86,7 @@ export function ProblemCostAnnotations({
                 Business Cost
               </span>
               {/* Fixed dark text — this panel's fill (costFill) stays light in both themes, so text must not follow the theme-swapping body-text token. */}
-              <span style={{ fontSize: 'var(--text-base)', fontWeight: 400, lineHeight: 1.35, color: 'var(--primitive-light-title)' }}>
+              <span style={{ fontSize: 'var(--text-base)', fontWeight: 400, lineHeight: 1.2, color: 'var(--primitive-light-title)' }}>
                 {col.cost}
               </span>
             </div>

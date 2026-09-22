@@ -33,7 +33,7 @@ export default function Metric({ value, label, status, context }: MetricProps) {
       <p
         style={{
           fontSize: 'var(--text-sm)',
-          lineHeight: 1.5,
+          lineHeight: 1.6,
           color: 'var(--color-text-secondary)',
           margin: '0 0 16px',
           transition: 'var(--transition-theme)',

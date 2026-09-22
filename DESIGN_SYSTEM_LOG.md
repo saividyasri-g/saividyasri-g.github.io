@@ -162,3 +162,31 @@ The card's border is treated as the block's content edge, exactly like a text li
 **Not part of this block** (kept as their own patterns):
 - Card descriptions inside `LabCard` / `ProjectCard` — still `--color-text-secondary` (body-copy role, not sub-header).
 - Case-study eyebrows and subheads — governed by the case-study vertical-rhythm entry above.
+
+---
+
+### Inline text hyperlink (`.text-link`)
+**Status:** Committed — 2026-09-16
+
+**Where used:** any `<a>` that sits inside prose and reads as an inline text link rather than a UI chrome link. Currently: About's "Get in touch via LinkedIn or email" line, Lab's "See my work on Github and Instagram" line. Case-study body prose can adopt it as those anchors come up.
+
+**File:** `src/styles/index.css` (`.text-link` rule).
+
+**Class only — no component.** A `<a className="text-link">` with `href` and any needed `target`/`rel`. No inline `style` needed; color, decoration, thickness, and offset all live in the class.
+
+**Styling:**
+```css
+.text-link {
+  color: inherit;                    /* stays on the paragraph's --color-text-meta / -secondary */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;    /* pinned so it renders crisp across browsers/fonts */
+  text-underline-offset: 3px;        /* breathing room from the baseline; doesn't break multi-line wrapping */
+}
+```
+
+**Why `text-underline-offset` (not `border-bottom` + `padding-bottom`):** `border-bottom` renders a full-width line under the whole `<a>` box, which breaks across line-wraps and leaves an underline stretching between words. `text-underline-offset` moves the actual text-decoration line down from the baseline, so the underline stays attached only to the glyph run — wrap behavior is correct on narrow viewports.
+
+**Not part of this class** (kept as their own patterns):
+- **Nav-chrome links** (top-bar Work / Lab / About / Resume, Connect labels when they had icons) — use `.nav-link` for the accent-derived hover-fill treatment.
+- **"View work" / "Read case study" call-to-action links** on ProjectCard — arrow-icon pattern, not underlined text.
+- **Contact-icon rows** (older About / Lab treatments prior to the inline-text refactor) — replaced by this class on those two pages.
