@@ -36,3 +36,6 @@ cleanup-inventory/
 # Private local-only notes (tracked in a separate private repo)
 notes/
 public/notes/
+
+# Local Claude Code config
+.claude/
