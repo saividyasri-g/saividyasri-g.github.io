@@ -23,54 +23,78 @@ const outlineItems = [
   { id: 'reflection',         num: '', label: 'Reflection' },
 ]
 
+/* ── Inline helpers (from earlier build) ──────────────── */
+
+function MediaPlaceholder({ label, aspectRatio = '16 / 9' }: { label: string; aspectRatio?: string }) {
+  return (
+    <div
+      style={{
+        background: 'var(--color-surface-card)',
+        backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3e%3crect width='100%25' height='100%25' fill='none' rx='10' ry='10' stroke='%23BEC1C3' stroke-width='0.6' stroke-dasharray='2%2c2'/%3e%3c/svg%3e")`,
+        borderRadius: 'var(--radius-card)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        aspectRatio,
+        color: 'var(--color-text-secondary)',
+        fontSize: 'var(--text-sm)',
+        fontStyle: 'italic',
+        textAlign: 'center',
+        padding: 'var(--space-5)',
+        transition: 'var(--transition-theme)',
+      }}
+    >
+      {label}
+    </div>
+  )
+}
+
+const captionStyle: React.CSSProperties = {
+  ...pStyle,
+  fontSize: 'var(--text-sm)',
+  fontStyle: 'italic',
+  color: 'var(--color-text-meta)',
+  margin: 'var(--space-2) 0 0',
+}
+
+const cardEyebrow: React.CSSProperties = {
+  display: 'block',
+  marginBottom: 'var(--space-2)',
+  fontFamily: 'var(--font-eyebrow)',
+  fontSize: 'var(--text-xs)',
+  fontWeight: 500,
+  letterSpacing: 'var(--tracking-badge-label)',
+  textTransform: 'uppercase',
+  color: 'var(--color-text-eyebrow)',
+  transition: 'var(--transition-theme)',
+}
+
+/* ── Page ─────────────────────────────────────────────── */
+
 export default function MyVillage() {
   return (
     <CaseStudyShell
       outline={outlineItems}
       title="MyVillage"
-      tags={['Product Strategy', 'Design', 'Shipped · 2026']}
+      tags={['0 → 1', 'Non-profit Hackathon', 'Shipped · 2026']}
       overview="Young children outgrow clothes, shoes, and toys fast — in bundles. But every existing platform requires givers to list each item individually, and offers receivers no way to search for what they need or know whether their request was seen."
       impact="A free, open-source app where givers photograph a bundle of outgrown items and publish multiple listings in one session, and receivers search by category, size, and neighborhood with visible request status. Research, product strategy, design, and development — shipped in under 40 hours."
       topMedia={
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'var(--color-surface-card)',
-            transition: 'var(--transition-theme)',
-          }}
-        >
-          {/* TODO: Replace with hero image or video */}
-          <span
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: 'var(--text-xs)',
-              letterSpacing: '.14em',
-              textTransform: 'uppercase' as const,
-              color: 'var(--color-text-eyebrow)',
-              transition: 'var(--transition-theme)',
-            }}
-          >
-            Hero media
-          </span>
-        </div>
+        <MediaPlaceholder label="MyVillage — hero image (giver + receiver flow)" />
       }
       meta={[
-        { label: 'Timeline', value: '4 weeks (weekday evenings) · TechFleet Fall 2026 Shipathon' },
-        { label: 'My Role', value: 'Product Strategy & Design' },
+        { label: 'Role', value: 'Product Strategy & Design' },
         { label: 'Team', value: 'Heuna Iseri, Sope Ketiku' },
+        { label: 'Timeline', value: '4 weeks (weekday evenings) · TechFleet Fall 2026 Shipathon' },
         {
           label: 'Live',
           value: (
             <>
-              <a href="https://fall-2026-shipathon-team-1.vercel.app" target="_blank" rel="noopener noreferrer" className="text-link">
+              <a href="https://fall-2026-shipathon-team-1.vercel.app" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-text-body)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
                 Vercel
               </a>
               {' · '}
-              <a href="https://github.com/techfleetworks/fall-2026-shipathon-team-1" target="_blank" rel="noopener noreferrer" className="text-link">
+              <a href="https://github.com/techfleetworks/fall-2026-shipathon-team-1" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-text-body)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
                 GitHub
               </a>
             </>
@@ -90,15 +114,25 @@ export default function MyVillage() {
           <p style={pStyle}>
             TechFleet Fall 2026 Shipathon asked teams to build a truly mission-driven product and launch it &mdash; solving the biggest problems we face in the world, whatever the teams decide they should be.
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-6)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 'var(--space-4)', marginTop: 'var(--space-4)' }}>
             {[
-              { label: 'Impactful', desc: 'Solve meaningful problems for underserved and underrepresented audiences.' },
-              { label: 'Rooted in lived experience', desc: 'Address root causes of real problems, not theory.' },
-              { label: 'Sustainable', desc: 'Driven by more than just money.' },
-            ].map(item => (
-              <div key={item.label}>
-                <span style={{ ...eyebrowStyle, marginBottom: 'var(--space-1)' }} className="case-study-eyebrow">{item.label}</span>
-                <p style={{ ...pStyle, margin: 0, maxWidth: 'none' }}>{item.desc}</p>
+              { n: '#1', title: 'Impactful', desc: 'Solve meaningful problems for underserved and underrepresented audiences.' },
+              { n: '#2', title: 'Rooted in lived experience', desc: 'Address root causes of real problems, not theory.' },
+              { n: '#3', title: 'Sustainable', desc: 'Driven by more than just money.' },
+            ].map(c => (
+              <div
+                key={c.n}
+                style={{
+                  background: 'var(--color-surface-card)',
+                  borderRadius: 'var(--radius-card)',
+                  backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3e%3crect width='100%25' height='100%25' fill='none' rx='10' ry='10' stroke='%23BEC1C3' stroke-width='0.6' stroke-dasharray='2%2c2'/%3e%3c/svg%3e")`,
+                  padding: 'var(--space-4)',
+                  transition: 'var(--transition-theme)',
+                }}
+              >
+                <span style={cardEyebrow}>{c.n}</span>
+                <p style={{ ...pStyle, fontSize: 'var(--text-sm)', fontWeight: 500, color: 'var(--color-text-title)', margin: '0 0 4px', maxWidth: 'none' }}>{c.title}</p>
+                <p style={{ ...pStyle, fontSize: 'var(--text-xs)', margin: 0, maxWidth: 'none' }}>{c.desc}</p>
               </div>
             ))}
           </div>
@@ -140,23 +174,7 @@ export default function MyVillage() {
             MyVillage is a free, open-source app where givers photograph a bundle of outgrown items and publish multiple listings in one session, and receivers search by category, size, and neighborhood with visible request status from interest to pickup. I defined the product vision, audience, and scope, led the design and go-to-market strategy, and co-developed the working app &mdash; shipped in under 40 hours.
           </p>
 
-          {/* TODO: Pitch video embed */}
-          <div
-            className="media-card"
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 280 }}
-          >
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: 'var(--text-xs)',
-                letterSpacing: '.14em',
-                textTransform: 'uppercase' as const,
-                color: 'var(--color-text-eyebrow)',
-              }}
-            >
-              Pitch video
-            </span>
-          </div>
+          <MediaPlaceholder label="Pitch video" aspectRatio="16 / 9" />
         </Block>
 
         <Block
@@ -166,23 +184,7 @@ export default function MyVillage() {
           <p style={pStyle}>
             Photograph a bundle &rarr; review AI-suggested categories &rarr; confirm size and condition &rarr; publish individual listings in one session.
           </p>
-          {/* TODO: Screen captures — giver flow */}
-          <div
-            className="media-card"
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 240 }}
-          >
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: 'var(--text-xs)',
-                letterSpacing: '.14em',
-                textTransform: 'uppercase' as const,
-                color: 'var(--color-text-eyebrow)',
-              }}
-            >
-              Giver flow screens
-            </span>
-          </div>
+          <MediaPlaceholder label="Screen captures: giver flow" />
         </Block>
 
         <Block
@@ -191,23 +193,7 @@ export default function MyVillage() {
           <p style={pStyle}>
             Search by category, size, and neighborhood &rarr; see photos, condition, and distance &rarr; show interest with a note &rarr; visible request status from interest to pickup.
           </p>
-          {/* TODO: Screen captures — receiver flow */}
-          <div
-            className="media-card"
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 240 }}
-          >
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: 'var(--text-xs)',
-                letterSpacing: '.14em',
-                textTransform: 'uppercase' as const,
-                color: 'var(--color-text-eyebrow)',
-              }}
-            >
-              Receiver flow screens
-            </span>
-          </div>
+          <MediaPlaceholder label="Screen captures: receiver flow" />
         </Block>
 
         <Block
@@ -216,23 +202,7 @@ export default function MyVillage() {
           <p style={pStyle}>
             Giver reviews requests and accepts &rarr; receiver gets notified &rarr; both coordinate pickup in the item's chat.
           </p>
-          {/* TODO: Screen captures — acceptance and chat flow */}
-          <div
-            className="media-card"
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 240 }}
-          >
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: 'var(--text-xs)',
-                letterSpacing: '.14em',
-                textTransform: 'uppercase' as const,
-                color: 'var(--color-text-eyebrow)',
-              }}
-            >
-              Acceptance &amp; chat flow screens
-            </span>
-          </div>
+          <MediaPlaceholder label="Screen captures: acceptance and chat flow" />
         </Block>
       </section>
 
@@ -254,38 +224,66 @@ export default function MyVillage() {
         <Block
           header="The tools require too much from givers and offer too little to receivers."
         >
-          <p style={pStyle}>
+          <p style={{ ...pStyle, margin: '0 0 var(--space-4)' }}>
             We tested that instinct against data, from two directions.
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--space-6)', marginBottom: 'var(--space-6)' }}>
-            <div style={{
-              background: 'var(--color-surface-card)',
-              borderRadius: 'var(--radius-card)',
-              padding: 'var(--space-5)',
-              transition: 'var(--transition-theme)',
-            }}>
-              <span style={eyebrowStyle} className="case-study-eyebrow">Users</span>
-              <p style={{ ...pStyle, margin: 0, maxWidth: 'none' }}>
-                Heuna and Sope conducted 4 moderated generative interviews and gathered 28 survey responses &mdash; talking to parents and caregivers about how they actually obtained and passed on children's items. Our participants skewed toward people who already had community networks for giving. Even so, they described consistent friction: the per-item listing effort, difficulty judging suitability without clear details, and no visibility into whether a request was seen.
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 'var(--space-6)', alignItems: 'start' }}>
+            <div>
+              <p style={{ ...pStyle, margin: '0 0 var(--space-4)' }}>
+                <strong style={{ color: 'var(--color-text-title)' }}>Users.</strong> Heuna and Sope conducted 4 moderated generative interviews and gathered 28 survey responses &mdash; talking to parents and caregivers about how they actually obtained and passed on children's items. A caveat: our participants skewed toward people who already had community networks for giving &mdash; church groups, neighborhood communities, existing connections. These are people who already share. Even so, they described consistent friction: the per-item listing effort, difficulty judging suitability without clear details, and no visibility into whether a request was seen. If the tools create barriers for the most connected givers and receivers, the problem is worse for families without those networks.
+              </p>
+              <p style={{ ...pStyle, margin: 0 }}>
+                <strong style={{ color: 'var(--color-text-title)' }}>Market.</strong> Separately, I mapped the competitive landscape across US, UK, EU, and Asia-Pacific &mdash; 10 market segments, split by free vs. paid exchange. Only ~30% of the categories we mapped operate on free exchange. The largest free-exchange platforms (Buy Nothing, Freecycle) handle all item types. None is purpose-built for children's items, where outgrowing happens in predictable waves and suitability depends on specific details: size, age range, condition. Our product opportunity lives in that gap &mdash; free exchange with better matching.
               </p>
             </div>
-            <div style={{
-              background: 'var(--color-surface-card)',
-              borderRadius: 'var(--radius-card)',
-              padding: 'var(--space-5)',
-              transition: 'var(--transition-theme)',
-            }}>
-              <span style={eyebrowStyle} className="case-study-eyebrow">Market</span>
-              <p style={{ ...pStyle, margin: 0, maxWidth: 'none' }}>
-                I mapped the competitive landscape across US, UK, EU, and Asia-Pacific &mdash; 10 market segments, split by free vs. paid exchange. Only ~30% of the categories we mapped operate on free exchange. The largest free-exchange platforms (Buy Nothing, Freecycle) handle all item types. None is purpose-built for children's items, where outgrowing happens in predictable waves and suitability depends on specific details.
+            <div>
+              <div
+                style={{
+                  background: 'var(--color-surface-card)',
+                  border: '0.4px solid var(--color-border-hair)',
+                  borderRadius: 'var(--radius-card)',
+                  padding: 'var(--space-1)',
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                  gridTemplateRows: 'repeat(2, minmax(0, 1fr))',
+                  gap: 'var(--space-1)',
+                  aspectRatio: '4 / 3',
+                  transition: 'var(--transition-theme)',
+                }}
+              >
+                {[
+                  { label: '4 generative interviews', highlight: true, col: '1', row: '1' },
+                  { label: '28 survey responses', highlight: true, col: '1', row: '2' },
+                  { label: '10 market segments mapped (US, UK, EU, APAC)', highlight: false, col: '2', row: '1 / span 2' },
+                ].map(m => (
+                  <div
+                    key={m.label}
+                    style={{
+                      gridColumn: m.col,
+                      gridRow: m.row,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      textAlign: 'center',
+                      padding: 'var(--space-2)',
+                      borderRadius: 'var(--radius-card)',
+                      background: m.highlight ? 'var(--color-highlight-bg)' : 'var(--color-surface-sidebar)',
+                      color: 'var(--color-text-secondary)',
+                      fontSize: 'var(--text-xs)',
+                      lineHeight: 1.3,
+                      transition: 'var(--transition-theme)',
+                    }}
+                  >
+                    {m.label}
+                  </div>
+                ))}
+              </div>
+              <p style={captionStyle}>
+                The research confirmed the instinct, but sharpened it: the problem isn't that families don't share. It's that the per-item listing model doesn't match how outgrowing actually works &mdash; in bundles, not one at a time.
               </p>
             </div>
           </div>
-
-          <p style={{ ...pStyle, margin: 0 }}>
-            The research confirmed the instinct, but sharpened it: the problem isn't that families don't share. It's that the per-item listing model doesn't match how outgrowing actually works &mdash; in bundles, not one at a time.
-          </p>
         </Block>
       </section>
 
@@ -345,9 +343,19 @@ export default function MyVillage() {
           <p style={pStyle}>
             The bundle-to-listings flow is the product hypothesis. If a giver can photograph a pile of outgrown items and get searchable listings out of a single session, we unlock supply that existing platforms leave on the table. If that doesn't work, there's no product.
           </p>
-          <p style={{ ...pStyle, margin: 0 }}>
+          <p style={pStyle}>
             So before building any screens, I ran a feasibility spike: could AI vision models identify individual children's items from a bundle photo? I tested in Google Colab with open models and a set of real bundle images. The results were promising enough to proceed &mdash; with a critical design decision: the MVP simulates the AI suggestions, and the giver always reviews and confirms what gets listed. Human review is the checkpoint, not the workaround.
           </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)', marginTop: 'var(--space-2)' }}>
+            <div>
+              <MediaPlaceholder label="AI feasibility spike — Colab results on bundle photos" />
+              <p style={captionStyle}>Feasibility spike confirmed AI vision could identify items from bundle photos.</p>
+            </div>
+            <div>
+              <MediaPlaceholder label="Early exploration — bundle-to-listings flow wireframes" />
+              <p style={captionStyle}>One photo &rarr; AI-suggested categories &rarr; human review &rarr; multiple listings.</p>
+            </div>
+          </div>
         </Block>
 
         <Block
@@ -396,75 +404,40 @@ export default function MyVillage() {
             I created the design system, interaction flows, and all UI screens in Figma. No AI-generated layouts or components &mdash; the design work was done by hand.
           </p>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-5)' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)', marginTop: 'var(--space-2)' }}>
             {[
               {
-                label: 'Search over browse',
-                text: "The receiver experience is search-first. A chronological feed of everything nearby serves casual browsers. MyVillage's audience is parents actively looking for something specific — a 4T winter coat, toddler shoes. Structured search by category, size, and neighborhood gets them there.",
+                label: 'Search over browse.',
+                text: "The receiver experience is search-first. A chronological feed of everything nearby serves casual browsers. MyVillage's audience is parents actively looking for something specific — a 4T winter coat, toddler shoes. Structured search by category, size, and neighborhood gets them there. It also means the receiver states their need upfront, which makes matching more effective.",
               },
               {
-                label: '“I’m interested” not “I want this”',
+                label: '“I’m interested” not “I want this.”',
                 text: 'The request language frames receiving as expressing interest in a gift economy, not claiming a transaction. The giver retains agency to choose.',
               },
               {
-                label: 'Bundle-first giver flow',
+                label: 'Bundle-first giver flow.',
                 text: 'One photo → AI-suggested categories → human review and confirmation → multiple listings. The AI is a starting point; the person confirms what another family will see.',
               },
               {
-                label: 'Visible request status',
-                text: "From the moment a receiver shows interest, both parties see where things stand. No one waits without knowing if their request was seen.",
+                label: 'Visible request status.',
+                text: 'From the moment a receiver shows interest, both parties see where things stand. No one waits without knowing if their request was seen.',
               },
               {
-                label: 'No allocation algorithm',
+                label: 'No allocation algorithm.',
                 text: 'The giver decides who receives, not the system. I explored queue-based and need-based models but chose to keep the human relationship in the exchange.',
               },
-            ].map(item => (
-              <div
-                key={item.label}
-                style={{
-                  background: 'var(--color-surface-card)',
-                  borderRadius: 'var(--radius-card)',
-                  backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3e%3crect width='100%25' height='100%25' fill='none' rx='10' ry='10' stroke='%23BEC1C3' stroke-width='0.6' stroke-dasharray='2%2c2'/%3e%3c/svg%3e")`,
-                  padding: 'var(--space-5)',
-                  transition: 'var(--transition-theme)',
-                }}
-              >
-                <span
-                  style={{
-                    display: 'block',
-                    marginBottom: 'var(--space-2)',
-                    fontFamily: 'var(--font-eyebrow)',
-                    fontSize: 'var(--text-xs)',
-                    fontWeight: 500,
-                    letterSpacing: 'var(--tracking-badge-label)',
-                    textTransform: 'uppercase',
-                    color: 'var(--color-text-eyebrow)',
-                    transition: 'var(--transition-theme)',
-                  }}
-                >
-                  {item.label}
-                </span>
-                <p style={{ ...pStyle, margin: 0, maxWidth: 'none' }}>{item.text}</p>
+            ].map((step, i) => (
+              <div key={i}>
+                <p style={{ ...pStyle, fontWeight: 500, color: 'var(--color-text-title)', margin: '0 0 var(--space-2)' }}>
+                  {step.label}
+                </p>
+                <p style={{ ...pStyle, margin: 0 }}>{step.text}</p>
               </div>
             ))}
           </div>
 
-          {/* TODO: Figma screen flows — giver and receiver journeys */}
-          <div
-            className="media-card"
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 240, marginTop: 'var(--space-6)' }}
-          >
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: 'var(--text-xs)',
-                letterSpacing: '.14em',
-                textTransform: 'uppercase' as const,
-                color: 'var(--color-text-eyebrow)',
-              }}
-            >
-              Figma screen flows
-            </span>
+          <div style={{ marginTop: 'var(--space-6)' }}>
+            <MediaPlaceholder label="Figma screen flows — giver and receiver journeys" />
           </div>
         </Block>
       </section>
@@ -480,9 +453,10 @@ export default function MyVillage() {
           <p style={pStyle}>
             I designed the full app in Figma &mdash; design system (color, type, spacing tokens), component library, and every screen &mdash; then co-developed the working prototype with Sope. The workflow was design-led: I designed, used AI to help implement to spec, and iterated when the output deviated from the design intent. Sope led the engineering architecture, deployment, and integration work. We started as a team of eight and lost five members early, so there were no handoffs &mdash; everyone wore multiple hats.
           </p>
-          <p style={{ ...pStyle, margin: 0 }}>
+          <p style={pStyle}>
             The app shipped as a working interactive prototype on Vercel: posting, search, interest, acceptance, and chat connected end to end. Next.js, TypeScript, Tailwind CSS, Supabase.
           </p>
+          <MediaPlaceholder label="Figma-to-live-app craft sequence — design system, components, screens" />
         </Block>
       </section>
 
@@ -522,67 +496,54 @@ export default function MyVillage() {
       {/* ════════════════════════════════════════ */}
       <section id="next-steps" style={sectionStyle}>
         <SectionDivider label="What's Next" />
-        <h2 style={h2Style}>Usability study with real givers and receivers.</h2>
-        <p style={pStyle}>
-          A moderated usability study with givers and receivers. Two hypotheses, each with a testable question and a pass/fail threshold:
-        </p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--space-5)' }}>
-          <div style={{
-            background: 'var(--color-surface-card)',
-            borderRadius: 'var(--radius-card)',
-            backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3e%3crect width='100%25' height='100%25' fill='none' rx='10' ry='10' stroke='%23BEC1C3' stroke-width='0.6' stroke-dasharray='2%2c2'/%3e%3c/svg%3e")`,
-            padding: 'var(--space-5)',
-            transition: 'var(--transition-theme)',
-          }}>
-            <span
-              style={{
-                display: 'block',
-                marginBottom: 'var(--space-2)',
-                fontFamily: 'var(--font-eyebrow)',
-                fontSize: 'var(--text-xs)',
-                fontWeight: 500,
-                letterSpacing: 'var(--tracking-badge-label)',
-                textTransform: 'uppercase',
-                color: 'var(--color-text-eyebrow)',
-                transition: 'var(--transition-theme)',
-              }}
-            >
-              Hypothesis 1
-            </span>
-            <p style={{ ...pStyle, margin: 0, maxWidth: 'none' }}>
-              Can a giver publish listings from a bundle photo in under 5 minutes, unassisted?
+        <Block
+          eyebrow="Usability study"
+          header="Two hypotheses, each with a testable question and a pass/fail threshold."
+        >
+          <p style={pStyle}>
+            A moderated usability study with givers and receivers.
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--space-5)', marginTop: 'var(--space-4)' }}>
+            {[
+              { title: 'Hypothesis 1', description: 'Can a giver publish listings from a bundle photo in under 5 minutes, unassisted?' },
+              { title: 'Hypothesis 2', description: "Can a receiver find a specific item using the app's search faster than scrolling Facebook Marketplace?" },
+            ].map((metric, i) => (
+              <div
+                key={i}
+                style={{
+                  borderRadius: 'var(--radius-card)',
+                  background: 'var(--color-surface-card)',
+                  backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3e%3crect width='100%25' height='100%25' fill='none' rx='10' ry='10' stroke='%23BEC1C3' stroke-width='0.6' stroke-dasharray='2%2c2'/%3e%3c/svg%3e")`,
+                  padding: '20px 24px',
+                  transition: 'var(--transition-theme)',
+                }}
+              >
+                <h4
+                  style={{
+                    margin: '0 0 10px',
+                    fontSize: 'var(--text-lg)',
+                    fontWeight: 600,
+                    lineHeight: 1.3,
+                    color: 'var(--color-text-title)',
+                    transition: 'var(--transition-theme)',
+                  }}
+                >
+                  {metric.title}
+                </h4>
+                <p style={{ ...pStyle, margin: 0 }}>{metric.description}</p>
+              </div>
+            ))}
+          </div>
+          <MediaPlaceholder label="Usability study setup and results" />
+          <div style={{ marginTop: 'var(--space-8)', borderTop: '0.4px solid var(--color-border-hair)', paddingTop: 'var(--space-6)' }}>
+            <p style={{ ...pStyle, fontWeight: 500, color: 'var(--color-text-title)', margin: '0 0 var(--space-3)' }}>
+              Beyond testing &mdash; what's next.
+            </p>
+            <p style={{ ...pStyle, margin: 0 }}>
+              Production-ready AI image detection, the "no ghosting" closure guarantee, and a pilot with a local steward partner &mdash; proving the exchange loop works in one neighborhood before scaling.
             </p>
           </div>
-          <div style={{
-            background: 'var(--color-surface-card)',
-            borderRadius: 'var(--radius-card)',
-            backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3e%3crect width='100%25' height='100%25' fill='none' rx='10' ry='10' stroke='%23BEC1C3' stroke-width='0.6' stroke-dasharray='2%2c2'/%3e%3c/svg%3e")`,
-            padding: 'var(--space-5)',
-            transition: 'var(--transition-theme)',
-          }}>
-            <span
-              style={{
-                display: 'block',
-                marginBottom: 'var(--space-2)',
-                fontFamily: 'var(--font-eyebrow)',
-                fontSize: 'var(--text-xs)',
-                fontWeight: 500,
-                letterSpacing: 'var(--tracking-badge-label)',
-                textTransform: 'uppercase',
-                color: 'var(--color-text-eyebrow)',
-                transition: 'var(--transition-theme)',
-              }}
-            >
-              Hypothesis 2
-            </span>
-            <p style={{ ...pStyle, margin: 0, maxWidth: 'none' }}>
-              Can a receiver find a specific item using the app's search faster than scrolling Facebook Marketplace?
-            </p>
-          </div>
-        </div>
-        <p style={{ ...pStyle, marginTop: 'var(--space-6)' }}>
-          Beyond testing: production-ready AI image detection, the "no ghosting" closure guarantee, and a pilot with a local steward partner &mdash; proving the exchange loop works in one neighborhood before scaling.
-        </p>
+        </Block>
       </section>
 
       {/* ════════════════════════════════════════ */}
@@ -591,8 +552,11 @@ export default function MyVillage() {
       <section id="reflection" style={sectionStyle}>
         <SectionDivider label="Reflection" />
         <h2 style={h2Style}>From an open-ended problem to a testable product.</h2>
+        <p style={pStyle}>
+          This project started with someone else's lived experience and a team that lost five of its eight members in the first week. What remained was ambiguity: an underserved audience, no budget, no existing product to improve, and a problem space where the obvious solutions already existed but weren't working.
+        </p>
         <p style={{ ...pStyle, margin: 0 }}>
-          This project started with someone else's lived experience and a team that lost five of its eight members in the first week. What remained was ambiguity: an underserved audience, no budget, no existing product to improve, and a problem space where the obvious solutions already existed but weren't working. What I took from it: the ability to move from an open-ended problem to a defined, testable product &mdash; scoping the audience, making the viability decisions, designing the system, and shipping working software &mdash; is the same skill whether the context is a Shipathon or a product team. The constraint wasn't time or resources. It was knowing what to decide first and what to leave for later.
+          What I took from it: the ability to move from an open-ended problem to a defined, testable product &mdash; scoping the audience, making the viability decisions, designing the system, and shipping working software &mdash; is the same skill whether the context is a Shipathon or a product team. The constraint wasn't time or resources. It was knowing what to decide first and what to leave for later.
         </p>
       </section>
 
