@@ -78,17 +78,24 @@ export default function MyVillage() {
       outline={outlineItems}
       title="MyVillage"
       tags={['0 → 1', 'Non-profit Hackathon', 'Shipped · 2026']}
-      overview="A free, open-source neighborhood app for giving away and finding outgrown children's items — built and shipped in under 40 hours during TechFleet's Fall 2026 Shipathon."
-      impact="Led product strategy, research synthesis, design, and co-development. Three-person team, four weeks of weekday evenings, from an open-ended problem to a working deployed product."
+      description="A free, open-source neighborhood app for giving away and finding outgrown children's items."
       topMedia={
         <MediaPlaceholder label="MyVillage — hero image (giver + receiver flow)" />
       }
       meta={[
         { label: 'Role', value: 'Product Strategy & Design' },
-        { label: 'Team', value: 'Heuna Iseri, Sope Ketiku' },
-        { label: 'Timeline', value: '4 weeks (weekday evenings) · TechFleet Fall 2026 Shipathon' },
         {
-          label: 'Live',
+          label: 'Team',
+          value: (
+            <span style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+              <a href="https://www.linkedin.com/in/heunaiseri/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-text-body)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Heuna Iseri</a>
+              <a href="https://www.linkedin.com/in/sopeketiku/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-text-body)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Sope Ketiku</a>
+            </span>
+          ),
+        },
+        { label: 'Timeline', value: '40 hours' },
+        {
+          label: 'Product links',
           value: (
             <>
               <a href="https://fall-2026-shipathon-team-1.vercel.app" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-text-body)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
@@ -110,12 +117,12 @@ export default function MyVillage() {
       <section id="brief" style={sectionStyle}>
         <Block
           eyebrow="The Brief"
-          header="Build a mission-driven product and ship it in four weeks."
+          header="Research, design, and build a mission-driven product and ship it in four weeks."
         >
           <p style={pStyle}>
-            TechFleet's Fall 2026 Shipathon asked teams to identify and solve a real problem for underserved audiences &mdash; not build to a spec, but go from zero to a shipped product. The rubric scored impact, root-cause thinking, and sustainability: solutions that address why a problem exists, not just what it looks like.
+            <a href="https://techfleetworks.notion.site" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-text-body)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>TechFleet's Fall 2026 Shipathon</a> asked teams to identify and solve a real problem for underserved audiences. The rubric scored:
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 'var(--space-4)', marginTop: 'var(--space-4)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 'var(--space-4)' }}>
             {[
               { n: '#1', title: 'Impactful', desc: 'Solve meaningful problems for underserved and underrepresented audiences.' },
               { n: '#2', title: 'Rooted in lived experience', desc: 'Address root causes of real problems, not theory.' },
@@ -137,9 +144,6 @@ export default function MyVillage() {
               </div>
             ))}
           </div>
-          <p style={{ ...pStyle, margin: 0 }}>
-            Our team started with eight people and lost five in the first week. What remained: three of us, an underserved audience we hadn't identified yet, and a problem space we hadn't validated. This case study is the story of how we navigated that ambiguity &mdash; the hypotheses we formed, the ones we killed, and the decisions that shaped what we shipped.
-          </p>
         </Block>
       </section>
 

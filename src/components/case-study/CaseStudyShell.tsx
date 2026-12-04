@@ -27,6 +27,9 @@ interface CaseStudyShellProps {
   tags?: string[]
   overview?: ReactNode
   impact?: ReactNode
+  /** Single-line description rendered below the tags, above the media.
+   *  Used instead of overview+impact when a short summary is enough. */
+  description?: ReactNode
   topMedia?: ReactNode
   /* Alt text for topMedia when it's a bare <img>. Only used if topMedia is a string src. */
   meta?: MetaItem[]
@@ -54,6 +57,7 @@ export default function CaseStudyShell({
   tags,
   overview,
   impact,
+  description,
   topMedia,
   meta,
   hero,
@@ -99,7 +103,7 @@ export default function CaseStudyShell({
           <div ref={topBarSentinelRef} aria-hidden style={{ height: 0 }} />
 
           {title ? (
-            <TopBlock title={title} tags={tags} overview={overview} impact={impact} topMedia={topMedia} meta={meta} />
+            <TopBlock title={title} tags={tags} overview={overview} impact={impact} description={description} topMedia={topMedia} meta={meta} />
           ) : (
             hero
           )}
@@ -127,6 +131,7 @@ interface TopBlockProps {
   tags?: string[]
   overview?: ReactNode
   impact?: ReactNode
+  description?: ReactNode
   topMedia?: ReactNode
   meta?: MetaItem[]
 }
@@ -137,7 +142,7 @@ interface TopBlockProps {
  * outline section starts. Not itself a scroll target; sits above the first
  * `<section id="...">` in the page body.
  */
-function TopBlock({ title, tags, overview, impact, topMedia, meta }: TopBlockProps) {
+function TopBlock({ title, tags, overview, impact, description, topMedia, meta }: TopBlockProps) {
   return (
     <div style={{ marginBottom: 'var(--space-16)' }}>
       <h1
@@ -170,6 +175,10 @@ function TopBlock({ title, tags, overview, impact, topMedia, meta }: TopBlockPro
             </span>
           ))}
         </div>
+      )}
+
+      {description && (
+        <div style={{ ...pStyle, margin: '0 0 var(--space-5)' }}>{description}</div>
       )}
 
       {topMedia && (
