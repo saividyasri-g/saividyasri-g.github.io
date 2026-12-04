@@ -59,6 +59,14 @@ const projects: Project[] = [
     imgAlt: 'Marketplace supplier activation flow',
     href: '#/marketplace',
   },
+  {
+    tags: ['Product Strategy', 'Design', 'Shipped · 2026'],
+    title: 'MyVillage',
+    desc: 'A free, open-source neighborhood app for giving away and finding outgrown children’s items. Research, design, build, and ship in under 40 hours.',
+    img: null,
+    imgAlt: 'MyVillage — bundle-to-listings app for outgrown children’s items',
+    href: '#/myvillage',
+  },
   /* Hidden for now — restore by un-commenting. */
   // {
   //   tags: ['Enterprise - SaaS', 'Shipped • 2023'],

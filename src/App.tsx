@@ -10,6 +10,7 @@ import Marketplace from './pages/marketplace'
 import Fidelity from './pages/fidelity'
 import FidelityScroll from './pages/fidelity-scroll'
 import AiInferenceTools from './pages/ai-inference-tools'
+import MyVillage from './pages/myvillage'
 import About from './pages/About'
 import Palette from './pages/palette'
 
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/fidelity" element={<Fidelity />} />
           <Route path="/fidelity-scroll" element={<FidelityScroll />} />
           <Route path="/ai-inference-tools" element={<AiInferenceTools />} />
+          <Route path="/myvillage" element={<MyVillage />} />
           <Route path="/about" element={<About />} />
           <Route path="/palette" element={<Palette />} />
         </Routes>
