@@ -793,4 +793,8 @@ a { text-decoration: none; }
   .about-card-grid-3 {
     grid-template-columns: 1fr !important;
   }
+
+  .solution-feature-row {
+    grid-template-columns: 1fr !important;
+  }
 }

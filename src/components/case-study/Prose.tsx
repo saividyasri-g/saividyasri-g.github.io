@@ -3,13 +3,13 @@ import type { ReactNode, CSSProperties } from 'react'
 /* ── Shared style constants ───────────────────────────── */
 
 export const sectionStyle: CSSProperties = {
-  padding: 'var(--space-10) 0',
+  padding: 'var(--space-16) 0',
   scrollMarginTop: '90px',
 }
 
 export const h2Style: CSSProperties = {
-  fontSize: 'var(--text-xl)',
-  lineHeight: 1.2,
+  fontSize: 'var(--text-lg)',
+  lineHeight: 1.4,
   fontWeight: 500,
   letterSpacing: '-0.02em',
   color: 'var(--color-text-title)',
@@ -21,7 +21,7 @@ export const h2Style: CSSProperties = {
 export const pStyle: CSSProperties = {
   fontSize: 'var(--text-base)',
   lineHeight: 1.6,
-  color: 'var(--color-text-secondary)',
+  color: 'var(--color-text-meta)',
   margin: '0 0 16px',
   maxWidth: 'var(--content-width-prose)',
   transition: 'var(--transition-theme)',
@@ -33,9 +33,7 @@ export const pStyle: CSSProperties = {
 export const eyebrowStyle: CSSProperties = {
   fontFamily: 'var(--font-eyebrow)',
   fontSize: 'var(--text-xs)',
-  fontWeight: 500,
-  textTransform: 'uppercase',
-  letterSpacing: '.12em',
+  fontWeight: 400,
   marginBottom: 'var(--space-2)',
   display: 'block',
 }
@@ -83,11 +81,33 @@ export function ScenarioGroup({ id, label, children }: { id: string; label?: str
 
 export function SectionDivider({ label }: { label: string }) {
   return (
-    <span
-      className="case-study-eyebrow"
-      style={{ ...sectionDividerLabelStyle, display: 'block', marginBottom: 'var(--space-4)' }}
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 'var(--space-3)',
+        marginBottom: 'var(--space-6)',
+      }}
     >
-      {label}
-    </span>
+      <span style={dividerLineStyle} />
+      <span
+        style={{
+          ...sectionDividerLabelStyle,
+          flexShrink: 0,
+          color: 'var(--color-text-meta)',
+          fontWeight: 400,
+          letterSpacing: '.06em',
+        }}
+      >
+        {label}
+      </span>
+      <span style={dividerLineStyle} />
+    </div>
   )
+}
+
+const dividerLineStyle: CSSProperties = {
+  flex: 1,
+  height: 0,
+  borderTop: '1px dashed var(--color-border-hair)',
 }
