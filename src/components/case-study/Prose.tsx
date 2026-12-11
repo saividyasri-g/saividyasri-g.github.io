@@ -14,7 +14,6 @@ export const h2Style: CSSProperties = {
   letterSpacing: '-0.02em',
   color: 'var(--color-text-title)',
   margin: '0 0 18px',
-  maxWidth: 'var(--content-width-prose)',
   transition: 'var(--transition-theme)',
 }
 
@@ -23,7 +22,6 @@ export const pStyle: CSSProperties = {
   lineHeight: 1.6,
   color: 'var(--color-text-meta)',
   margin: '0 0 16px',
-  maxWidth: 'var(--content-width-prose)',
   transition: 'var(--transition-theme)',
 }
 

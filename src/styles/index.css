@@ -252,9 +252,9 @@ a { text-decoration: none; }
   transition: color var(--duration-hover) var(--ease-standard), var(--transition-theme);
 }
 
-[data-section-active="true"] .case-study-eyebrow {
+/* [data-section-active="true"] .case-study-eyebrow {
   color: var(--color-accent);
-}
+} */
 
 /* Case-study block — canonical 48px gap between blocks inside a section.
    The last block in a section resets its bottom margin so section-to-section
@@ -695,6 +695,23 @@ a { text-decoration: none; }
   /* Annotation grids collapse to a single column */
   .annotation-grid {
     grid-template-columns: 1fr !important;
+  }
+
+  /* Case study grids collapse to single column on mobile */
+  .cs-grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .cs-grid-3 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .cs-flex-row {
+    flex-direction: column !important;
+  }
+
+  .case-study-top-meta {
+    grid-template-columns: repeat(2, 1fr) !important;
   }
 
   /* Diagram header: title stacks above badges */
