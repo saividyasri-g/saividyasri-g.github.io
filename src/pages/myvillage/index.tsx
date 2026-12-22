@@ -220,7 +220,6 @@ const evidenceLabelStyle: React.CSSProperties = {
 }
 
 const quoteBlockStyle: React.CSSProperties = {
-  borderLeft: `3px solid ${findingOchre}`,
   paddingLeft: 'var(--space-4)',
 }
 
@@ -245,6 +244,55 @@ const evidenceCaptionStyle: React.CSSProperties = {
   color: 'var(--color-text-faint)',
   margin: 'var(--space-3) 0 0',
   transition: 'var(--transition-theme)',
+}
+
+/* ── Problem scroll section ──────────────────────────── */
+
+function ProblemScrollSection() {
+  return (
+    <section id="problem" style={sectionStyle}>
+      <span className="case-study-eyebrow" style={eyebrowStyle}>Context</span>
+
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
+          gap: 'var(--space-10)',
+          alignItems: 'start',
+          marginTop: 'var(--space-6)',
+        }}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-10)' }}>
+          <div>
+            <h2 style={{ ...findingHeadingStyle, margin: '0 0 var(--space-3)' }}>Children outgrow clothing every six months on average.</h2>
+            <p style={{ ...pStyle, margin: 0 }}>A child cycles through roughly ten sizes between birth and age five.</p>
+          </div>
+          <div>
+            <h2 style={{ ...findingHeadingStyle, margin: '0 0 var(--space-3)' }}>Every time they outgrow, it leaves behind a pile.</h2>
+            <p style={{ ...pStyle, margin: 0 }}>A pile of clothes, shoes, toys and gear &mdash; much of it reusable and functional.</p>
+          </div>
+          <div>
+            <h2 style={{ ...findingHeadingStyle, margin: '0 0 var(--space-3)' }}>Every time they outgrow, it creates an expense on top of rent, groceries and utilities.</h2>
+            <p style={{ ...pStyle, margin: 0 }}>41% of US households earn above poverty but can&rsquo;t afford housing, food, childcare, transportation, and healthcare. That&rsquo;s 54.5 million households (United For ALICE, 2024).</p>
+          </div>
+        </div>
+        <div style={{ position: 'sticky', top: 'var(--space-16)', alignSelf: 'start' }}>
+          <video
+            src="/images/myvillage/context-combined.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            style={{
+              width: '100%',
+              borderRadius: 'var(--radius-card)',
+              display: 'block',
+            }}
+          />
+        </div>
+      </div>
+    </section>
+  )
 }
 
 /* ── Page ─────────────────────────────────────────────── */
@@ -310,20 +358,20 @@ export default function MyVillage() {
       {/* ════════════════════════════════════════ */}
       {/* CONTEXT                                  */}
       {/* ════════════════════════════════════════ */}
-      <section id="problem" style={sectionStyle}>
+      <ProblemScrollSection />
+
+      <section style={sectionStyle}>
         <span className="case-study-eyebrow" style={eyebrowStyle}>Problem</span>
-        <h2 style={h2Style}>
-          Giving away outgrown &amp; reusable children&rsquo;s stuff is too much work..
-        </h2>
-        <p style={pStyle}>
-          Young children outgrow clothes, shoes, and toys quickly &mdash; and they pile up fast. Parents and caregivers who want to give them away face platforms that require listing each item individually with photos, descriptions, and coordination &mdash; so most items never get posted at all.
-        </p>
-        <h2 style={h2Style}>
-          ..and finding them takes too much luck.
-        </h2>
-        <p style={pStyle}>
-          On the other side, resource-stretched families looking for specific children&rsquo;s items have no reliable way to find what&rsquo;s available. They&rsquo;re left monitoring feeds, posting requests with no guarantee they&rsquo;ll be seen, and relying on chance to access what they need, when they need it.
-        </p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-10)', marginTop: 'var(--space-6)' }}>
+          <div>
+            <h2 style={{ ...findingHeadingStyle, margin: '0 0 var(--space-3)' }}>Giving away children&rsquo;s items one by one is so much work, the pile just sits.</h2>
+            <p style={{ ...pStyle, margin: 0 }}>Every item needs its own listing: a photo, a description, a price, a conversation with a stranger, and a pickup time. Parents don&rsquo;t have one item. They have a pile.</p>
+          </div>
+          <div>
+            <h2 style={{ ...findingHeadingStyle, margin: '0 0 var(--space-3)' }}>Finding free children&rsquo;s items takes a lot of effort with no guarantee.</h2>
+            <p style={{ ...pStyle, margin: 0 }}>Parents end up monitoring multiple groups, messaging givers one by one, and waiting without knowing if their request will go anywhere.</p>
+          </div>
+        </div>
       </section>
 
       {/* Hypothesis callout */}
@@ -377,7 +425,7 @@ export default function MyVillage() {
             <circle cx="7" cy="7" r="6" stroke="#9A6200" strokeWidth="1.2" />
             <text x="7" y="10" textAnchor="middle" fontSize="9" fontWeight="500" fill="#9A6200">?</text>
           </svg>
-          Hypothesis
+          Opportunity
         </span>
         <p
           style={{
@@ -390,7 +438,7 @@ export default function MyVillage() {
             maxWidth: '600px',
           }}
         >
-          If posting were effortless, more parents would give. If searching were structured, more families would find what they need.
+          The items in one family&rsquo;s closet are exactly what another family needs. And currently, there&rsquo;s no low-effort way to connect them.
         </p>
       </div>
 
@@ -404,17 +452,13 @@ export default function MyVillage() {
           Introducing MyVillage: A free, open-source neighborhood app for giving away and finding outgrown children&rsquo;s items.
         </h2>
 
-        {/* Solution video */}
-        <div style={{ marginBottom: 'var(--space-16)' }}>
-          <VideoPlayer src="/images/myvillage/solution-intro.mp4" alt="MyVillage solution walkthrough" hasAudio />
-        </div>
-
         {/* Feature rows */}
         {[
           {
             headline: 'Give away a bundle in one action',
             description: 'One photo creates multiple listings, so a pile of outgrown items gets posted in minutes, not hours.',
             placeholder: 'Giver flow recording',
+            video: '/images/myvillage/solution-1.mp4',
           },
           {
             headline: 'Find what you need, know where it stands',
@@ -438,25 +482,41 @@ export default function MyVillage() {
               marginBottom: i < 2 ? 'var(--space-16)' : 0,
             }}
           >
-            {/* Phone mockup placeholder */}
-            <div
-              style={{
-                aspectRatio: '9 / 16',
-                background: 'var(--color-surface-card)',
-                borderRadius: 'var(--radius-card)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--color-text-secondary)',
-                fontSize: 'var(--text-sm)',
-                fontStyle: 'italic',
-                textAlign: 'center',
-                padding: 'var(--space-5)',
-                transition: 'var(--transition-theme)',
-              }}
-            >
-              {row.placeholder}
-            </div>
+            {/* Phone mockup / video */}
+            {row.video ? (
+              <video
+                src={row.video}
+                autoPlay
+                loop
+                muted
+                playsInline
+                style={{
+                  width: '80%',
+                  borderRadius: 'var(--radius-card)',
+                  display: 'block',
+                  margin: '0 auto',
+                }}
+              />
+            ) : (
+              <div
+                style={{
+                  aspectRatio: '9 / 16',
+                  background: 'var(--color-surface-card)',
+                  borderRadius: 'var(--radius-card)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: 'var(--color-text-secondary)',
+                  fontSize: 'var(--text-sm)',
+                  fontStyle: 'italic',
+                  textAlign: 'center',
+                  padding: 'var(--space-5)',
+                  transition: 'var(--transition-theme)',
+                }}
+              >
+                {row.placeholder}
+              </div>
+            )}
 
             {/* Text block */}
             <div>
