@@ -122,16 +122,19 @@ a { text-decoration: none; }
 /* Nav: inactive links are visually lighter */
 .nav-link .fill-btn-label { color: var(--color-text-meta); }
 
-/* Nav: active link is clearly selected */
-.nav-link.nav--active .fill-btn-label { color: var(--color-text-title); }
+/* Nav: active link is the accent. Colour only — no weight change, no
+   underline, no pill. See VISUAL-LANGUAGE-SPEC.md §5. */
+.nav-link.nav--active .fill-btn-label { color: var(--color-accent); }
+
+/* Inactive hover darkens toward title colour. */
+.nav-link:not(.nav--active):hover .fill-btn-label,
+.nav-link:not(.nav--active):focus-visible .fill-btn-label { color: var(--color-text-title); }
 
 /* Nav hover — accent-derived tint (--color-highlight-bg) on inactive tabs so
    the hover affordance stays in sync with the accent hue. Active tab stays
    transparent so the underlying nav pill background reads through. */
-.nav-link:not(.nav--active):hover,
-.nav-link:not(.nav--active):focus-visible {
-  background: var(--color-highlight-bg);
-}
+
+/* Background tint removed — the nav is plain text now, hierarchy by colour. */
 
 /* Outline sidebar links (case-study TOC + scroll-to-top). Same solid
    highlight-bg fill as the top-nav pill — no fill-btn sweep — so hover reads
@@ -859,6 +862,52 @@ a { text-decoration: none; }
   .index-grid--lab {
     grid-template-columns: 1fr;
   }
+}
+
+/* Keyboard focus — the index is all links, and some reviewers tab. */
+.index-grid a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-md);
+}
+
+/* ── Work / Lab index layout ──────────────────────────────────────────
+   Intro column pinned left, project grid right. Aligned rows, not masonry.
+   Geometry tokens live in tokens.css. See VISUAL-LANGUAGE-SPEC.md §1. */
+
+.index-layout {
+  display: grid;
+  grid-template-columns: var(--index-intro-width) 1fr;
+  gap: var(--index-intro-gap);
+}
+
+.index-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--index-row-gap) var(--index-gutter);
+}
+
+/* Lab runs three columns; Work runs two. */
+.index-grid--lab {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (width <= 1000px) {
+  .index-layout {
+    grid-template-columns: 1fr;
+    gap: var(--index-row-gap);
+  }
+
+  .index-grid,
+  .index-grid--lab {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 48px of edge inset is generous on a phone — pull it back so thumbnails
+   keep their width. */
+@media (width <= 640px) {
+  :root { --page-inset: var(--space-5); }
 }
 
 /* Keyboard focus — the index is all links, and some reviewers tab. */

@@ -18,7 +18,12 @@ const LOGO_TILE_SIZE = 36
 const LOGO_IMG_SIZE = 32
 const LOGO_INNER_PADDING = '2px'
 
-export default function TopBar() {
+interface TopBarProps {
+  /** False on index pages (Work, Lab), which are light-only. See spec §8. */
+  showThemeToggle?: boolean
+}
+
+export default function TopBar({ showThemeToggle = true }: TopBarProps) {
   const { theme } = useTheme()
   const logoBase = theme === 'dark' ? 'dark' : 'light'
   const defaultSrc = `/${logoBase}-logo.svg`
@@ -76,7 +81,7 @@ export default function TopBar() {
           />
         </span>
       </a>
-      <NavPill />
+      <NavPill showThemeToggle={showThemeToggle} />
     </div>
   )
 }

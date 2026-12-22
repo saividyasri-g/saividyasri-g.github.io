@@ -2,29 +2,34 @@ import NavLinks from './NavLinks'
 import ThemeToggle from '../ui/ThemeToggle'
 
 /*
- * The static in-page nav pill used by TopBar on Home/Lab/About. White
- * fully-rounded container that wraps NavLinks + the ThemeToggle side-by-side.
- * Distinct from FloatingNav (which is a scroll-triggered fixed pill with a
- * shadow) — this one sits in the document flow at the top of the page.
+ * Right-hand nav group in TopBar: Work / Lab / About / Resume, optionally
+ * followed by the theme toggle.
+ *
+ * The pill container is gone. It was a --radius-full surface, which the
+ * least-rounded radius decision retired, and the nav is plain text now —
+ * hierarchy comes from colour alone. See VISUAL-LANGUAGE-SPEC.md §5, §6.
+ *
+ * `showThemeToggle` is false on index pages (Work, Lab), which are light-only:
+ * a toggle on a page that can't change theme reads as broken. See §8.
  */
-export default function NavPill() {
+
+interface NavPillProps {
+  showThemeToggle?: boolean
+}
+
+export default function NavPill({ showThemeToggle = true }: NavPillProps) {
   return (
     <nav
-      className="nav-pill"
+      aria-label="Primary"
+      className="nav-group"
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: 'var(--space-4)',
-        /* Vertical padding matches Figma's 4px; horizontal snaps to --space-2 (8px)
-           instead of Figma's 10px so it stays on the 4/8 grid — 2px imperceptible. */
-        padding: 'var(--space-1) var(--space-2)',
-        borderRadius: 'var(--radius-full)',
-        background: 'var(--color-surface-card)',
-        transition: 'var(--transition-theme)',
+        gap: 'var(--space-6)',
       }}
     >
       <NavLinks />
-      <ThemeToggle />
+      {showThemeToggle ? <ThemeToggle /> : null}
     </nav>
   )
 }
