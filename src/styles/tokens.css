@@ -225,7 +225,7 @@
      --content-width-* above. VISUAL-LANGUAGE-SPEC.md §1. */
   --index-max-width: 1800px;
   --index-intro-width: 280px;
-  --index-intro-gap: var(--space-16); /* 64px */
+  --index-intro-gap: var(--space-12); /* 48px, matches page inset */
   --index-gutter: var(--space-6); /* 24px */
   --index-row-gap: var(--space-10); /* 40px */
   --index-stack-below: 1000px; /* intro stacks above grid under this */
