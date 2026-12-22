@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project thumbnail — bare media</title>
+<meta name="claude:search" content="A design prototype of a portfolio index page: two project thumbnails in a two-column grid, each a cropped interface screenshot with a small corner radius and a hairline border, sitting directly on the page, with a one-line caption beneath. No card and no gradient behind the media. A pinned left column holds a name and a one-line positioning statement at body size. Includes a spec readout and a control toggle that adds a hairline border for comparison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#f5f6f7;
+  --title:#111316;
+  --meta:#5f6570;
+  --faint:#9aa0a7;
+  --hair:#e6e8eb;
+  --accent:#6366f1;
+
+  --edge:24px;
+  --intro:280px;
+  --intro-gap:64px;
+  --gutter:24px;
+  --max:1800px;
+
+  --radius-sm:2px;
+  --radius-md:4px;
+
+  --tracking-small:.01em;
+  --leading-flat:1;
+  --leading-small:1.45;
+
+  --dur-hover:.55s;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--page);
+  font-family:'Hanken Grotesk',system-ui,sans-serif;
+  font-weight:400;
+  color:var(--title);
+  -webkit-font-smoothing:antialiased;
+}
+.sheet{max-width:var(--max);margin:0 auto;padding:var(--edge)}
+
+/* ── Nav ─────────────────────────────────────────────── */
+nav{display:flex;gap:28px;font-size:15px;letter-spacing:var(--tracking-small);
+    line-height:var(--leading-flat);margin-bottom:96px}
+nav a{text-decoration:none;color:var(--meta)}
+nav a.on{color:var(--accent)}
+
+/* ── Index layout ────────────────────────────────────── */
+.layout{display:grid;grid-template-columns:var(--intro) 1fr;gap:var(--intro-gap)}
+.intro{font-size:15px;line-height:var(--leading-small);letter-spacing:var(--tracking-small)}
+.mark{width:34px;height:34px;border-radius:var(--radius-sm);background:var(--accent);
+      display:grid;place-items:center;color:#fff;font-weight:600;font-size:15px;margin-bottom:20px}
+.name{font-size:15px;font-weight:400;margin:0 0 10px;color:var(--title);line-height:var(--leading-small)}
+.intro p{margin:0;color:var(--meta)}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:40px var(--gutter)}
+
+/* ── Thumbnail — bare media, no card ─────────────────── */
+.card{display:block;text-decoration:none;color:inherit}
+.media{
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  border-radius:var(--radius-md);
+  object-fit:cover;
+  object-position:top left;
+  border:1px solid var(--hair);
+  background:#fff;
+}
+body.control .media{border:none}
+
+/* ── Caption ─────────────────────────────────────────── */
+.cap{margin-top:12px;font-size:15px;line-height:var(--leading-flat);
+     letter-spacing:var(--tracking-small);white-space:nowrap}
+.cap .t{color:var(--title);transition:color var(--dur-hover) var(--ease)}
+.cap .s{color:var(--faint)}
+.cap .m{color:var(--meta)}
+.card:hover .cap .t{color:var(--accent)}
+
+/* ── Spec readout ───────────────────────────────────── */
+.readout{margin-top:88px;border-top:1px dashed var(--hair);padding-top:20px;
+  font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--meta);
+  letter-spacing:.06em;line-height:1.9;text-transform:uppercase}
+.readout b{color:var(--title);font-weight:500}
+.toggle{margin-top:18px;font-family:'IBM Plex Mono',monospace;font-size:11px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--meta);
+  background:none;border:1px dashed var(--hair);border-radius:var(--radius-sm);
+  padding:8px 12px;cursor:pointer}
+.toggle:hover{color:var(--title)}
+
+@media (max-width:1000px){
+  .layout{grid-template-columns:1fr;gap:40px}
+  .grid{grid-template-columns:1fr}
+  nav{margin-bottom:48px}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <nav>
+    <a class="on" href="#">Work</a><a href="#">Lab</a><a href="#">About</a><a href="#">Resume</a>
+  </nav>
+
+  <div class="layout">
+    <div class="intro">
+      <div class="mark">S</div>
+      <h1 class="name">Sai Vidyasri Giridharan</h1>
+      <p>Product designer transforming data-heavy tools to be easy to act on and structure complex workflows for efficiency.</p>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="#">
+        <video class="media" autoplay loop muted playsinline
+               src="fidelity/preview.mp4"></video>
+        <div class="cap"><span class="t">Fidelity Investments</span> <span class="s">/</span> <span class="m">Shipped 2024</span></div>
+      </a>
+
+      <a class="card" href="#">
+        <img class="media" alt="Fidelity compliance investigation tool"
+             src="fidelity/thumb.webp">
+        <div class="cap"><span class="t">Fidelity Investments</span> <span class="s">/</span> <span class="m">Shipped 2024</span></div>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="readout">
+    <b>Thumbnail</b> bare media · 16:9 · radius 4px · 1px hairline border · no card · no gradient<br>
+    <b>Grid</b> edge 24 · intro 280 · gap 64 · gutter 24 · row gap 40 · cap 1800 · aligned rows<br>
+    <b>Intro</b> one size throughout — name 15px, same as body · hierarchy by colour only<br>
+    <b>Caption</b> 15px · one weight · three colour steps<br>
+    <b>Media</b> cropped to screen content — macbook bezel and baked gradient removed<br>
+    <b>Assets</b> png 3069 KB → webp <b>28 KB</b> &nbsp;·&nbsp; mp4 1810 KB → <b>68 KB</b>
+    <br>
+    <button class="toggle" onclick="document.body.classList.toggle('control')">Toggle border off (control)</button>
+  </div>
+
+</div>
+</body>
+</html>

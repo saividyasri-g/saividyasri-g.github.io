@@ -3,12 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "npm run typecheck",
     "dev": "vite",
+    "verify": "npm run typecheck && npm run lint:css && npm test",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
     "lint:css": "stylelint \"src/**/*.css\"",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "prepare": "husky"

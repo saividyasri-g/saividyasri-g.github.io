@@ -205,7 +205,7 @@ function QueryCard({ x, y, width, height, text, title = 'Query', variant = 'quer
               fontSize: '9px', color: `rgba(${c},0.7)`, flexShrink: 0,
             }}>?</span>
             <span style={{
-              fontFamily: 'var(--font-mono)', fontSize: '9px', fontWeight: 700,
+              fontFamily: 'var(--font-mono)', fontSize: '9px', fontWeight: 500,
               letterSpacing: '.08em', textTransform: 'uppercase', color: `rgba(${c},0.7)`,
             }}>{title}</span>
           </div>

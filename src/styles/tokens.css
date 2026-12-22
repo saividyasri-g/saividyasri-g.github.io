@@ -20,6 +20,7 @@
   --primitive-size-32: 32px;
   --primitive-size-36: 36px;
   --primitive-size-40: 40px;
+  --primitive-size-48: 48px; /* display tier — case study titles only */
 
   /* Spacing — 4/8px grid (carried forward from main.css) */
   --primitive-space-1: 4px;
@@ -34,18 +35,14 @@
   --primitive-space-16: 64px;
   --primitive-space-20: 80px;
 
-  /* Radius (carried forward from main.css + new design values) */
+  /* Radius — minimal scale. See VISUAL-LANGUAGE-SPEC.md §6.
+     Replaces a 12-value scale that contained 10/11/12/14 — four steps
+     inside a 4px span that no viewer can distinguish. 2px rather than 0
+     because 0 is the browser default for an unstyled element and reads
+     as absence rather than as a choice. */
+  --primitive-radius-0: 0px;
   --primitive-radius-2: 2px;
-  --primitive-radius-3: 3px;
   --primitive-radius-4: 4px;
-  --primitive-radius-8: 8px;
-  --primitive-radius-10: 10px;
-  --primitive-radius-11: 11px;
-  --primitive-radius-12: 12px;
-  --primitive-radius-14: 14px;
-  --primitive-radius-16: 16px;
-  --primitive-radius-20: 20px;
-  --primitive-radius-24: 24px;
   --primitive-radius-full: 999px;
 
   /* Badge label letter-spacing */
@@ -196,6 +193,42 @@
   --text-2xl: var(--primitive-size-32);
   --text-3xl: var(--primitive-size-36);
   --text-4xl: var(--primitive-size-40);
+  --text-5xl: var(--primitive-size-48); /* case study titles only */
+
+  /* ── Tracking ─────────────────────────────────────────────────
+     Tracking tightens as size grows. See VISUAL-LANGUAGE-SPEC.md §5. */
+  --tracking-display: -0.03em; /* 40px+ */
+  --tracking-heading: -0.02em; /* 24–36px */
+  --tracking-body: 0; /* 16–20px */
+  --tracking-small: 0.01em; /* 12–15px */
+
+  /* ── Leading ──────────────────────────────────────────────────
+     Leading compensates for measure: the longer the line, the more help
+     the eye needs finding the next one. --leading-body is calibrated to
+     --content-width-prose (80ch). If that measure narrows, this drops. */
+  --leading-display: 1.05;
+  --leading-heading: 1.2;
+  --leading-body: 1.5;
+  --leading-small: 1.45;
+  --leading-flat: 1; /* nav, single-line captions */
+
+  /* ── Border style ─────────────────────────────────────────────
+     Media is always bare; a container carries the border. A container
+     holding only content (no media) is dashed rather than solid —
+     dashed reads schematic, and holds its shape at 1px where dotted
+     renders inconsistently across browsers. */
+  --border-style-media: solid;
+  --border-style-content: dashed;
+
+  /* ── Index grid geometry ──────────────────────────────────────
+     Work and Lab only. Content pages stay measure-bound — see
+     --content-width-* above. VISUAL-LANGUAGE-SPEC.md §1. */
+  --index-max-width: 1800px;
+  --index-intro-width: 280px;
+  --index-intro-gap: var(--space-16); /* 64px */
+  --index-gutter: var(--space-6); /* 24px */
+  --index-row-gap: var(--space-10); /* 40px */
+  --index-stack-below: 1000px; /* intro stacks above grid under this */
 
   /* Spacing */
   --space-1: var(--primitive-space-1);
@@ -210,20 +243,28 @@
   --space-16: var(--primitive-space-16);
   --space-20: var(--primitive-space-20);
 
-  /* Radius */
-  --radius-highlight: var(--primitive-radius-2);
-  --radius-tag: var(--primitive-radius-3);
-  --radius-sm: var(--primitive-radius-4);
-  --radius-md: var(--primitive-radius-8);
-  --radius-card: var(--primitive-radius-10);
-  --radius-btn: var(--primitive-radius-11);
-  --radius-widget: var(--primitive-radius-12);
-  --radius-media-card: var(--primitive-radius-12); /* Shared shell for ProjectCard / LabCard / About identity card. Semantic alias of --radius-widget so the media-card contract is independent of the widget one. */
-  --radius-project-card: var(--primitive-radius-14);
-  --radius-lg: var(--primitive-radius-16);
-  --radius-toggle: var(--primitive-radius-20);
-  --radius-2xl: var(--primitive-radius-24);
+  /* ── Radius — three canonical values ──────────────────────────
+     Use ONLY these three in new work:
+       --radius-sm    2px   default: tags, buttons, inputs, inset media, focus rings
+       --radius-md    4px   cards, thumbnails, large surfaces
+       --radius-full  pill  theme toggle ONLY (a switch must read as a switch)
+     --radius-none exists for full-bleed surfaces that meet an edge. */
+  --radius-none: var(--primitive-radius-0);
+  --radius-sm: var(--primitive-radius-2);
+  --radius-md: var(--primitive-radius-4);
   --radius-full: var(--primitive-radius-full);
+
+  /* DEPRECATED shims. These names have ~90 existing call sites, so they
+     are repointed rather than deleted — the scale collapses with nothing
+     breaking. Migrate call sites to the three canonical names above,
+     then delete this block. Do not use in new work. */
+  --radius-tag: var(--radius-sm);
+  --radius-btn: var(--radius-sm);
+  --radius-card: var(--radius-md);
+  --radius-widget: var(--radius-md);
+  --radius-media-card: var(--radius-md);
+  --radius-lg: var(--radius-md);
+  --radius-2xl: var(--radius-md);
 
   /* Content width — deliberate exception to the 4/8px grid, same as --text-sm.
      Prose scales in `ch` (relative to the element's own font-size) so headings,

@@ -16,6 +16,7 @@
   --text-2xl: var(--text-2xl);
   --text-3xl: var(--text-3xl);
   --text-4xl: var(--text-4xl);
+  --text-5xl: var(--text-5xl);
 
   /* Spacing */
   --spacing-1: var(--space-1);
@@ -41,6 +42,17 @@
 
   /* Tracking */
   --tracking-badge-label: var(--tracking-badge-label);
+  --tracking-display: var(--tracking-display);
+  --tracking-heading: var(--tracking-heading);
+  --tracking-body: var(--tracking-body);
+  --tracking-small: var(--tracking-small);
+
+  /* Leading */
+  --leading-display: var(--leading-display);
+  --leading-heading: var(--leading-heading);
+  --leading-body: var(--leading-body);
+  --leading-small: var(--leading-small);
+  --leading-flat: var(--leading-flat);
 }
 
 /* Base */
@@ -814,4 +826,44 @@ a { text-decoration: none; }
   .solution-feature-row {
     grid-template-columns: 1fr !important;
   }
+}
+
+/* ── Work / Lab index layout ──────────────────────────────────────────
+   Intro column pinned left, project grid right. Aligned rows, not masonry.
+   Geometry tokens live in tokens.css. See VISUAL-LANGUAGE-SPEC.md §1. */
+
+.index-layout {
+  display: grid;
+  grid-template-columns: var(--index-intro-width) 1fr;
+  gap: var(--index-intro-gap);
+}
+
+.index-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--index-row-gap) var(--index-gutter);
+}
+
+/* Lab runs three columns; Work runs two. */
+.index-grid--lab {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (width <= 1000px) {
+  .index-layout {
+    grid-template-columns: 1fr;
+    gap: var(--index-row-gap);
+  }
+
+  .index-grid,
+  .index-grid--lab {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Keyboard focus — the index is all links, and some reviewers tab. */
+.index-grid a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-md);
 }
