@@ -295,6 +295,9 @@
   --content-width-media-max: 920px;
   --content-width-outline: 200px;
 
+  /* Footer */
+  --footer-height: 56px;
+
   /* Badge tracking */
   --tracking-badge-label: var(--primitive-tracking-badge-label);
 

@@ -279,14 +279,15 @@ export default function About() {
   }
 
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        background: 'var(--color-surface-page)',
-        transition: 'var(--transition-theme)',
-      }}
-    >
-      <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: 'var(--space-20) var(--space-10) var(--space-20)', background: 'var(--color-surface-main)', transition: 'var(--transition-theme)' }}>
+    <>
+      <div
+        className="reveal-footer-content"
+        style={{
+          minHeight: '100vh',
+          transition: 'var(--transition-theme)',
+        }}
+      >
+      <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: 'var(--space-20) var(--space-10) var(--space-20)', background: 'var(--color-surface-page)', transition: 'var(--transition-theme)' }}>
         <TopBar />
 
             {/* ── Page header — h1 + description, matches the Home/Lab treatment.
@@ -502,8 +503,9 @@ export default function About() {
               </div>
             </section>
 
-            <Footer />
       </div>
-    </div>
+      </div>
+      <Footer />
+    </>
   )
 }

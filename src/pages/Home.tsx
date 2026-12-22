@@ -22,37 +22,35 @@ import { gridProjects } from '../content/projects'
 
 export default function Home() {
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        background: 'var(--color-surface-page)',
-        transition: 'var(--transition-theme)',
-      }}
-    >
+    <>
       <div
+        className="reveal-footer-content"
         style={{
-          maxWidth: '1800px',
-          margin: '0 auto',
-          padding: 'var(--page-inset)',
+          minHeight: '100vh',
+          transition: 'var(--transition-theme)',
         }}
       >
-        {/* Logo left, nav right. Same bar as case studies and About, so the
-            nav reads identically everywhere. Theme toggle is suppressed:
-            index pages are light-only (spec §8). */}
-        <TopBar showThemeToggle={false} />
+        <div
+          style={{
+            maxWidth: '1800px',
+            margin: '0 auto',
+            padding: 'var(--page-inset)',
+          }}
+        >
+          <TopBar showThemeToggle={false} />
 
-        <div className="index-layout">
-          <IntroColumn />
+          <div className="index-layout">
+            <IntroColumn />
 
-          <div className="index-grid">
-            {gridProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
+            <div className="index-grid">
+              {gridProjects.map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
+            </div>
           </div>
         </div>
-
-        <Footer />
       </div>
-    </div>
+      <Footer />
+    </>
   )
 }

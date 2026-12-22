@@ -2,14 +2,16 @@ export default function Footer() {
   return (
     <footer
       style={{
-        marginTop: 'var(--space-16)',
-        borderTop: '1px solid var(--color-border-hair)',
-        paddingTop: '16px',
-        paddingBottom: '20px',
+        position: 'fixed',
+        inset: 'auto 0 0 0',
+        zIndex: 0,
+        height: 'var(--footer-height)',
+        padding: '0 var(--page-inset)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: 'var(--space-6)',
+        background: 'var(--color-surface-page)',
         transition: 'var(--transition-theme)',
       }}
     >

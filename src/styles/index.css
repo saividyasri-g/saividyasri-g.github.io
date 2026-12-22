@@ -89,6 +89,19 @@ body {
 
 a { text-decoration: none; }
 
+/* ─── Reveal footer ─────────────────────────────────────── */
+
+/* Content wrapper sits above the fixed footer (z-index: 0) and slides off it
+   as the user scrolls. Opaque background prevents the footer from bleeding
+   through. margin-bottom reserves exactly one footer's height so the footer
+   is fully uncovered at the scroll end. */
+.reveal-footer-content {
+  position: relative;
+  z-index: 1;
+  background: var(--color-surface-page);
+  margin-bottom: var(--footer-height);
+}
+
 /* ─── Fill-sweep button effect ───────────────────────────── */
 
 /*
