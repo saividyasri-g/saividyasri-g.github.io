@@ -16,22 +16,20 @@ export const navItems: NavItem[] = [
   { label: 'Resume', to: '/Resume-Product-Designer.pdf', external: true },
 ]
 
-/* Per Figma spec: 14px / weight 400 / no tracking / centered inside a 4px×8px pill
-   whose radius stays effectively fully rounded. Hover uses a solid surface-sidebar
-   background (see .nav-link:not(.nav--active):hover in index.css) — no fill-sweep. */
+/* Plain text links — no pill, no background, no underline.
+   The active state is COLOUR ONLY (see VISUAL-LANGUAGE-SPEC.md §5): the nav
+   runs at one size and weight, and every bit of hierarchy comes from colour.
+   Colour rules live in index.css under .nav-link. */
 const linkStyle: React.CSSProperties = {
   position: 'relative',
   display: 'inline-flex',
   alignItems: 'center',
-  justifyContent: 'center',
-  padding: 'var(--space-1) var(--space-2)',
-  borderRadius: 'var(--radius-full)',
   fontSize: 'var(--text-sm)',
   fontWeight: 400,
-  lineHeight: 1.2,
-  letterSpacing: 0,
+  lineHeight: 'var(--leading-flat)',
+  letterSpacing: 'var(--tracking-small)',
   textDecoration: 'none',
-  transition: 'background var(--duration-hover) var(--ease-standard), var(--transition-theme)',
+  transition: 'color var(--duration-hover) var(--ease-standard), var(--transition-theme)',
 }
 
 const baseClass = 'nav-link'

@@ -1,12 +1,13 @@
 /**
- * Pinned left column: logo, name, one-line positioning. Nothing else.
+ * Pinned left column: name and one-line positioning. Nothing else.
  *
  * ONE TYPE SIZE THROUGHOUT. The name is set at body size, not enlarged —
  * the only difference between it and the positioning line is colour.
  * See VISUAL-LANGUAGE-SPEC.md §1. Shrinking the name is what makes the
  * left column recede so the thumbnails dominate; don't scale it back up.
  *
- * The logo is the only element in this column with visual size.
+ * The logo is NOT here — it sits top-left in TopBar, paired with the nav
+ * on the right. See VISUAL-LANGUAGE-SPEC.md §1.
  */
 
 const NAME = 'Sai Vidyasri Giridharan'
@@ -24,15 +25,6 @@ export default function IntroColumn() {
         letterSpacing: 'var(--tracking-small)',
       }}
     >
-      <img
-        src="/logo.svg"
-        alt=""
-        aria-hidden="true"
-        width={34}
-        height={34}
-        style={{ display: 'block', marginBottom: 'var(--space-5)' }}
-      />
-
       <h1
         style={{
           margin: '0 0 var(--space-2)',

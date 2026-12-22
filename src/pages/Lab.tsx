@@ -300,7 +300,7 @@ export default function Lab() {
       }}
     >
       <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: 'var(--space-20) var(--space-10) var(--space-20)', background: 'var(--color-surface-main)', transition: 'var(--transition-theme)' }}>
-        <TopBar />
+        <TopBar showThemeToggle={false} />
         <h1
           style={{
             fontSize: 'var(--text-md)',

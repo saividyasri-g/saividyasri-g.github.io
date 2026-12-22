@@ -274,6 +274,11 @@
      padding/gaps and the wider media column, it felt like mostly empty space
      around a small island of text. 80ch trades some of that strict-measure
      correctness for a fuller, better-balanced column. */
+
+  /* Page edge inset — the gap between viewport edge and content on index
+     pages. Raised from 24px: at 24 the grid read as cramped against the
+     window. Mobile override lives in index.css. */
+  --page-inset: var(--space-12);
   --content-width-prose: 80ch;
 
   /* Media width scales with the viewport instead of jumping straight to a

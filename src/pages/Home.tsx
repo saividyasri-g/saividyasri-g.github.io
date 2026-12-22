@@ -1,5 +1,5 @@
 import Footer from '../components/ui/Footer'
-import TopNav from '../components/index/TopNav'
+import TopBar from '../components/layout/TopBar'
 import IntroColumn from '../components/index/IntroColumn'
 import ProjectCard from '../components/index/ProjectCard'
 import { gridProjects } from '../content/projects'
@@ -33,10 +33,13 @@ export default function Home() {
         style={{
           maxWidth: '1800px',
           margin: '0 auto',
-          padding: 'var(--space-6)',
+          padding: 'var(--page-inset)',
         }}
       >
-        <TopNav />
+        {/* Logo left, nav right. Same bar as case studies and About, so the
+            nav reads identically everywhere. Theme toggle is suppressed:
+            index pages are light-only (spec §8). */}
+        <TopBar showThemeToggle={false} />
 
         <div className="index-layout">
           <IntroColumn />
