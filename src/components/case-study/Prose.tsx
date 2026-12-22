@@ -39,7 +39,7 @@ export const eyebrowStyle: CSSProperties = {
 export const sectionDividerLabelStyle: CSSProperties = {
   fontFamily: 'var(--font-eyebrow)',
   fontSize: 'var(--text-xs)',
-  fontWeight: 700,
+  fontWeight: 600,
   letterSpacing: '.14em',
   textTransform: 'uppercase',
 }

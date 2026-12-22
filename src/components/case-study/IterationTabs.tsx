@@ -118,7 +118,7 @@ export function IterationTabs({ tabs, defaultTabId, stacked = false }: Iteration
             <span style={{
               fontFamily: 'var(--font-mono)',
               fontSize: '11px',
-              fontWeight: 700,
+              fontWeight: 500,
               letterSpacing: '.1em',
               textTransform: 'uppercase',
               color: 'var(--color-text-meta)',
