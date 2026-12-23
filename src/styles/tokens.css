@@ -12,6 +12,7 @@
   --primitive-size-8: 8px;
   --primitive-size-12: 12px;
   --primitive-size-14: 14px; /* deliberate exception to the 4px grid — see --text-sm */
+  --primitive-size-15: 15px; /* deliberate exception to the 4px grid — see --text-base */
   --primitive-size-16: 16px;
   --primitive-size-18: 18px; /* deliberate exception to the 4px grid — small page-header size */
   --primitive-size-20: 20px;
@@ -54,6 +55,10 @@
   --primitive-duration-toggle: 0.5s;
   --primitive-duration-theme: 0.45s;
   --primitive-duration-hover: 0.55s;
+  --primitive-duration-page: 0.35;
+  --primitive-duration-reveal: 0.5;
+  --primitive-duration-stagger: 0.07;
+  --primitive-translate-reveal: 16px;
 
   /* Light palette */
   --primitive-light-page: #f5f6f7;
@@ -76,7 +81,7 @@
   --primitive-light-stripe-a: #f0f1f3;
   --primitive-light-stripe-b: #f6f7f8;
   --primitive-light-toggle-track: #e6e8eb;
-  --primitive-light-accent: #6366f1;
+  --primitive-light-accent: #4f46e5;
   --primitive-light-pivot-fill: #e6f4eb;
   --primitive-light-pivot-text: #1e6b3d;
 
@@ -101,7 +106,7 @@
   --primitive-dark-stripe-a: #252e3d;
   --primitive-dark-stripe-b: #2a3444;
   --primitive-dark-toggle-track: #28303f;
-  --primitive-dark-accent: #818cf8;
+  --primitive-dark-accent: #a5b4fc;
 }
 
 /* ─── Semantics — light mode (default) ───────────────────── */
@@ -188,7 +193,7 @@
   /* Type scale */
   --text-xs: var(--primitive-size-12);
   --text-sm: var(--primitive-size-14);
-  --text-base: var(--primitive-size-14);
+  --text-base: var(--primitive-size-16);
   --text-md: var(--primitive-size-18);
   --text-lg: var(--primitive-size-20);
   --text-xl: var(--primitive-size-24);
@@ -305,7 +310,7 @@
   --footer-height: 56px;
 
   /* Content measure — running body paragraphs only */
-  --content-measure: 34em;
+  --content-measure: 40em;
 
   /* Badge tracking */
   --tracking-badge-label: var(--primitive-tracking-badge-label);

@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import TopBar from '../layout/TopBar'
 import MediaCard from '../ui/MediaCard'
+import PageEntry from '../motion/PageEntry'
 import Outline from './Outline'
 import { eyebrowStyle, pStyle } from './Prose'
 
 interface OutlineItem {
   id: string
-  num: string
   label: string
 }
 
@@ -17,7 +17,6 @@ interface MetaItem {
 
 interface CaseStudyShellProps {
   outline: OutlineItem[]
-  nextProject?: { label: string; href: string }
   title?: string
   tags?: string[]
   overview?: ReactNode
@@ -32,7 +31,6 @@ interface CaseStudyShellProps {
 
 export default function CaseStudyShell({
   outline,
-  nextProject,
   title,
   tags,
   overview,
@@ -87,15 +85,17 @@ export default function CaseStudyShell({
               transition: 'opacity 240ms ease-out, visibility 240ms',
             }}
           >
-            <Outline items={outline} nextProject={nextProject} />
+            <Outline items={outline} />
           </div>
 
           <div className="case-study-main">
+            <PageEntry>
             {title ? (
               <TopBlock title={title} tags={tags} overview={overview} impact={impact} description={description} topMedia={topMedia} meta={meta} belowMeta={belowMeta} />
             ) : (
               hero
             )}
+            </PageEntry>
 
             {children}
           </div>

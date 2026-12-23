@@ -2,7 +2,6 @@ import { useRef, useState } from 'react'
 
 import {
   CaseStudyShell,
-  CaseStudyNav,
   sectionStyle,
   h2Style,
   pStyle,
@@ -10,15 +9,16 @@ import {
   Block,
   SectionDivider,
 } from '../../components/case-study'
+import Reveal from '../../components/motion/Reveal'
 
 const outlineItems = [
-  { id: 'problem',            num: '', label: 'Problem' },
-  { id: 'solution',           num: '', label: 'Solution' },
-  { id: 'research',           num: '', label: 'Research & Findings' },
-  { id: 'design-decisions',   num: '', label: 'Concepts' },
-  { id: 'engineering-design', num: '', label: 'Engineering × Design' },
-  { id: 'reflection',         num: '', label: 'Reflection' },
-  { id: 'now',                num: '', label: 'Now' },
+  { id: 'problem',            label: 'Problem' },
+  { id: 'solution',           label: 'Solution' },
+  { id: 'research',           label: 'Research & Findings' },
+  { id: 'design-decisions',   label: 'Concepts' },
+  { id: 'engineering-design', label: 'Engineering × Design' },
+  { id: 'reflection',         label: 'Reflection' },
+  { id: 'now',                label: 'Now' },
 ]
 
 /* ── Inline helpers ──────────────────────────────────── */
@@ -358,7 +358,9 @@ export default function MyVillage() {
       {/* ════════════════════════════════════════ */}
       {/* CONTEXT                                  */}
       {/* ════════════════════════════════════════ */}
+      <Reveal>
       <ProblemScrollSection />
+      </Reveal>
 
       <section style={sectionStyle}>
         <span className="case-study-eyebrow" style={eyebrowStyle}>Problem</span>
@@ -445,6 +447,7 @@ export default function MyVillage() {
       {/* ════════════════════════════════════════ */}
       {/* SOLUTION                                */}
       {/* ════════════════════════════════════════ */}
+      <Reveal>
       <section id="solution" style={sectionStyle}>
         <span className="case-study-eyebrow" style={eyebrowStyle}>Solution</span>
 
@@ -545,10 +548,12 @@ export default function MyVillage() {
           </div>
         ))}
       </section>
+      </Reveal>
 
       {/* ════════════════════════════════════════ */}
       {/* DEEP DIVE — RESEARCH & FINDINGS          */}
       {/* ════════════════════════════════════════ */}
+      <Reveal>
       <section id="research" style={sectionStyle}>
         <SectionDivider label="Deep Dive" />
 
@@ -707,10 +712,12 @@ export default function MyVillage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* ════════════════════════════════════════ */}
       {/* DESIGN DECISIONS                        */}
       {/* ════════════════════════════════════════ */}
+      <Reveal>
       <section id="design-decisions" style={sectionStyle}>
         <span className="case-study-eyebrow" style={eyebrowStyle}>Concepts</span>
 
@@ -835,10 +842,12 @@ export default function MyVillage() {
           ))}
         </Block>
       </section>
+      </Reveal>
 
       {/* ════════════════════════════════════════ */}
       {/* ENGINEERING × DESIGN                    */}
       {/* ════════════════════════════════════════ */}
+      <Reveal>
       <section id="engineering-design" style={sectionStyle}>
         <Block
           eyebrow="Engineering × Design"
@@ -955,10 +964,12 @@ export default function MyVillage() {
           </div>
         </Block>
       </section>
+      </Reveal>
 
       {/* ════════════════════════════════════════ */}
       {/* REFLECTION                              */}
       {/* ════════════════════════════════════════ */}
+      <Reveal>
       <section id="reflection" style={sectionStyle}>
         <span className="case-study-eyebrow" style={eyebrowStyle}>Reflection</span>
         <div className="cs-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-6)' }}>
@@ -980,10 +991,12 @@ export default function MyVillage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* ════════════════════════════════════════ */}
       {/* NOW                                      */}
       {/* ════════════════════════════════════════ */}
+      <Reveal>
       <section id="now" style={sectionStyle}>
         <Block
           eyebrow="Now"
@@ -1048,8 +1061,7 @@ export default function MyVillage() {
           </div>
         </Block>
       </section>
-
-      <CaseStudyNav next={{ title: 'Vehicle Service Management Tool', href: '#/hmc' }} />
+      </Reveal>
 
     </CaseStudyShell>
   )

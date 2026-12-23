@@ -1,21 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowIcon } from '../ui/ArrowIcon'
 
 interface OutlineItem {
   id: string
-  num: string
   label: string
 }
 
 interface OutlineProps {
   items: OutlineItem[]
-  nextProject?: { label: string; href: string }
 }
 
-export default function Outline({ items, nextProject }: OutlineProps) {
+export default function Outline({ items }: OutlineProps) {
   const [active, setActive] = useState(items[0]?.id ?? '')
   const navRef = useRef<HTMLElement>(null)
-  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
 
   useEffect(() => {
     const ids = items.map(i => i.id)
@@ -32,11 +28,6 @@ export default function Outline({ items, nextProject }: OutlineProps) {
     return () => observer.disconnect()
   }, [items])
 
-  /*
-   * Mirror the active section id onto a data attribute so CSS can style content
-   * inside that section (e.g. its eyebrow) as the reader scrolls, without every
-   * eyebrow having to subscribe to the active state through React.
-   */
   useEffect(() => {
     const el = document.getElementById(active)
     if (!el) return
@@ -45,140 +36,26 @@ export default function Outline({ items, nextProject }: OutlineProps) {
   }, [active])
 
   return (
-    <aside
-      style={{
-        background: 'transparent',
-        paddingTop: 'var(--space-10)',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-        transition: 'var(--transition-theme)',
-      }}
+    <nav
+      ref={navRef}
+      className="outline-nav"
     >
-      <div>
-        <a
-          href="#/"
-          className="outline-link"
-          onClick={e => {
-            e.preventDefault()
-            window.scrollTo({ top: 0, behavior: 'smooth' })
-          }}
-          style={{
-            display: 'inline-flex',
-            width: 'fit-content',
-            alignItems: 'center',
-            justifyContent: 'flex-start',
-            textAlign: 'left',
-            gap: 'var(--space-2)',
-            padding: 'var(--space-1) var(--space-2)',
-            marginBottom: 'var(--space-4)',
-            borderRadius: 'var(--radius-full)',
-            fontFamily: 'var(--font-sans)',
-            fontSize: 'var(--text-xs)',
-            fontWeight: 400,
-            lineHeight: 1.2,
-            color: 'var(--color-text-meta)',
-            textDecoration: 'none',
-            cursor: 'pointer',
-          }}
-        >
-          <ArrowIcon direction="left" size={12} />
-          Back to top
-        </a>
-        <nav ref={navRef} style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--space-2)' }}>
-          {items.map(item => {
-            const on = active === item.id
-            return (
-              <a
-                key={item.id}
-                ref={el => { linkRefs.current[item.id] = el }}
-                href={`#${item.id}`}
-                className="outline-link"
-                onClick={e => {
-                  e.preventDefault()
-                  document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                }}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'flex-start',
-                  textAlign: 'left',
-                  gap: 'var(--space-2)',
-                  padding: 'var(--space-1) var(--space-2)',
-                  borderRadius: 'var(--radius-full)',
-                  fontSize: 'var(--text-xs)',
-                  fontWeight: 400,
-                  lineHeight: 1.2,
-                  color: on ? 'var(--color-accent)' : 'var(--color-text-meta)',
-                  textDecoration: 'none',
-                  cursor: 'pointer',
-                  transition: 'color var(--duration-hover) var(--ease-standard)',
-                }}
-              >
-                {item.num && (
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: 'var(--text-xs)',
-                      letterSpacing: '.06em',
-                      color: 'inherit',
-                      transition: 'color var(--duration-hover) var(--ease-standard)',
-                    }}
-                  >
-                    {item.num}
-                  </span>
-                )}
-                {item.label}
-              </a>
-            )
-          })}
-        </nav>
-      </div>
-
-      {nextProject && (
-        <a
-          href={nextProject.href}
-          className="outline-next-project"
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '5px',
-            background: 'var(--color-surface-card)',
-            border: '1px solid var(--color-border-hair)',
-            borderRadius: 'var(--radius-widget)',
-            padding: '14px 16px',
-            textDecoration: 'none',
-            transition: 'var(--transition-theme)',
-          }}
-        >
-          <span
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: 'var(--text-xs)',
-              letterSpacing: '.14em',
-              textTransform: 'uppercase' as const,
-              color: 'var(--color-text-meta)',
-              transition: 'var(--transition-theme)',
+      {items.map(item => {
+        const on = active === item.id
+        return (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            className={`outline-item${on ? ' outline-item--active' : ''}`}
+            onClick={e => {
+              e.preventDefault()
+              document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
             }}
           >
-            Next project
-          </span>
-          <span
-            style={{
-              fontSize: 'var(--text-base)',
-              fontWeight: 600,
-              color: 'var(--color-text-title)',
-              letterSpacing: '-0.01em',
-              transition: 'var(--transition-theme)',
-            }}
-          >
-            {nextProject.label}{' '}
-            <span className="nav-arrow" style={{ display: 'inline-flex', alignItems: 'center' }}>
-              <ArrowIcon direction="right" />
-            </span>
-          </span>
-        </a>
-      )}
-    </aside>
+            {item.label}
+          </a>
+        )
+      })}
+    </nav>
   )
 }

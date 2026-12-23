@@ -113,7 +113,6 @@ a { text-decoration: none; }
   z-index: 100;
   background: var(--color-surface-bar);
   backdrop-filter: blur(var(--top-bar-blur));
-  backdrop-filter: blur(var(--top-bar-blur));
   margin-bottom: var(--space-10);
   transition: var(--transition-theme);
 }
@@ -196,19 +195,46 @@ a { text-decoration: none; }
 
 /* Background tint removed — the nav is plain text now, hierarchy by colour. */
 
-/* Outline sidebar links (case-study TOC + scroll-to-top). Same solid
-   highlight-bg fill as the top-nav pill — no fill-btn sweep — so hover reads
-   as an identically-shaped pill at the exact 4/8 padding + radius-full
-   metrics used by Work/Lab/About. */
-.outline-link {
-  background: transparent;
-  border: none;
+/* Outline sidebar nav — vertical section index, Emmi-Wu-inspired. */
+.outline-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-10);
+}
+
+.outline-item {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-small);
+  color: var(--color-text-faint);
+  text-decoration: none;
+  cursor: pointer;
   transition: color var(--duration-hover) var(--ease-standard);
 }
 
-.outline-link:hover,
-.outline-link:focus-visible {
+.outline-item::before {
+  content: '';
+  display: inline-block;
+  width: 1em;
+}
+
+.outline-item:hover,
+.outline-item:focus-visible {
   color: var(--color-text-title);
+}
+
+.outline-item--active {
+  color: var(--color-accent);
+}
+
+.outline-item--active::before {
+  content: '›';
+}
+
+.outline-item--active:hover,
+.outline-item--active:focus-visible {
+  color: var(--color-accent);
 }
 
 /* Top-bar logo hover — crossfade between the default logo and the hover-state
@@ -365,9 +391,7 @@ a { text-decoration: none; }
 }
 
 .fill-btn:hover .nav-arrow,
-.fill-btn:focus-visible .nav-arrow,
-.outline-next-project:hover .nav-arrow,
-.outline-next-project:focus-visible .nav-arrow {
+.fill-btn:focus-visible .nav-arrow {
   color: var(--color-accent);
 }
 
@@ -380,23 +404,17 @@ a { text-decoration: none; }
 }
 
 .fill-btn:hover .arrow-icon--left,
-.fill-btn:focus-visible .arrow-icon--left,
-.outline-next-project:hover .arrow-icon--left,
-.outline-next-project:focus-visible .arrow-icon--left {
+.fill-btn:focus-visible .arrow-icon--left {
   transform: translateX(-1px);
 }
 
 .fill-btn:hover .arrow-icon--right,
-.fill-btn:focus-visible .arrow-icon--right,
-.outline-next-project:hover .arrow-icon--right,
-.outline-next-project:focus-visible .arrow-icon--right {
+.fill-btn:focus-visible .arrow-icon--right {
   transform: translateX(1px);
 }
 
 .fill-btn:hover .arrow-icon--up-right,
 .fill-btn:focus-visible .arrow-icon--up-right,
-.outline-next-project:hover .arrow-icon--up-right,
-.outline-next-project:focus-visible .arrow-icon--up-right,
 .nav-link:hover .arrow-icon--up-right,
 .nav-link:focus-visible .arrow-icon--up-right {
   transform: translate(0.8px, -0.8px);
@@ -597,11 +615,6 @@ a { text-decoration: none; }
   min-width: 0;
 }
 
-/* Running body paragraphs in case-study blocks get a narrower measure
-   for readability. Headings, media, grids keep the full column width. */
-.case-study-block p {
-  max-width: var(--content-measure);
-}
 
 /* Media fills the content column — no breakout needed. */
 .diagram-breakout {

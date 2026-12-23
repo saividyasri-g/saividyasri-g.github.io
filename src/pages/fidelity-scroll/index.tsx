@@ -1,22 +1,22 @@
 import {
   CaseStudyShell,
-  CaseStudyNav,
   sectionStyle,
   pStyle,
   Block,
   SectionDivider,
   ZoomableImage,
 } from '../../components/case-study'
+import Reveal from '../../components/motion/Reveal'
 
 const outlineItems = [
-  { id: 'context',              num: '', label: 'Context' },
-  { id: 'research',     num: '', label: 'Research' },
-  { id: 'problem-discovery',    num: '', label: 'Problem discovery' },
-  { id: 'solution-exploration', num: '', label: 'Solution exploration' },
-  { id: 'constraints-pivots',   num: '', label: 'Constraints and pivots' },
-  { id: 'final-solution',       num: '', label: 'Final solution' },
-  { id: 'testing',    num: '', label: 'Testing & Impact' },
-  { id: 'reflection',           num: '', label: 'Learnings' },
+  { id: 'context',              label: 'Context' },
+  { id: 'research',     label: 'Research' },
+  { id: 'problem-discovery',    label: 'Problem discovery' },
+  { id: 'solution-exploration', label: 'Solution exploration' },
+  { id: 'constraints-pivots',   label: 'Constraints and pivots' },
+  { id: 'final-solution',       label: 'Final solution' },
+  { id: 'testing',    label: 'Testing & Impact' },
+  { id: 'reflection',           label: 'Learnings' },
 ]
 
 /* ── Inline helpers ───────────────────────────────────── */
@@ -104,6 +104,7 @@ export default function FidelityScroll() {
               {/* ════════════════════════════════════════ */}
               {/* 1. CONTEXT                              */}
               {/* ════════════════════════════════════════ */}
+              <Reveal>
               <section id="context" style={sectionStyle}>
                 <Block
                   eyebrow="Context"
@@ -127,10 +128,12 @@ export default function FidelityScroll() {
                   </p>
                 </Block>
               </section>
+              </Reveal>
 
               {/* ════════════════════════════════════════ */}
               {/* 2. RESEARCH                             */}
               {/* ════════════════════════════════════════ */}
+              <Reveal>
               <section id="research" style={sectionStyle}>
                 <Block
                   eyebrow="Research methods"
@@ -190,10 +193,12 @@ export default function FidelityScroll() {
                   </div>
                 </Block>
               </section>
+              </Reveal>
 
               {/* ════════════════════════════════════════ */}
               {/* 3. PROBLEM DISCOVERY                    */}
               {/* ════════════════════════════════════════ */}
+              <Reveal>
               <section id="problem-discovery" style={sectionStyle}>
                 <Block
                   eyebrow="Problem discovery"
@@ -208,10 +213,12 @@ export default function FidelityScroll() {
                   </p>
                 </Block>
               </section>
+              </Reveal>
 
               {/* ════════════════════════════════════════ */}
               {/* 4. SOLUTION EXPLORATION                 */}
               {/* ════════════════════════════════════════ */}
+              <Reveal>
               <section id="solution-exploration" style={sectionStyle}>
                 <Block
                   eyebrow="Solution exploration"
@@ -241,10 +248,12 @@ export default function FidelityScroll() {
                   </div>
                 </Block>
               </section>
+              </Reveal>
 
               {/* ════════════════════════════════════════ */}
               {/* 5. CONSTRAINTS AND PIVOTS               */}
               {/* ════════════════════════════════════════ */}
+              <Reveal>
               <section id="constraints-pivots" style={sectionStyle}>
                 <Block
                   eyebrow="Constraints and pivots"
@@ -285,10 +294,12 @@ export default function FidelityScroll() {
                   </div>
                 </Block>
               </section>
+              </Reveal>
 
               {/* ════════════════════════════════════════ */}
               {/* 6. FINAL SOLUTION                       */}
               {/* ════════════════════════════════════════ */}
+              <Reveal>
               <section id="final-solution" style={sectionStyle}>
                 <Block
                   eyebrow="Final solution"
@@ -308,10 +319,12 @@ export default function FidelityScroll() {
                   </div>
                 </Block>
               </section>
+              </Reveal>
 
               {/* ════════════════════════════════════════ */}
               {/* 7. TESTING & IMPACT                     */}
               {/* ════════════════════════════════════════ */}
+              <Reveal>
               <section id="testing" style={sectionStyle}>
                 <Block
                   eyebrow="Testing & Impact"
@@ -357,10 +370,12 @@ export default function FidelityScroll() {
                   </div>
                 </Block>
               </section>
+              </Reveal>
 
               {/* ════════════════════════════════════════ */}
               {/* 9. REFLECTION (retained, renamed)       */}
               {/* ════════════════════════════════════════ */}
+              <Reveal>
               <section id="reflection" style={sectionStyle}>
                 <SectionDivider label="Learnings" />
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-5)' }}>
@@ -395,8 +410,7 @@ export default function FidelityScroll() {
                   ))}
                 </div>
               </section>
-
-              <CaseStudyNav next={{ title: 'Marketplace Onboarding & Activation', href: '#/marketplace' }} />
+              </Reveal>
 
     </CaseStudyShell>
   )

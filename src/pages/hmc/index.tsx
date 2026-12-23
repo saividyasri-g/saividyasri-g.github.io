@@ -5,7 +5,6 @@ import {
   DiagramSection,
   ProblemCostAnnotations,
   ConstraintPivotGrid,
-  CaseStudyNav,
   sectionStyle,
   h2Style,
   pStyle,
@@ -15,17 +14,18 @@ import {
   SectionDivider,
   ZoomableImage,
 } from '../../components/case-study'
+import Reveal from '../../components/motion/Reveal'
 
 const outlineItems = [
-  { id: 'context',          num: '', label: 'Context' },
-  { id: 'why-it-mattered',  num: '', label: 'Why it mattered' },
-  { id: 'scope',            num: '', label: 'Scope' },
-  { id: 'scenario-01',      num: '', label: 'Problem · Solution 1' },
-  { id: 'scenario-02',      num: '', label: 'Problem · Solution 2' },
-  { id: 'scenario-03',      num: '', label: 'Problem · Solution 3' },
-  { id: 'scenario-04',      num: '', label: 'Problem · Solution 4' },
-  { id: 'impact',           num: '', label: 'Impact' },
-  { id: 'learnings',        num: '', label: 'Learnings' },
+  { id: 'context',          label: 'Context' },
+  { id: 'why-it-mattered',  label: 'Why it mattered' },
+  { id: 'scope',            label: 'Scope' },
+  { id: 'scenario-01',      label: 'Problem · Solution 1' },
+  { id: 'scenario-02',      label: 'Problem · Solution 2' },
+  { id: 'scenario-03',      label: 'Problem · Solution 3' },
+  { id: 'scenario-04',      label: 'Problem · Solution 4' },
+  { id: 'impact',           label: 'Impact' },
+  { id: 'learnings',        label: 'Learnings' },
 ]
 
 const contextSlides = [
@@ -284,6 +284,7 @@ export default function HeroMotoCorp() {
             {/* ════════════════════════════════════════ */}
             {/* 01 CONTEXT                              */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="context" style={sectionStyle}>
               <Block
                 eyebrow="Context"
@@ -314,10 +315,12 @@ export default function HeroMotoCorp() {
                 </p>
               </Block>
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* WHY IT MATTERED                         */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="why-it-mattered" style={sectionStyle}>
               <Block
                 eyebrow="Why it mattered"
@@ -331,10 +334,12 @@ export default function HeroMotoCorp() {
                 </p>
               </Block>
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* SCOPE                                   */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="scope" style={sectionStyle}>
               <Block
                 eyebrow="Scope"
@@ -345,10 +350,12 @@ export default function HeroMotoCorp() {
                 </p>
               </Block>
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* 03 SCENARIO 01 — ASSIGNING VEHICLES     */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <ScenarioGroup id="scenario-01">
 
               <DiagramSection
@@ -510,10 +517,12 @@ export default function HeroMotoCorp() {
               />
 
             </ScenarioGroup>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* 02 SCENARIO 02 — RAMP PLAN               */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <ScenarioGroup id="scenario-02">
 
               <DiagramSection
@@ -563,10 +572,12 @@ export default function HeroMotoCorp() {
               />
 
             </ScenarioGroup>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* 03 SCENARIO 03 — OPERATIONS             */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <ScenarioGroup id="scenario-03">
 
               <Block
@@ -640,10 +651,12 @@ export default function HeroMotoCorp() {
               />
 
             </ScenarioGroup>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* 04 SCENARIO 04 — DOCUMENTATION          */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <ScenarioGroup id="scenario-04">
 
               <Block
@@ -720,10 +733,12 @@ export default function HeroMotoCorp() {
               </Block>
 
             </ScenarioGroup>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* 05 IMPACT                               */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="impact" style={sectionStyle}>
               <SectionDivider label="Impact" />
               <h2 style={h2Style}>I tested the documentation redesign, the one flow I could test before handing off to development.</h2>
@@ -732,10 +747,12 @@ export default function HeroMotoCorp() {
               </p>
               <ImpactCards />
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* 06 LEARNINGS                            */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="learnings" style={sectionStyle}>
               <SectionDivider label="Learnings" />
               <div className="annotation-grid" style={{ gridTemplateColumns: '1fr', gap: 'var(--space-5)' }}>
@@ -770,8 +787,7 @@ export default function HeroMotoCorp() {
                 ))}
               </div>
             </section>
-
-              <CaseStudyNav next={{ title: 'Supervisory Workstation — Compliance Tool', href: '#/fidelity' }} />
+            </Reveal>
 
     </CaseStudyShell>
   )

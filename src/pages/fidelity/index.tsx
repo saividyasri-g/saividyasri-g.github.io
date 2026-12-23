@@ -3,7 +3,6 @@ import {
   DiagramSection,
   ProblemCostAnnotations,
   ConstraintPivotGrid,
-  CaseStudyNav,
   sectionStyle,
   h2Style,
   pStyle,
@@ -14,16 +13,17 @@ import {
   SectionDivider,
   ZoomableImage,
 } from '../../components/case-study'
+import Reveal from '../../components/motion/Reveal'
 
 const outlineItems = [
-  { id: 'context',         num: '', label: 'Context' },
-  { id: 'users',           num: '', label: 'Users' },
-  { id: 'scope',           num: '', label: 'Scope' },
-  { id: 'why-it-mattered', num: '', label: 'Problem discovery' },
-  { id: 'scenario-01',     num: '', label: 'Problem · Solution 1' },
-  { id: 'scenario-02',     num: '', label: 'Problem · Solution 2' },
-  { id: 'impact',          num: '', label: 'Impact' },
-  { id: 'learnings',       num: '', label: 'Learnings' },
+  { id: 'context',         label: 'Context' },
+  { id: 'users',           label: 'Users' },
+  { id: 'scope',           label: 'Scope' },
+  { id: 'why-it-mattered', label: 'Problem discovery' },
+  { id: 'scenario-01',     label: 'Problem · Solution 1' },
+  { id: 'scenario-02',     label: 'Problem · Solution 2' },
+  { id: 'impact',          label: 'Impact' },
+  { id: 'learnings',       label: 'Learnings' },
 ]
 
 /* ── Inline helpers ───────────────────────────────────── */
@@ -152,6 +152,7 @@ export default function Fidelity() {
             {/* ════════════════════════════════════════ */}
             {/* CONTEXT                                 */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="context" style={sectionStyle}>
               <Block
                 eyebrow="Context"
@@ -193,10 +194,12 @@ export default function Fidelity() {
                 </div>
               </Block>
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* USERS                                   */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="users" style={sectionStyle}>
               <Block
                 eyebrow="Users"
@@ -229,10 +232,12 @@ export default function Fidelity() {
                 </div>
               </Block>
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* SCOPE                                   */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="scope" style={sectionStyle}>
               <Block
                 eyebrow="Scope"
@@ -243,10 +248,12 @@ export default function Fidelity() {
                 </p>
               </Block>
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* PROBLEM DISCOVERY                         */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="why-it-mattered" style={sectionStyle}>
               <Block
                 eyebrow="Problem discovery"
@@ -283,10 +290,12 @@ export default function Fidelity() {
                 </div>
               </Block>
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* SCENARIO 01 — ALERT FATIGUE             */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <ScenarioGroup id="scenario-01">
 
               <DiagramSection
@@ -407,10 +416,12 @@ export default function Fidelity() {
               />
 
             </ScenarioGroup>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* SCENARIO 02 — SCATTERED WORKFLOW        */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <ScenarioGroup id="scenario-02">
 
               <DiagramSection
@@ -462,10 +473,12 @@ export default function Fidelity() {
               />
 
             </ScenarioGroup>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* IMPACT                                  */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="impact" style={sectionStyle}>
               <SectionDivider label="Impact" />
               <h2 style={h2Style}>I tested the concept before development, because rebuilding a legacy tool meant users already had habits.</h2>
@@ -508,10 +521,12 @@ export default function Fidelity() {
                 ))}
               </div>
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* LEARNINGS                               */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="learnings" style={sectionStyle}>
               <SectionDivider label="Learnings" />
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-5)' }}>
@@ -546,8 +561,7 @@ export default function Fidelity() {
                 ))}
               </div>
             </section>
-
-              <CaseStudyNav next={{ title: 'Marketplace Onboarding & Activation', href: '#/marketplace' }} />
+            </Reveal>
 
     </CaseStudyShell>
   )

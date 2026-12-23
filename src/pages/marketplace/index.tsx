@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import {
   CaseStudyShell,
   ProblemCostAnnotations,
-  CaseStudyNav,
   sectionStyle,
   pStyle,
   Block,
@@ -10,15 +9,16 @@ import {
   SectionDivider,
   ZoomableImage,
 } from '../../components/case-study'
+import Reveal from '../../components/motion/Reveal'
 
 const outlineItems = [
-  { id: 'context',           num: '', label: 'Context' },
-  { id: 'problem-discovery', num: '', label: 'Problem discovery' },
-  { id: 'reframe',           num: '', label: 'Reframe' },
-  { id: 'solution',          num: '', label: 'Solution' },
-  { id: 'impact',            num: '', label: 'Impact' },
-  { id: 'post-launch-review', num: '', label: 'Post-launch Review' },
-  { id: 'learnings',         num: '', label: 'Learnings' },
+  { id: 'context',           label: 'Context' },
+  { id: 'problem-discovery', label: 'Problem discovery' },
+  { id: 'reframe',           label: 'Reframe' },
+  { id: 'solution',          label: 'Solution' },
+  { id: 'impact',            label: 'Impact' },
+  { id: 'post-launch-review', label: 'Post-launch Review' },
+  { id: 'learnings',         label: 'Learnings' },
 ]
 
 
@@ -177,6 +177,7 @@ export default function Marketplace() {
             {/* ════════════════════════════════════════ */}
             {/* CONTEXT                                 */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="context" style={sectionStyle}>
               <Block
                 eyebrow="Context"
@@ -203,10 +204,12 @@ export default function Marketplace() {
                 </p>
               </Block>
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* PROBLEM DISCOVERY                       */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="problem-discovery" style={sectionStyle}>
               <Block
                 eyebrow="Problem Discovery"
@@ -235,10 +238,12 @@ export default function Marketplace() {
                 ]} />
               </Block>
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* REFRAME                                 */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="reframe" style={sectionStyle}>
               <Block
                 eyebrow="Reframe"
@@ -255,10 +260,12 @@ export default function Marketplace() {
                 </div>
               </Block>
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* SOLUTION                                 */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <ScenarioGroup id="solution" label="Solution">
               <Block header="I redesigned onboarding to collect only what lead-matching needs: business name, service type, service area">
                 <p style={pStyle}>
@@ -269,10 +276,12 @@ export default function Marketplace() {
                 </div>
               </Block>
             </ScenarioGroup>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* IMPACT                                  */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="impact" style={sectionStyle}>
               <SectionDivider label="Impact" />
               <ImpactCards cards={[
@@ -289,10 +298,12 @@ export default function Marketplace() {
                 Both these metrics measure the flow I owned: how fast pros reached value. Whether more pros went on to complete a full business listing depended on the listing form and dashboard, owned by the other designers.
               </Note>
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* POST-LAUNCH REVIEW                       */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="post-launch-review" style={sectionStyle}>
               <Block
                 eyebrow="Post-launch Review"
@@ -320,10 +331,12 @@ export default function Marketplace() {
                 </div>
               </Block>
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* LEARNINGS                               */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="learnings" style={sectionStyle}>
               <SectionDivider label="Learnings" />
               <FindingCards findings={[
@@ -337,8 +350,7 @@ export default function Marketplace() {
                 },
               ]} />
             </section>
-
-              <CaseStudyNav next={{ title: 'AI Inference Tools: Intake and Purchase Decision', href: '#/ai-inference-tools' }} />
+            </Reveal>
 
     </CaseStudyShell>
   )
