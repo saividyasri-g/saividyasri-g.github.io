@@ -102,6 +102,53 @@ a { text-decoration: none; }
   margin-bottom: var(--footer-height);
 }
 
+/* ─── Sticky frosted top bar ────────────────────────────── */
+
+/* Full-bleed sticky bar: the outer wrapper spans the viewport edge to edge
+   (the divider must touch both edges), while the inner .top-bar row stays
+   within --page-inset padding via padding on this wrapper. */
+.top-bar-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-surface-bar);
+  backdrop-filter: blur(var(--top-bar-blur));
+  backdrop-filter: blur(var(--top-bar-blur));
+  margin-bottom: var(--space-10);
+  transition: var(--transition-theme);
+}
+
+/* ─── Top-bar breadcrumb (case study pages) ────────────── */
+
+.top-bar-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-small);
+  line-height: var(--leading-flat);
+  white-space: nowrap;
+}
+
+.top-bar-breadcrumb__back {
+  color: var(--color-text-meta);
+  text-decoration: none;
+  transition: color var(--duration-hover) var(--ease-standard);
+}
+
+.top-bar-breadcrumb__back:hover,
+.top-bar-breadcrumb__back:focus-visible {
+  color: var(--color-text-title);
+}
+
+.top-bar-breadcrumb__sep {
+  color: var(--color-text-faint);
+}
+
+.top-bar-breadcrumb__current {
+  color: var(--color-text-title);
+}
+
 /* ─── Fill-sweep button effect ───────────────────────────── */
 
 /*
@@ -156,12 +203,12 @@ a { text-decoration: none; }
 .outline-link {
   background: transparent;
   border: none;
-  transition: background var(--duration-hover) var(--ease-standard), color var(--duration-fast);
+  transition: color var(--duration-hover) var(--ease-standard);
 }
 
 .outline-link:hover,
 .outline-link:focus-visible {
-  background: var(--color-highlight-bg);
+  color: var(--color-text-title);
 }
 
 /* Top-bar logo hover — crossfade between the default logo and the hover-state
@@ -521,129 +568,54 @@ a { text-decoration: none; }
   margin: 0 auto;
 }
 
-/* Case-study text column — every case-study page uses this instead of the
-   base 860px .layout-content cap. Narrower than that, on purpose: all text
-   (paragraphs, headings, metadata grids, card grids) defaults to this width.
-   Home/About are untouched, still using the base .layout-content cap. */
-.layout-content--prose {
-  max-width: var(--content-width-prose);
-}
-
-/* Lets a diagram/image card run wider than the narrow prose column it sits
-   inside, while staying centered on the same axis as that column. Standard
-   breakout technique: margin-left:50% + translateX(-50%) re-centers the
-   child on its (centered) parent's own center point, regardless of the
-   child's width — independent of how narrow the parent actually is.
-   width MUST be viewport-relative (100vw), not 100%: a percentage width
-   resolves against the parent's own (narrow) box, so it could never exceed
-   it — that's what actually let the child grow wider in the first place.
-   The max-width min() then caps that back down: without it the child would
-   render at the full 100vw and overflow whenever the real available
-   main-column width is narrower (e.g. common laptop widths where the
-   sidebar + padding already eat into the space). The calc() offsets mirror
-   the exact sidebar-reserve (--content-width-outline) and gap
-   (--space-8 — must match .layout-grid-body's gap below) plus the padding
-   tokens .layout-main-pad already uses, at each breakpoint below.
-   The clamp() is the actual visual target size (see tokens.css) — the
-   calc() alongside it is purely a safety net, not a design choice.
-   NOTE: --space-8 (32px) is a much smaller buffer than this formula had
-   when overlap was last an active problem (see git history — it needed
-   ~80px against a 920-960px media width). Safe today only because every
-   DiagramSection/Media caller currently passes wide={false}/omits Media.
-   If any caller re-enables the wide breakout, re-check this gap against
-   --content-width-media-max before assuming it still clears the sidebar. */
-.diagram-breakout {
-  width: 100vw;
-  max-width: min(
-    clamp(var(--content-width-media-min), var(--content-width-media-preferred), var(--content-width-media-max)),
-    calc(100vw - var(--content-width-outline) - var(--space-8) - 2 * var(--space-12))
-  );
-  margin-left: 50%;
-  transform: translateX(-50%);
-}
-
-/* Two-column sidebar+main grid used on landing and case study pages.
-   No max-width here — the sidebar background must bleed to the left viewport edge.
-   Content inside the main column constrains its own width. */
-.layout-grid {
-  display: grid;
-  grid-template-columns: clamp(300px, 25vw, 460px) 1fr;
-  min-height: 100vh;
-}
-
-/* Case study sidebar + content, laid out as one centered flex pair (Linear
-   docs TOC pattern) — not a fixed rail with a reserved gutter. Both items
-   shrink-to-fit their own content (main must NOT be flex:1 — see the page
-   files), so their combined width is what justify-content:center centers.
-   This gap also doubles as the sidebar's buffer against .diagram-breakout
-   images growing left of the text column (see that rule's comment) — it's
-   only safe at 32px because nothing currently uses the wide breakout. */
-.layout-grid-body {
+/* ─── Case-study layout ─────────────────────────────────────
+   Left rail + gap + content column, left-aligned. Rail shares the same
+   left edge as the index intro column (--page-inset from viewport).
+   Content column is capped at --content-width-media-min (840px).
+   Trailing space on the right past ~1216px is intentional. */
+.case-study-layout {
   display: flex;
-  flex-direction: row-reverse;
-  justify-content: center;
   align-items: flex-start;
-  gap: var(--space-8);
+  gap: var(--space-12);
 }
 
-.layout-sidebar {
+.case-study-rail {
   position: sticky;
-  top: 70px;
-  width: var(--content-width-outline);
+  top: calc(var(--top-bar-height) + var(--space-8));
+  width: var(--index-intro-width);
   flex-shrink: 0;
 }
 
-/* Case-study outline sidebar, positioned OUTSIDE the main column, anchored
-   flush to the right viewport edge (right: 0). The 200px sidebar sits in the
-   right gutter; between 1000-1299px viewport the main content shrinks toward
-   its 560px floor to keep a 20px gap — see the .case-study-shell rule below.
-   Wrapper is height:100% so the sidebar's inner sticky positioning
-   (top: 70px, see .layout-sidebar) tracks scroll within the shell. */
-.case-study-outline-external {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: var(--content-width-outline);
-  height: 100%;
-  pointer-events: none;
+/* Section anchor offsets — heading lands below the sticky bar, not under it. */
+.case-study-main [id] {
+  scroll-margin-top: calc(var(--top-bar-height) + var(--space-6));
 }
 
-.case-study-outline-external > * {
-  pointer-events: auto;
+.case-study-main {
+  max-width: var(--content-width-media-min);
+  width: 100%;
+  min-width: 0;
 }
 
-/* Between 1000-1299px viewport, sidebar is visible AND main content is
-   actively shrinking to preserve the 20px gap. Content is centered on the
-   viewport, so preserving a 20px gap to a 200px right-anchored sidebar
-   requires: contentWidth <= viewport - (200 sidebar + 20 gap + 220 mirrored
-   left margin) = viewport - 440. Above 1300px this cap exceeds the 860 max
-   and has no effect; the 860 max still wins. Scoped to .case-study-shell so
-   Home/About/Lab (no sidebar) keep their static 860 cap. */
-@media (1000px <= width < 1300px) {
-  .case-study-shell .layout-content {
-    max-width: calc(100vw - 440px);
-  }
+/* Running body paragraphs in case-study blocks get a narrower measure
+   for readability. Headings, media, grids keep the full column width. */
+.case-study-block p {
+  max-width: var(--content-measure);
 }
 
-/* Hide the sidebar once the content column can no longer shrink further
-   while preserving the 20px gap. Content floor is 560px; sidebar hides when
-   viewport < 560 + 20 + 200 + 220 = 1000px. Below this, content re-expands
-   to its 860 cap in the freed space. */
+/* Media fills the content column — no breakout needed. */
+.diagram-breakout {
+  width: 100%;
+}
+
 @media (width < 1000px) {
-  .case-study-outline-external {
-    display: none;
+  .case-study-layout {
+    flex-direction: column;
   }
-}
 
-/* Case study body grid — two columns: main content on the left, Outline
-   sidebar on the right, both inside the 860px layout-content wrapper. The
-   sidebar is a grid sibling of the main content, so its top edge naturally
-   aligns with the h1 of the case study. The Outline uses its own sticky
-   positioning (via .layout-sidebar) to stay visible while scrolling.
-   Collapses to a single column at ≤768 so mobile stacks main → sidebar. */
-@media (width <= 768px) {
-  .case-study-grid {
-    grid-template-columns: 1fr !important;
+  .case-study-rail {
+    position: static;
+    width: 100%;
   }
 }
 
@@ -672,14 +644,6 @@ a { text-decoration: none; }
     grid-template-columns: repeat(2, 1fr) !important;
   }
 
-  /* Sidebar becomes a normal block (not sticky/full-height) on small screens */
-  .layout-sidebar {
-    width: 100%;
-    position: static !important;
-    height: auto !important;
-    border-bottom: 1px solid var(--color-border-hair);
-  }
-
   /* Tighten main-area padding on tablet/mobile */
   .layout-main-pad {
     padding-left: var(--space-6) !important;
@@ -690,20 +654,9 @@ a { text-decoration: none; }
     padding-left: var(--space-6) !important;
     padding-right: var(--space-6) !important;
   }
-
-  /* Sidebar reserve drops to 0 at this breakpoint (.layout-grid-body below) —
-     mirror that here so the breakout's overflow safety net stays accurate. */
-  .diagram-breakout {
-    max-width: min(var(--content-width-media-max), calc(100vw - 2 * var(--space-6)));
-  }
 }
 
 @media (width <= 768px) {
-  /* Hide case-study outline sidebar on phones */
-  .layout-sidebar {
-    display: none !important;
-  }
-
   /* Phone side padding stays at 24px (--space-6) for readability parity with
      tablet. Vertical spacing still tightens elsewhere. */
   .layout-main-pad {
@@ -714,10 +667,6 @@ a { text-decoration: none; }
   .layout-header-pad {
     padding-left: var(--space-6) !important;
     padding-right: var(--space-6) !important;
-  }
-
-  .diagram-breakout {
-    max-width: min(var(--content-width-media-max), calc(100vw - 2 * var(--space-6)));
   }
 
   /* Annotation grids collapse to a single column */

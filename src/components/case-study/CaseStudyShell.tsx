@@ -18,39 +18,18 @@ interface MetaItem {
 interface CaseStudyShellProps {
   outline: OutlineItem[]
   nextProject?: { label: string; href: string }
-  /* Structured top block. When `title` is set, the shell renders:
-     h1 → Overview + Impact 2-col → topMedia (in MediaCard) → optional meta row.
-     This is the current pattern. */
   title?: string
-  /* Short tags rendered as an eyebrow row directly under the h1
-     (e.g. ["Enterprise", "Shipped 2023"]). */
   tags?: string[]
   overview?: ReactNode
   impact?: ReactNode
-  /** Single-line description rendered below the tags, above the media.
-   *  Used instead of overview+impact when a short summary is enough. */
   description?: ReactNode
   topMedia?: ReactNode
-  /* Alt text for topMedia when it's a bare <img>. Only used if topMedia is a string src. */
   meta?: MetaItem[]
   belowMeta?: ReactNode
-  /* Legacy hero prop for pages not yet migrated to the structured top block.
-     Rendered directly above `children`, unchanged from the old pattern.
-     Ignored when `title` is present. */
   hero?: ReactNode
   children: ReactNode
 }
 
-/*
- * Canonical shell for every case-study page. Main column matches Home
- * exactly: 860px `.layout-content` cap + 80/40 `.page-outer-pad` padding,
- * viewport-centered. The Outline sidebar is positioned in the right gutter
- * OUTSIDE the main column via `.case-study-outline-external` (see index.css)
- * — main content stays at Home's horizontal position, sidebar sits 8px to
- * the right of the padded content edge.
- *
- * Sidebar is hidden below ~1152px viewport (where it would overlap main).
- */
 export default function CaseStudyShell({
   outline,
   nextProject,
@@ -65,10 +44,6 @@ export default function CaseStudyShell({
   hero,
   children,
 }: CaseStudyShellProps) {
-  /* Sidebar stays hidden until the TopBar scrolls out of view. A zero-height
-     sentinel is placed just below the TopBar; IntersectionObserver flips the
-     revealed state the moment that sentinel's top crosses the viewport top
-     edge (i.e. the TopBar is fully off-screen). */
   const topBarSentinelRef = useRef<HTMLDivElement>(null)
   const [outlineRevealed, setOutlineRevealed] = useState(false)
   useEffect(() => {
@@ -92,36 +67,38 @@ export default function CaseStudyShell({
         transition: 'var(--transition-theme)',
       }}
     >
-      <div className="case-study-shell" style={{ position: 'relative' }}>
-        <div
-          className="layout-content layout-content--centered page-outer-pad"
-          style={{
-            padding: 'var(--space-20) var(--space-10) var(--space-20)',
-            background: 'var(--color-surface-main)',
-            transition: 'var(--transition-theme)',
-          }}
-        >
-          <TopBar />
-          <div ref={topBarSentinelRef} aria-hidden style={{ height: 0 }} />
+      <TopBar showThemeToggle={false} breadcrumb={title ? { label: title } : undefined} />
+      <div ref={topBarSentinelRef} aria-hidden style={{ height: 0 }} />
+      <div
+        style={{
+          maxWidth: '1800px',
+          margin: '0 auto',
+          padding: '0 var(--page-inset) var(--page-inset)',
+          transition: 'var(--transition-theme)',
+        }}
+      >
 
-          {title ? (
-            <TopBlock title={title} tags={tags} overview={overview} impact={impact} description={description} topMedia={topMedia} meta={meta} belowMeta={belowMeta} />
-          ) : (
-            hero
-          )}
+        <div className="case-study-layout">
+          <div
+            className="case-study-rail"
+            style={{
+              opacity: outlineRevealed ? 1 : 0,
+              visibility: outlineRevealed ? 'visible' : 'hidden',
+              transition: 'opacity 240ms ease-out, visibility 240ms',
+            }}
+          >
+            <Outline items={outline} nextProject={nextProject} />
+          </div>
 
-          {children}
-        </div>
+          <div className="case-study-main">
+            {title ? (
+              <TopBlock title={title} tags={tags} overview={overview} impact={impact} description={description} topMedia={topMedia} meta={meta} belowMeta={belowMeta} />
+            ) : (
+              hero
+            )}
 
-        <div
-          className="case-study-outline-external"
-          style={{
-            opacity: outlineRevealed ? 1 : 0,
-            visibility: outlineRevealed ? 'visible' : 'hidden',
-            transition: 'opacity 240ms ease-out, visibility 240ms',
-          }}
-        >
-          <Outline items={outline} nextProject={nextProject} />
+            {children}
+          </div>
         </div>
       </div>
     </div>
@@ -139,12 +116,6 @@ interface TopBlockProps {
   belowMeta?: ReactNode
 }
 
-/*
- * The at-a-glance top of a case study — everything a reader should see in
- * the first viewport (title, overview + impact, media, meta) before any
- * outline section starts. Not itself a scroll target; sits above the first
- * `<section id="...">` in the page body.
- */
 function TopBlock({ title, tags, overview, impact, description, topMedia, meta, belowMeta }: TopBlockProps) {
   return (
     <div style={{ marginBottom: 'var(--space-16)' }}>

@@ -287,8 +287,8 @@ export default function About() {
           transition: 'var(--transition-theme)',
         }}
       >
-      <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: 'var(--space-20) var(--space-10) var(--space-20)', background: 'var(--color-surface-page)', transition: 'var(--transition-theme)' }}>
-        <TopBar />
+      <TopBar showThemeToggle={false} />
+      <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: '0 var(--space-10) var(--space-20)', background: 'var(--color-surface-page)', transition: 'var(--transition-theme)' }}>
 
             {/* ── Page header — h1 + description, matches the Home/Lab treatment.
                 Description uses the same 14px secondary style with var(--space-3)

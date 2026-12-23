@@ -30,15 +30,14 @@ export default function Home() {
           transition: 'var(--transition-theme)',
         }}
       >
+        <TopBar showThemeToggle={false} />
         <div
           style={{
             maxWidth: '1800px',
             margin: '0 auto',
-            padding: 'var(--page-inset)',
+            padding: '0 var(--page-inset) var(--page-inset)',
           }}
         >
-          <TopBar showThemeToggle={false} />
-
           <div className="index-layout">
             <IntroColumn />
 
