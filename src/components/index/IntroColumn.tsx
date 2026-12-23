@@ -1,22 +1,20 @@
-/**
- * Pinned left column: name and one-line positioning. Nothing else.
- *
- * ONE TYPE SIZE THROUGHOUT. The name is set at body size, not enlarged —
- * the only difference between it and the positioning line is colour.
- * See VISUAL-LANGUAGE-SPEC.md §1. Shrinking the name is what makes the
- * left column recede so the thumbnails dominate; don't scale it back up.
- *
- * The logo is NOT here — it sits top-left in TopBar, paired with the nav
- * on the right. See VISUAL-LANGUAGE-SPEC.md §1.
- */
+import type { ReactNode } from 'react'
 
-const NAME = 'Sai Vidyasri Giridharan'
+const DEFAULT_TITLE = 'Sai Vidyasri Giridharan'
 
-const POSITIONING =
+const DEFAULT_DESCRIPTION: string =
   'Product designer transforming data-heavy tools to be easy to act on ' +
   'and structure complex workflows for efficiency.'
 
-export default function IntroColumn() {
+interface IntroColumnProps {
+  title?: string
+  description?: ReactNode
+}
+
+export default function IntroColumn({
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESCRIPTION,
+}: IntroColumnProps = {}) {
   return (
     <div
       style={{
@@ -35,18 +33,18 @@ export default function IntroColumn() {
           transition: 'var(--transition-theme)',
         }}
       >
-        {NAME}
+        {title}
       </h1>
 
-      <p
+      <div
         style={{
           margin: 0,
           color: 'var(--color-text-meta)',
           transition: 'var(--transition-theme)',
         }}
       >
-        {POSITIONING}
-      </p>
+        {description}
+      </div>
     </div>
   )
 }

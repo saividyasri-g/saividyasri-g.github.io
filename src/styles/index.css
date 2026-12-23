@@ -750,24 +750,6 @@ a { text-decoration: none; }
     padding: var(--space-1) !important;
   }
 
-  /* Lab: the two flex rows collapse to a single column so all cards stack
-     vertically on phones. Desktop keeps the 2×2 top block + 1:1.8 bottom row
-     defined in Lab.tsx. */
-  .lab-cards-row {
-    flex-direction: column !important;
-  }
-
-  /* Lab bento grid — collapse from 2fr/1fr asymmetric grid to a single stacked
-     column on phones. Full-row tiles (painting) already occupy the row, so no
-     override needed for those. */
-  .lab-bento {
-    grid-template-columns: 1fr !important;
-  }
-
-  .lab-bento > * {
-    grid-column: 1 !important;
-  }
-
   /* Home: project card title scales down on narrow screens */
   .project-card-title {
     font-size: 17px !important;
@@ -806,9 +788,9 @@ a { text-decoration: none; }
   }
 }
 
-/* ── Work / Lab index layout ──────────────────────────────────────────
-   Intro column pinned left, project grid right. Aligned rows, not masonry.
-   Geometry tokens live in tokens.css. See VISUAL-LANGUAGE-SPEC.md §1. */
+/* ── Work / Lab / About index layout ─────────────────────────────────
+   Intro column pinned left, main content right. Geometry tokens live in
+   tokens.css. See VISUAL-LANGUAGE-SPEC.md §1. */
 
 .index-layout {
   display: grid;
@@ -822,9 +804,22 @@ a { text-decoration: none; }
   gap: var(--index-row-gap) var(--index-gutter);
 }
 
-/* Lab runs three columns; Work runs two. */
-.index-grid--lab {
-  grid-template-columns: repeat(3, 1fr);
+/* Lab masonry — two independent columns, items round-robin for stagger. */
+.masonry-grid {
+  display: flex;
+  gap: var(--index-gutter);
+  align-items: flex-start;
+}
+
+.masonry-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--index-row-gap);
+}
+
+.masonry-item {
+  width: 100%;
 }
 
 @media (width <= 1000px) {
@@ -833,49 +828,12 @@ a { text-decoration: none; }
     gap: var(--index-row-gap);
   }
 
-  .index-grid,
-  .index-grid--lab {
+  .index-grid {
     grid-template-columns: 1fr;
   }
-}
 
-/* Keyboard focus — the index is all links, and some reviewers tab. */
-.index-grid a:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: var(--radius-md);
-}
-
-/* ── Work / Lab index layout ──────────────────────────────────────────
-   Intro column pinned left, project grid right. Aligned rows, not masonry.
-   Geometry tokens live in tokens.css. See VISUAL-LANGUAGE-SPEC.md §1. */
-
-.index-layout {
-  display: grid;
-  grid-template-columns: var(--index-intro-width) 1fr;
-  gap: var(--index-intro-gap);
-}
-
-.index-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--index-row-gap) var(--index-gutter);
-}
-
-/* Lab runs three columns; Work runs two. */
-.index-grid--lab {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-@media (width <= 1000px) {
-  .index-layout {
-    grid-template-columns: 1fr;
-    gap: var(--index-row-gap);
-  }
-
-  .index-grid,
-  .index-grid--lab {
-    grid-template-columns: 1fr;
+  .masonry-grid {
+    flex-direction: column;
   }
 }
 
@@ -886,7 +844,8 @@ a { text-decoration: none; }
 }
 
 /* Keyboard focus — the index is all links, and some reviewers tab. */
-.index-grid a:focus-visible {
+.index-grid a:focus-visible,
+.masonry-grid a:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: var(--radius-md);
