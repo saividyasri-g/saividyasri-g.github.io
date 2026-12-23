@@ -4,12 +4,10 @@ import HoloAvatar from '../components/HoloAvatar'
 import TopBar from '../components/layout/TopBar'
 import MediaCard from '../components/ui/MediaCard'
 import Footer from '../components/ui/Footer'
+import IntroColumn from '../components/index/IntroColumn'
 import PageEntry from '../components/motion/PageEntry'
 import Reveal from '../components/motion/Reveal'
 
-/** Inline text link with a dotted underline and a small autoplay-loop video
- *  popup that follows the cursor while hovered. Popup is fixed-positioned so it
- *  overlays layout; pointer-events disabled so it doesn't steal hover. */
 function HoverVideoLink({ href, src, children }: { href: string; src: string; children: ReactNode }) {
   const [hover, setHover] = useState(false)
   const [pos, setPos] = useState({ x: 0, y: 0 })
@@ -115,14 +113,10 @@ const values = [
 ]
 
 function SectionHeader({ label }: { label: string }) {
-  /* Small-page-heading treatment: sentence case, 16px, weight 500, title color,
-     no letter-spacing, no border-bottom. Slightly taller than body copy so the
-     three About sub-sections (Toolkit / Ethics / Current values) read as
-     distinct rest points as you scroll. */
   return (
     <h2
       style={{
-        margin: `0 0 var(--space-6)`,
+        margin: '0 0 var(--space-6)',
         fontFamily: 'var(--font-sans)',
         fontSize: 'var(--text-base)',
         fontWeight: 500,
@@ -160,7 +154,7 @@ function IconCard({
         border: `0.6px solid ${hovered ? 'var(--color-border-hair-hover)' : 'var(--color-border-hair)'}`,
         padding: '20px',
         cursor: 'default',
-        transition: `var(--transition-theme), border-color var(--duration-fast) var(--ease-standard)`,
+        transition: 'var(--transition-theme), border-color var(--duration-fast) var(--ease-standard)',
       }}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
@@ -181,7 +175,7 @@ function IconCard({
             height: '100%',
             objectFit: 'contain',
             transform: hovered ? 'scale(1.12)' : 'scale(1)',
-            transition: `transform var(--duration-hover) var(--ease-standard)`,
+            transition: 'transform var(--duration-hover) var(--ease-standard)',
           }}
         />
       </div>
@@ -232,7 +226,7 @@ function ValueCard({
         border: `0.6px solid ${hovered ? 'var(--color-border-hair-hover)' : 'var(--color-border-hair)'}`,
         padding: '20px',
         cursor: 'default',
-        transition: `var(--transition-theme), border-color var(--duration-fast) var(--ease-standard)`,
+        transition: 'var(--transition-theme), border-color var(--duration-fast) var(--ease-standard)',
       }}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
@@ -264,21 +258,46 @@ function ValueCard({
   )
 }
 
+const bio: React.CSSProperties = {
+  fontSize: 'var(--text-base)',
+  lineHeight: 1.6,
+  fontWeight: 400,
+  color: 'var(--color-text-secondary)',
+  margin: 'var(--space-2) 0 var(--space-4)',
+  transition: 'var(--transition-theme)',
+}
+
+const aboutDescription = (
+  <>
+    <p style={{ margin: 0 }}>
+      Product Designer based in San Francisco Bay Area.
+    </p>
+    <p style={{ margin: 'var(--space-1) 0 0' }}>
+      Get in touch via{' '}
+      <a
+        href="https://www.linkedin.com/in/sai-vidyasri-giridharan-a98270146/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-link"
+      >
+        LinkedIn
+      </a>
+      {' '}or{' '}
+      <a
+        href="mailto:vidya1997@gmail.com"
+        className="text-link"
+      >
+        email
+      </a>
+      .
+    </p>
+  </>
+)
+
 export default function About() {
   const [toolkitHover, setToolkitHover] = useState<number | null>(null)
   const [principlesHover, setPrinciplesHover] = useState<number | null>(null)
   const [valuesHover, setValuesHover] = useState<number | null>(null)
-
-  /* Treat the About bio like the intro description on Home/Lab: 14px, same
-     secondary color and comfortable line-height. */
-  const bio: React.CSSProperties = {
-    fontSize: 'var(--text-base)',
-    lineHeight: 1.6,
-    fontWeight: 400,
-    color: 'var(--color-text-secondary)',
-    margin: 'var(--space-2) 0 var(--space-4)',
-    transition: 'var(--transition-theme)',
-  }
 
   return (
     <>
@@ -289,227 +308,172 @@ export default function About() {
           transition: 'var(--transition-theme)',
         }}
       >
-      <TopBar showThemeToggle={false} />
-      <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: '0 var(--space-10) var(--space-20)', background: 'var(--color-surface-page)', transition: 'var(--transition-theme)' }}>
-
+        <TopBar showThemeToggle={false} />
+        <div
+          style={{
+            maxWidth: '1800px',
+            margin: '0 auto',
+            padding: '0 var(--page-inset) var(--page-inset)',
+          }}
+        >
+          <div className="index-layout">
             <PageEntry>
-            <h1
-              style={{
-                fontSize: 'var(--text-md)',
-                lineHeight: 1.2,
-                fontWeight: 600,
-                margin: 0,
-                color: 'var(--color-text-title)',
-                transition: 'var(--transition-theme)',
-              }}
-            >
-              About
-            </h1>
-            <p
-              style={{
-                fontSize: 'var(--text-base)',
-                lineHeight: 1.6,
-                fontWeight: 400,
-                color: 'var(--color-text-meta)',
-                margin: 'var(--space-3) 0 0',
-                transition: 'var(--transition-theme)',
-              }}
-            >
-              Hey there! My name is Sai. I'm a Product Designer based in San Francisco Bay Area.
-            </p>
-
-            {/* Connect line — inline underlined hyperlinks reading as one sentence
-                that continues from the description above. No pill/hover chrome,
-                no icons, no copy button. */}
-            <p
-              style={{
-                fontFamily: 'var(--font-sans)',
-                fontSize: 'var(--text-base)',
-                lineHeight: 1.5,
-                color: 'var(--color-text-meta)',
-                margin: 'var(--space-1) 0 0',
-                transition: 'var(--transition-theme)',
-              }}
-            >
-              Get in touch via{' '}
-              <a
-                href="https://www.linkedin.com/in/sai-vidyasri-giridharan-a98270146/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
-              >
-                LinkedIn
-              </a>
-              {' '}or{' '}
-              <a
-                href="mailto:vidya1997@gmail.com"
-                className="text-link"
-              >
-                email
-              </a>
-              .
-            </p>
+              <IntroColumn title="About" description={aboutDescription} />
             </PageEntry>
 
-            {/* ── Two-column intro: identity card left, bio right.
-                64px top gap from the header block per annotation. ── */}
-            <Reveal>
-            <div
-              className="about-intro-grid"
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '300px minmax(0, 1fr)',
-                columnGap: 'var(--space-5)',
-                rowGap: 'var(--space-10)',
-                alignItems: 'start',
-                marginTop: 'var(--space-16)',
-                marginBottom: 'var(--space-16)',
-              }}
-            >
-              {/* Left column — identity card. Sticky-then-releases: pins at
-                  top: var(--space-20) while the grid parent is in view. */}
-              <MediaCard
-                className="about-identity-card"
+            <div>
+              <Reveal>
+              <div
+                className="about-intro-grid"
                 style={{
-                  position: 'sticky',
-                  top: 'var(--space-20)',
+                  display: 'grid',
+                  gridTemplateColumns: '300px minmax(0, 1fr)',
+                  columnGap: 'var(--space-5)',
+                  rowGap: 'var(--space-10)',
+                  alignItems: 'start',
+                  marginBottom: 'var(--space-16)',
                 }}
-                innerStyle={{ aspectRatio: '1 / 1', position: 'relative' }}
-                contentAfter={
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--space-2)', padding: '0 var(--space-1)' }}>
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-sans)',
-                        fontSize: 'var(--text-sm)',
-                        fontWeight: 300,
-                        lineHeight: 1.5,
-                        color: 'var(--color-text-meta)',
-                        transition: 'var(--transition-theme)',
-                      }}
-                    >
-                      Sai Vidyasri Giridharan
-                    </span>
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-sans)',
-                        fontSize: 'var(--text-sm)',
-                        fontWeight: 300,
-                        lineHeight: 1.5,
-                        color: 'var(--color-text-meta)',
-                        transition: 'var(--transition-theme)',
-                      }}
-                    >
-                      she/her
-                    </span>
-                  </div>
-                }
               >
-                <HoloAvatar />
-              </MediaCard>
+                <MediaCard
+                  className="about-identity-card"
+                  style={{
+                    position: 'sticky',
+                    top: 'var(--space-20)',
+                  }}
+                  innerStyle={{ aspectRatio: '1 / 1', position: 'relative' }}
+                  contentAfter={
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--space-2)', padding: '0 var(--space-1)' }}>
+                      <span
+                        style={{
+                          fontFamily: 'var(--font-sans)',
+                          fontSize: 'var(--text-sm)',
+                          fontWeight: 300,
+                          lineHeight: 1.5,
+                          color: 'var(--color-text-meta)',
+                          transition: 'var(--transition-theme)',
+                        }}
+                      >
+                        Sai Vidyasri Giridharan
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: 'var(--font-sans)',
+                          fontSize: 'var(--text-sm)',
+                          fontWeight: 300,
+                          lineHeight: 1.5,
+                          color: 'var(--color-text-meta)',
+                          transition: 'var(--transition-theme)',
+                        }}
+                      >
+                        she/her
+                      </span>
+                    </div>
+                  }
+                >
+                  <HoloAvatar />
+                </MediaCard>
 
-              {/* Right column — bio. */}
-              <section>
-                <p style={bio}>
-                  I design end-to-end digital product solutions to be intuitive. Along the way,
-                  I like having a good time with the people I build them with.
-                  I studied biotechnology &amp; bioinformatics. Before design, I was an analyst in
-                  pharmaceutical R&amp;D, where I helped build{' '}
-                  <HoverVideoLink href="https://seewise.us/index.html" src="/lab/seewise.mp4">
-                    seewise
-                  </HoverVideoLink>{' '}
-                  &mdash; a tool to manage and visualise clinical trial data. That was my window into
-                  UX &amp; design.
-                </p>
-                <p style={{ ...bio, margin: 0 }}>
-                  Outside of work, I enjoy exploring new recipes, watching cooking videos, doodling
-                  comics from my childhood, reading, and occasionally painting. I&rsquo;m learning to
-                  grow into adulthood while keeping my inner child alive.
-                </p>
+                <section>
+                  <p style={bio}>
+                    I design end-to-end digital product solutions to be intuitive. Along the way,
+                    I like having a good time with the people I build them with.
+                    I studied biotechnology &amp; bioinformatics. Before design, I was an analyst in
+                    pharmaceutical R&amp;D, where I helped build{' '}
+                    <HoverVideoLink href="https://seewise.us/index.html" src="/lab/seewise.mp4">
+                      seewise
+                    </HoverVideoLink>{' '}
+                    &mdash; a tool to manage and visualise clinical trial data. That was my window into
+                    UX &amp; design.
+                  </p>
+                  <p style={{ ...bio, margin: 0 }}>
+                    Outside of work, I enjoy exploring new recipes, watching cooking videos, doodling
+                    comics from my childhood, reading, and occasionally painting. I&rsquo;m learning to
+                    grow into adulthood while keeping my inner child alive.
+                  </p>
+                </section>
+              </div>
+              </Reveal>
+
+              <Reveal>
+              <section style={{ marginBottom: '60px' }}>
+                <SectionHeader label="My Toolkit" />
+                <div
+                  className="about-card-grid-2"
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr',
+                    gap: '20px',
+                  }}
+                >
+                  {toolkit.map((item, i) => (
+                    <IconCard
+                      key={item.title}
+                      icon={item.icon}
+                      title={item.title}
+                      desc={item.desc}
+                      hovered={toolkitHover === i}
+                      onEnter={() => setToolkitHover(i)}
+                      onLeave={() => setToolkitHover(null)}
+                    />
+                  ))}
+                </div>
               </section>
+              </Reveal>
+
+              <Reveal>
+              <section style={{ marginBottom: '60px' }}>
+                <SectionHeader label="Ethics & Principles" />
+                <div
+                  className="about-card-grid-3"
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(3, 1fr)',
+                    gap: '20px',
+                  }}
+                >
+                  {principles.map((item, i) => (
+                    <IconCard
+                      key={item.title}
+                      icon={item.icon}
+                      title={item.title}
+                      desc={item.desc}
+                      hovered={principlesHover === i}
+                      onEnter={() => setPrinciplesHover(i)}
+                      onLeave={() => setPrinciplesHover(null)}
+                      iconSize={64}
+                    />
+                  ))}
+                </div>
+              </section>
+              </Reveal>
+
+              <Reveal>
+              <section style={{ marginBottom: '24px' }}>
+                <SectionHeader label="Current Values" />
+                <div
+                  className="about-card-grid-3"
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(3, 1fr)',
+                    gap: '20px',
+                  }}
+                >
+                  {values.map((item, i) => (
+                    <ValueCard
+                      key={item.title}
+                      title={item.title}
+                      desc={item.desc}
+                      hovered={valuesHover === i}
+                      onEnter={() => setValuesHover(i)}
+                      onLeave={() => setValuesHover(null)}
+                    />
+                  ))}
+                </div>
+              </section>
+              </Reveal>
             </div>
-            </Reveal>
-
-            <Reveal>
-            <section style={{ marginBottom: '60px' }}>
-              <SectionHeader label="My Toolkit" />
-              <div
-                className="about-card-grid-2"
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: '1fr 1fr',
-                  gap: '20px',
-                }}
-              >
-                {toolkit.map((item, i) => (
-                  <IconCard
-                    key={item.title}
-                    icon={item.icon}
-                    title={item.title}
-                    desc={item.desc}
-                    hovered={toolkitHover === i}
-                    onEnter={() => setToolkitHover(i)}
-                    onLeave={() => setToolkitHover(null)}
-
-                  />
-                ))}
-              </div>
-            </section>
-            </Reveal>
-
-            <Reveal>
-            <section style={{ marginBottom: '60px' }}>
-              <SectionHeader label="Ethics & Principles" />
-              <div
-                className="about-card-grid-3"
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(3, 1fr)',
-                  gap: '20px',
-                }}
-              >
-                {principles.map((item, i) => (
-                  <IconCard
-                    key={item.title}
-                    icon={item.icon}
-                    title={item.title}
-                    desc={item.desc}
-                    hovered={principlesHover === i}
-                    onEnter={() => setPrinciplesHover(i)}
-                    onLeave={() => setPrinciplesHover(null)}
-                    iconSize={64}
-                  />
-                ))}
-              </div>
-            </section>
-            </Reveal>
-
-            <Reveal>
-            <section style={{ marginBottom: '24px' }}>
-              <SectionHeader label="Current Values" />
-              <div
-                className="about-card-grid-3"
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(3, 1fr)',
-                  gap: '20px',
-                }}
-              >
-                {values.map((item, i) => (
-                  <ValueCard
-                    key={item.title}
-                    title={item.title}
-                    desc={item.desc}
-                    hovered={valuesHover === i}
-                    onEnter={() => setValuesHover(i)}
-                    onLeave={() => setValuesHover(null)}
-
-                  />
-                ))}
-              </div>
-            </section>
-            </Reveal>
-
-      </div>
+          </div>
+        </div>
       </div>
       <Footer />
     </>
