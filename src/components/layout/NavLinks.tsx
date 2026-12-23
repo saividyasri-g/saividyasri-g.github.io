@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { ArrowIcon } from '../ui/ArrowIcon'
 
 interface NavItem {
@@ -34,7 +34,11 @@ const linkStyle: React.CSSProperties = {
 
 const baseClass = 'nav-link'
 
+const nonWorkPaths = ['/lab', '/about', '/palette']
+
 export default function NavLinks() {
+  const { pathname } = useLocation()
+
   return (
     <>
       {navItems.map(item => {
@@ -58,14 +62,18 @@ export default function NavLinks() {
             </a>
           )
         }
+
+        const isWork = item.to === '/'
+        const active = isWork
+          ? !nonWorkPaths.some(p => pathname.startsWith(p))
+          : pathname.startsWith(item.to)
+
         return (
           <NavLink
             key={item.label}
             to={item.to}
             end
-            className={({ isActive }) =>
-              [baseClass, (!item.noActive && isActive) ? 'nav--active' : ''].filter(Boolean).join(' ')
-            }
+            className={[baseClass, (!item.noActive && active) ? 'nav--active' : ''].filter(Boolean).join(' ')}
             style={linkStyle}
           >
             <span className="fill-btn-label" style={{ position: 'relative', zIndex: 1 }}>

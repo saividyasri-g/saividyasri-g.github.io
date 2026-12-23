@@ -300,8 +300,8 @@ export default function Lab() {
           transition: 'var(--transition-theme)',
         }}
       >
-      <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: 'var(--space-20) var(--space-10) var(--space-20)', background: 'var(--color-surface-page)', transition: 'var(--transition-theme)' }}>
-        <TopBar showThemeToggle={false} />
+      <TopBar showThemeToggle={false} />
+      <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: '0 var(--space-10) var(--space-20)', background: 'var(--color-surface-page)', transition: 'var(--transition-theme)' }}>
         <h1
           style={{
             fontSize: 'var(--text-md)',

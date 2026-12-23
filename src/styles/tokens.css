@@ -138,6 +138,7 @@
   --color-toggle-track: var(--primitive-light-toggle-track);
   --color-stripe-a: var(--primitive-light-stripe-a);
   --color-stripe-b: var(--primitive-light-stripe-b);
+  --color-surface-bar: color-mix(in srgb, var(--color-surface-page) 80%, transparent);
   --color-scrim-lightbox: rgb(20 22 26 / 55%);
 
   /* REPLACE-ME accent — deliberately loud so accidental ship is impossible */
@@ -175,6 +176,7 @@
   --color-toggle-track: var(--primitive-dark-toggle-track);
   --color-stripe-a: var(--primitive-dark-stripe-a);
   --color-stripe-b: var(--primitive-dark-stripe-b);
+  --color-surface-bar: color-mix(in srgb, var(--color-surface-page) 80%, transparent);
   --color-scrim-lightbox: rgb(0 0 0 / 82%);
 }
 
@@ -295,8 +297,15 @@
   --content-width-media-max: 920px;
   --content-width-outline: 200px;
 
+  /* Top bar */
+  --top-bar-height: 56px;
+  --top-bar-blur: 12px;
+
   /* Footer */
   --footer-height: 56px;
+
+  /* Content measure — running body paragraphs only */
+  --content-measure: 34em;
 
   /* Badge tracking */
   --tracking-badge-label: var(--primitive-tracking-badge-label);
