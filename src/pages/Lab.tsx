@@ -3,6 +3,8 @@ import HoloAvatar from '../components/HoloAvatar'
 import TopBar from '../components/layout/TopBar'
 import MediaCard from '../components/ui/MediaCard'
 import Footer from '../components/ui/Footer'
+import PageEntry from '../components/motion/PageEntry'
+import Reveal from '../components/motion/Reveal'
 
 interface LabTile {
   desc: string
@@ -302,6 +304,7 @@ export default function Lab() {
       >
       <TopBar showThemeToggle={false} />
       <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: '0 var(--space-10) var(--space-20)', background: 'var(--color-surface-page)', transition: 'var(--transition-theme)' }}>
+        <PageEntry>
         <h1
           style={{
             fontSize: 'var(--text-md)',
@@ -327,9 +330,6 @@ export default function Lab() {
           In-progress experiments, agents I've built through AI-assisted coding, and a few things I make by hand.
         </p>
 
-        {/* Experimental-links line — inline underlined hyperlinks reading as one
-            sentence that continues from the description above. No pill/hover
-            chrome, no icons. 64px bottom gap preserves the header→grid rhythm. */}
         <p
           style={{
             fontFamily: 'var(--font-sans)',
@@ -360,6 +360,7 @@ export default function Lab() {
           </a>
           .
         </p>
+        </PageEntry>
 
         {/* Bento grid — 6 equal columns so full-width, half-width, and 2/3-width
             slots all divide cleanly. Every tile is 16/10 aspect so heights within
@@ -378,16 +379,12 @@ export default function Lab() {
             alignItems: 'stretch',
           }}
         >
-          {/* Row 1 — Course Compass full width */}
-          <div style={{ gridColumn: '1 / -1' }}><LabCard tile={courseCompassTile} /></div>
-          {/* Row 2 — Hologram (1/3) + Screenprint (2/3) */}
-          <div style={{ gridColumn: 'span 2' }}><LabCard tile={holoTile} /></div>
-          <div style={{ gridColumn: 'span 4' }}><LabCard tile={screenprintTile} /></div>
-          {/* Row 3 — Scraper full width */}
-          <div style={{ gridColumn: '1 / -1' }}><LabCard tile={scraperAgentTile} /></div>
-          {/* Row 4 — Instagram + Painting, equal halves */}
-          <div style={{ gridColumn: 'span 3' }}><LabCard tile={comicsTile} /></div>
-          <div style={{ gridColumn: 'span 3' }}><LabCard tile={paintingTile} /></div>
+          <Reveal delay={0 * 0.07} style={{ gridColumn: '1 / -1' }}><LabCard tile={courseCompassTile} /></Reveal>
+          <Reveal delay={1 * 0.07} style={{ gridColumn: 'span 2' }}><LabCard tile={holoTile} /></Reveal>
+          <Reveal delay={2 * 0.07} style={{ gridColumn: 'span 4' }}><LabCard tile={screenprintTile} /></Reveal>
+          <Reveal delay={3 * 0.07} style={{ gridColumn: '1 / -1' }}><LabCard tile={scraperAgentTile} /></Reveal>
+          <Reveal delay={4 * 0.07} style={{ gridColumn: 'span 3' }}><LabCard tile={comicsTile} /></Reveal>
+          <Reveal delay={5 * 0.07} style={{ gridColumn: 'span 3' }}><LabCard tile={paintingTile} /></Reveal>
         </div>
       </div>
       </div>

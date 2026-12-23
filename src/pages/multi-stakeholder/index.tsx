@@ -10,16 +10,17 @@ import {
   ScenarioGroup,
   SectionDivider,
 } from '../../components/case-study'
+import Reveal from '../../components/motion/Reveal'
 
 const outlineItems = [
-  { id: 'context',         num: '', label: 'Context' },
-  { id: 'why-it-mattered', num: '', label: 'Why it mattered' },
-  { id: 'scenario-01',     num: '', label: 'Problem · Solution 1' },
-  { id: 'scenario-02',     num: '', label: 'Problem · Solution 2' },
-  { id: 'scenario-03',     num: '', label: 'Problem · Solution 3' },
-  { id: 'impact',          num: '', label: 'Impact' },
-  { id: 'learnings',       num: '', label: 'Learnings' },
-  { id: 'differently',     num: '', label: 'Do Differently' },
+  { id: 'context',         label: 'Context' },
+  { id: 'why-it-mattered', label: 'Why it mattered' },
+  { id: 'scenario-01',     label: 'Problem · Solution 1' },
+  { id: 'scenario-02',     label: 'Problem · Solution 2' },
+  { id: 'scenario-03',     label: 'Problem · Solution 3' },
+  { id: 'impact',          label: 'Impact' },
+  { id: 'learnings',       label: 'Learnings' },
+  { id: 'differently',     label: 'Do Differently' },
 ]
 
 /* ── Inline helpers ───────────────────────────────────── */
@@ -135,6 +136,7 @@ export default function MultiStakeholder() {
             {/* ════════════════════════════════════════ */}
             {/* 01 CONTEXT                              */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="context" style={sectionStyle}>
               <Block
                 eyebrow="Context"
@@ -160,10 +162,12 @@ export default function MultiStakeholder() {
                 </p>
               </Block>
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* WHY IT MATTERED                         */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="why-it-mattered" style={sectionStyle}>
               <Block
                 eyebrow="Why it mattered"
@@ -174,10 +178,12 @@ export default function MultiStakeholder() {
                 </p>
               </Block>
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* SCENARIO 01 — CHECK-IN HANDOFF          */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <ScenarioGroup id="scenario-01">
 
               <Block
@@ -206,10 +212,12 @@ export default function MultiStakeholder() {
               />
 
             </ScenarioGroup>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* SCENARIO 02 — TECHNICIAN STATUS         */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <ScenarioGroup id="scenario-02">
 
               <Block
@@ -250,10 +258,12 @@ export default function MultiStakeholder() {
               />
 
             </ScenarioGroup>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* SCENARIO 03 — CHECKOUT HANDOFF          */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <ScenarioGroup id="scenario-03">
 
               <Block
@@ -282,10 +292,12 @@ export default function MultiStakeholder() {
               />
 
             </ScenarioGroup>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* IMPACT                                  */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="impact" style={sectionStyle}>
               <SectionDivider label="Impact" />
               <h2 style={h2Style}>Coordination overhead reduced across every vehicle's journey.</h2>
@@ -301,10 +313,12 @@ export default function MultiStakeholder() {
                 </ImpactItem>
               </div>
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* LEARNINGS                               */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="learnings" style={sectionStyle}>
               <SectionDivider label="Learnings" />
               <Learning>
@@ -315,10 +329,12 @@ export default function MultiStakeholder() {
               </p>
               <TbdCallout>Expand with your own synthesis. What surprised you about multi-role design that single-user design didn't prepare you for?</TbdCallout>
             </section>
+            </Reveal>
 
             {/* ════════════════════════════════════════ */}
             {/* WHAT I'D DO DIFFERENTLY                 */}
             {/* ════════════════════════════════════════ */}
+            <Reveal>
             <section id="differently" style={sectionStyle}>
               <SectionDivider label="What I'd do differently" />
               <h2 style={h2Style}>
@@ -329,6 +345,7 @@ export default function MultiStakeholder() {
               </p>
               <TbdCallout>Add any other reflections — on scope, on stakeholder buy-in, on what you would have pushed for earlier.</TbdCallout>
             </section>
+            </Reveal>
 
     </CaseStudyShell>
   )

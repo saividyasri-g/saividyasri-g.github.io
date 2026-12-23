@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import {
   CaseStudyShell,
-  CaseStudyNav,
   sectionStyle,
   pStyle,
   eyebrowStyle,
@@ -9,13 +8,14 @@ import {
   Block,
   ZoomableImage,
 } from '../../components/case-study'
+import Reveal from '../../components/motion/Reveal'
 
 const outlineItems = [
-  { id: 'buying-journey',     num: '', label: 'Research & Discovery' },
-  { id: 'pricing',            num: '', label: 'Pricing Problem' },
-  { id: 'competitive-audit',  num: '', label: 'Intake Problem' },
-  { id: 'intake-flow',        num: '', label: 'Concept Design' },
-  { id: 'validation-plan',    num: '', label: 'Testing Plan & Strategy' },
+  { id: 'buying-journey',     label: 'Research & Discovery' },
+  { id: 'pricing',            label: 'Pricing Problem' },
+  { id: 'competitive-audit',  label: 'Intake Problem' },
+  { id: 'intake-flow',        label: 'Concept Design' },
+  { id: 'validation-plan',    label: 'Testing Plan & Strategy' },
 ]
 
 /*
@@ -191,6 +191,7 @@ export default function AiInferenceTools() {
               {/* ════════════════════════════════════════ */}
               {/* BUYING JOURNEY                          */}
               {/* ════════════════════════════════════════ */}
+              <Reveal>
               <section id="buying-journey" style={sectionStyle}>
                 <Block
                   eyebrow="Research & Discovery"
@@ -227,10 +228,12 @@ export default function AiInferenceTools() {
                   </Note>
                 </Block>
               </section>
+              </Reveal>
 
               {/* ════════════════════════════════════════ */}
               {/* PRICING                                 */}
               {/* ════════════════════════════════════════ */}
+              <Reveal>
               <section id="pricing" style={sectionStyle}>
                 <Block
                   eyebrow="Pricing Problem"
@@ -260,10 +263,12 @@ export default function AiInferenceTools() {
                   </Note>
                 </Block>
               </section>
+              </Reveal>
 
               {/* ════════════════════════════════════════ */}
               {/* COMPETITIVE AUDIT                       */}
               {/* ════════════════════════════════════════ */}
+              <Reveal>
               <section id="competitive-audit" style={sectionStyle}>
                 <Block
                   eyebrow="Intake Problem"
@@ -300,10 +305,12 @@ export default function AiInferenceTools() {
                   </Note>
                 </Block>
               </section>
+              </Reveal>
 
               {/* ════════════════════════════════════════ */}
               {/* INTAKE FLOW                              */}
               {/* ════════════════════════════════════════ */}
+              <Reveal>
               <section id="intake-flow" style={sectionStyle}>
                 <Block
                   eyebrow="Concept Design"
@@ -340,10 +347,12 @@ export default function AiInferenceTools() {
                   </div>
                 </Block>
               </section>
+              </Reveal>
 
               {/* ════════════════════════════════════════ */}
               {/* VALIDATION PLAN                          */}
               {/* ════════════════════════════════════════ */}
+              <Reveal>
               <section id="validation-plan" style={sectionStyle}>
                 <Block
                   eyebrow="Testing Plan & Strategy"
@@ -416,8 +425,7 @@ export default function AiInferenceTools() {
                   </div>
                 </Block>
               </section>
-
-              <CaseStudyNav next={{ title: 'Vehicle Service Management Tools', href: '#/hmc' }} />
+              </Reveal>
 
     </CaseStudyShell>
   )

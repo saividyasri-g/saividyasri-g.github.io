@@ -2,6 +2,8 @@ import Footer from '../components/ui/Footer'
 import TopBar from '../components/layout/TopBar'
 import IntroColumn from '../components/index/IntroColumn'
 import ProjectCard from '../components/index/ProjectCard'
+import PageEntry from '../components/motion/PageEntry'
+import Reveal from '../components/motion/Reveal'
 import { gridProjects } from '../content/projects'
 
 /**
@@ -39,11 +41,15 @@ export default function Home() {
           }}
         >
           <div className="index-layout">
-            <IntroColumn />
+            <PageEntry>
+              <IntroColumn />
+            </PageEntry>
 
             <div className="index-grid">
-              {gridProjects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
+              {gridProjects.map((project, i) => (
+                <Reveal key={project.slug} delay={i * 0.07}>
+                  <ProjectCard project={project} />
+                </Reveal>
               ))}
             </div>
           </div>

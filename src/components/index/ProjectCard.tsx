@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   captionParts,
@@ -6,6 +6,7 @@ import {
   thumbnailSrc,
   type Project,
 } from '../../content/projects'
+import useReducedMotion from '../../hooks/useReducedMotion'
 
 /**
  * One project on the Work grid: thumbnail, then caption beneath it.
@@ -28,8 +29,7 @@ const mediaStyle = (hovered: boolean) => ({
   display: 'block',
   width: '100%',
   aspectRatio: '16 / 9',
-  objectFit: 'cover' as const,
-  objectPosition: 'top left',
+  objectFit: 'fill' as const,
   borderRadius: 'var(--radius-md)',
   border: '1px solid var(--color-border-hair)',
   background: 'var(--color-surface-card)',
@@ -38,26 +38,6 @@ const mediaStyle = (hovered: boolean) => ({
     ? 'var(--color-border-hair-hover)'
     : 'var(--color-border-hair)',
 })
-
-/**
- * Honours prefers-reduced-motion. Thumbnails autoplay by default, so this
- * is an accessibility requirement, not a nicety — some of the design orgs
- * this portfolio targets will check it. The poster frames exist anyway and
- * double as the fallback for slow connections and failed video loads.
- */
-function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false)
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setReduced(mq.matches)
-    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches)
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
-
-  return reduced
-}
 
 function Thumbnail({ project, hovered }: { project: Project; hovered: boolean }) {
   const src = thumbnailSrc(project)

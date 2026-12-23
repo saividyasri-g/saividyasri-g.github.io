@@ -4,6 +4,8 @@ import HoloAvatar from '../components/HoloAvatar'
 import TopBar from '../components/layout/TopBar'
 import MediaCard from '../components/ui/MediaCard'
 import Footer from '../components/ui/Footer'
+import PageEntry from '../components/motion/PageEntry'
+import Reveal from '../components/motion/Reveal'
 
 /** Inline text link with a dotted underline and a small autoplay-loop video
  *  popup that follows the cursor while hovered. Popup is fixed-positioned so it
@@ -290,9 +292,7 @@ export default function About() {
       <TopBar showThemeToggle={false} />
       <div className="layout-content layout-content--centered page-outer-pad" style={{ padding: '0 var(--space-10) var(--space-20)', background: 'var(--color-surface-page)', transition: 'var(--transition-theme)' }}>
 
-            {/* ── Page header — h1 + description, matches the Home/Lab treatment.
-                Description uses the same 14px secondary style with var(--space-3)
-                top margin per the annotated About frame. ── */}
+            <PageEntry>
             <h1
               style={{
                 fontSize: 'var(--text-md)',
@@ -349,9 +349,11 @@ export default function About() {
               </a>
               .
             </p>
+            </PageEntry>
 
             {/* ── Two-column intro: identity card left, bio right.
                 64px top gap from the header block per annotation. ── */}
+            <Reveal>
             <div
               className="about-intro-grid"
               style={{
@@ -425,8 +427,9 @@ export default function About() {
                 </p>
               </section>
             </div>
+            </Reveal>
 
-            {/* ── Toolkit ── */}
+            <Reveal>
             <section style={{ marginBottom: '60px' }}>
               <SectionHeader label="My Toolkit" />
               <div
@@ -451,8 +454,9 @@ export default function About() {
                 ))}
               </div>
             </section>
+            </Reveal>
 
-            {/* ── Ethics & Principles ── */}
+            <Reveal>
             <section style={{ marginBottom: '60px' }}>
               <SectionHeader label="Ethics & Principles" />
               <div
@@ -477,8 +481,9 @@ export default function About() {
                 ))}
               </div>
             </section>
+            </Reveal>
 
-            {/* ── Current Values ── */}
+            <Reveal>
             <section style={{ marginBottom: '24px' }}>
               <SectionHeader label="Current Values" />
               <div
@@ -502,6 +507,7 @@ export default function About() {
                 ))}
               </div>
             </section>
+            </Reveal>
 
       </div>
       </div>
