@@ -1,50 +1,71 @@
-import type { ReactNode } from 'react'
-
-const DEFAULT_TITLE = 'Sai Vidyasri Giridharan'
-
-const DEFAULT_DESCRIPTION: string =
-  'Product designer transforming data-heavy tools to be easy to act on ' +
-  'and structure complex workflows for efficiency.'
-
-interface IntroColumnProps {
-  title?: string
-  description?: ReactNode
-}
-
-export default function IntroColumn({
-  title = DEFAULT_TITLE,
-  description = DEFAULT_DESCRIPTION,
-}: IntroColumnProps = {}) {
+export default function IntroColumn() {
   return (
     <div
       style={{
-        fontSize: 'var(--text-sm)',
-        lineHeight: 'var(--leading-small)',
-        letterSpacing: 'var(--tracking-small)',
+        fontSize: 'var(--text-base)',
+        lineHeight: 'var(--leading-body)',
+        letterSpacing: 'var(--tracking-body)',
       }}
     >
-      <h1
-        style={{
-          margin: '0 0 var(--space-2)',
-          fontSize: 'inherit',
-          fontWeight: 400,
-          lineHeight: 'inherit',
-          color: 'var(--color-text-title)',
-          transition: 'var(--transition-theme)',
-        }}
-      >
-        {title}
-      </h1>
-
-      <div
+      <p
         style={{
           margin: 0,
           color: 'var(--color-text-meta)',
           transition: 'var(--transition-theme)',
         }}
       >
-        {description}
-      </div>
+        I&rsquo;m{' '}
+        <span
+          style={{
+            color: 'var(--color-text-title)',
+            transition: 'var(--transition-theme)',
+          }}
+        >
+          Sai Vidyasri Giridharan
+        </span>
+        , a data analyst turned product designer. I bring clarity to complex,
+        data-dense problems.
+        <br />
+        Based in the San Francisco Bay Area.
+      </p>
+
+      <nav
+        aria-label="Get in touch"
+        className="intro-links"
+        style={{
+          color: 'var(--color-text-meta)',
+          transition: 'var(--transition-theme)',
+        }}
+      >
+        <span>Get in touch:</span>
+        <a
+          href="https://www.linkedin.com/in/sai-vidyasri-giridharan-a98270146/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="intro-link"
+        >
+          LinkedIn
+        </a>
+        <a href="mailto:vidya1997@gmail.com" className="intro-link">
+          Email
+        </a>
+        <a
+          href="https://github.com/saividyasri-g"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="intro-link"
+        >
+          GitHub
+        </a>
+        <a
+          href="https://www.instagram.com/imafartisttoo/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="intro-link"
+        >
+          Instagram
+        </a>
+      </nav>
     </div>
   )
 }
