@@ -194,7 +194,7 @@ function IconCard({
       </div>
       <div
         style={{
-          fontSize: 'var(--text-sm)',
+          fontSize: 'var(--text-base)',
           lineHeight: 1.6,
           fontWeight: 400,
           color: 'var(--color-text-secondary)',
@@ -245,7 +245,7 @@ function ValueCard({
       </div>
       <div
         style={{
-          fontSize: 'var(--text-sm)',
+          fontSize: 'var(--text-base)',
           lineHeight: 1.6,
           fontWeight: 400,
           color: 'var(--color-text-secondary)',
@@ -267,32 +267,6 @@ const bio: React.CSSProperties = {
   transition: 'var(--transition-theme)',
 }
 
-const aboutDescription = (
-  <>
-    <p style={{ margin: 0 }}>
-      Product Designer based in San Francisco Bay Area.
-    </p>
-    <p style={{ margin: 'var(--space-1) 0 0' }}>
-      Get in touch via{' '}
-      <a
-        href="https://www.linkedin.com/in/sai-vidyasri-giridharan-a98270146/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-link"
-      >
-        LinkedIn
-      </a>
-      {' '}or{' '}
-      <a
-        href="mailto:vidya1997@gmail.com"
-        className="text-link"
-      >
-        email
-      </a>
-      .
-    </p>
-  </>
-)
 
 export default function About() {
   const [toolkitHover, setToolkitHover] = useState<number | null>(null)
@@ -317,9 +291,12 @@ export default function About() {
           }}
         >
           <div className="index-layout">
-            <PageEntry>
-              <IntroColumn title="About" description={aboutDescription} />
-            </PageEntry>
+            <div className="index-intro">
+              <PageEntry>
+                <h1 className="sr-only">About</h1>
+                <IntroColumn />
+              </PageEntry>
+            </div>
 
             <div>
               <Reveal>
@@ -346,7 +323,7 @@ export default function About() {
                       <span
                         style={{
                           fontFamily: 'var(--font-sans)',
-                          fontSize: 'var(--text-sm)',
+                          fontSize: 'var(--text-base)',
                           fontWeight: 300,
                           lineHeight: 1.5,
                           color: 'var(--color-text-meta)',
@@ -358,7 +335,7 @@ export default function About() {
                       <span
                         style={{
                           fontFamily: 'var(--font-sans)',
-                          fontSize: 'var(--text-sm)',
+                          fontSize: 'var(--text-base)',
                           fontWeight: 300,
                           lineHeight: 1.5,
                           color: 'var(--color-text-meta)',

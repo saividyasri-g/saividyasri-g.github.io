@@ -91,10 +91,10 @@ function Caption({ project, hovered }: { project: Project; hovered: boolean }) {
     <div
       style={{
         marginTop: 'var(--space-3)',
-        fontSize: 'var(--text-sm)',
+        fontSize: 'var(--text-base)',
         fontWeight: 400,
-        lineHeight: 'var(--leading-flat)',
-        letterSpacing: 'var(--tracking-small)',
+        lineHeight: 'var(--leading-body)',
+        letterSpacing: 'var(--tracking-body)',
       }}
     >
       <span

@@ -798,6 +798,12 @@ a { text-decoration: none; }
   gap: var(--index-intro-gap);
 }
 
+.index-intro {
+  position: sticky;
+  top: calc(var(--top-bar-height) + var(--space-6));
+  align-self: start;
+}
+
 .index-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -828,6 +834,10 @@ a { text-decoration: none; }
     gap: var(--index-row-gap);
   }
 
+  .index-intro {
+    position: static;
+  }
+
   .index-grid {
     grid-template-columns: 1fr;
   }
@@ -849,4 +859,43 @@ a { text-decoration: none; }
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: var(--radius-md);
+}
+
+/* ─── Screen-reader-only ───────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── Intro contact row ────────────────────────────────── */
+.intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-2) 0 0;
+}
+
+.intro-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--duration-hover) var(--ease-standard);
+}
+
+.intro-link:hover {
+  color: var(--color-accent);
+}
+
+.intro-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }

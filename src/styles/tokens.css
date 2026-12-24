@@ -193,7 +193,7 @@
   /* Type scale */
   --text-xs: var(--primitive-size-12);
   --text-sm: var(--primitive-size-14);
-  --text-base: var(--primitive-size-16);
+  --text-base: var(--primitive-size-15);
   --text-md: var(--primitive-size-18);
   --text-lg: var(--primitive-size-20);
   --text-xl: var(--primitive-size-24);

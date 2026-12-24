@@ -41,9 +41,12 @@ export default function Home() {
           }}
         >
           <div className="index-layout">
-            <PageEntry>
-              <IntroColumn />
-            </PageEntry>
+            <div className="index-intro">
+              <PageEntry>
+                <h1 className="sr-only">Sai Vidyasri Giridharan {'—'} Product Designer</h1>
+                <IntroColumn />
+              </PageEntry>
+            </div>
 
             <div className="index-grid">
               {gridProjects.map((project, i) => (

@@ -63,7 +63,7 @@ function ExperimentCard({ experiment }: { experiment: Experiment }) {
       <div style={{ marginTop: 'var(--space-3)' }}>
         <span
           style={{
-            fontSize: 'var(--text-sm)',
+            fontSize: 'var(--text-base)',
             fontWeight: 400,
             lineHeight: 'var(--leading-flat)',
             letterSpacing: 'var(--tracking-small)',
@@ -76,7 +76,7 @@ function ExperimentCard({ experiment }: { experiment: Experiment }) {
         <span style={{ color: 'var(--color-text-faint)' }}>·</span>{' '}
         <span
           style={{
-            fontSize: 'var(--text-sm)',
+            fontSize: 'var(--text-base)',
             fontWeight: 400,
             lineHeight: 'var(--leading-flat)',
             letterSpacing: 'var(--tracking-small)',
@@ -111,35 +111,6 @@ function ExperimentCard({ experiment }: { experiment: Experiment }) {
   )
 }
 
-const labDescription = (
-  <>
-    <p style={{ margin: 0 }}>
-      In-progress experiments, agents I've built through AI-assisted coding,
-      and a few things I make by hand.
-    </p>
-    <p style={{ margin: 'var(--space-1) 0 0' }}>
-      See my work on{' '}
-      <a
-        href="https://github.com/saividyasri-g"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-link"
-      >
-        Github
-      </a>
-      {' '}and{' '}
-      <a
-        href="https://www.instagram.com/imafartisttoo/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-link"
-      >
-        Instagram
-      </a>
-      .
-    </p>
-  </>
-)
 
 export default function Lab() {
   return (
@@ -160,9 +131,12 @@ export default function Lab() {
           }}
         >
           <div className="index-layout">
-            <PageEntry>
-              <IntroColumn title="Laboratory" description={labDescription} />
-            </PageEntry>
+            <div className="index-intro">
+              <PageEntry>
+                <h1 className="sr-only">Lab</h1>
+                <IntroColumn />
+              </PageEntry>
+            </div>
 
             <div className="masonry-grid">
               <div className="masonry-col">
