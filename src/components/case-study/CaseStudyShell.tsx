@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import TopBar from '../layout/TopBar'
 import MediaCard from '../ui/MediaCard'
 import PageEntry from '../motion/PageEntry'
@@ -42,19 +42,6 @@ export default function CaseStudyShell({
   hero,
   children,
 }: CaseStudyShellProps) {
-  const topBarSentinelRef = useRef<HTMLDivElement>(null)
-  const [outlineRevealed, setOutlineRevealed] = useState(false)
-  useEffect(() => {
-    const el = topBarSentinelRef.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => setOutlineRevealed(!entry.isIntersecting),
-      { threshold: 0 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-
   return (
     <div
       style={{
@@ -66,7 +53,6 @@ export default function CaseStudyShell({
       }}
     >
       <TopBar showThemeToggle={false} breadcrumb={title ? { label: title } : undefined} />
-      <div ref={topBarSentinelRef} aria-hidden style={{ height: 0 }} />
       <div
         style={{
           maxWidth: '1800px',
@@ -77,14 +63,7 @@ export default function CaseStudyShell({
       >
 
         <div className="case-study-layout">
-          <div
-            className="case-study-rail"
-            style={{
-              opacity: outlineRevealed ? 1 : 0,
-              visibility: outlineRevealed ? 'visible' : 'hidden',
-              transition: 'opacity 240ms ease-out, visibility 240ms',
-            }}
-          >
+          <div className="case-study-rail">
             <Outline items={outline} />
           </div>
 
