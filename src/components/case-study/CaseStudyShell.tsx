@@ -33,6 +33,7 @@ interface CaseStudyShellProps {
   topMedia?: ReactNode
   /* Alt text for topMedia when it's a bare <img>. Only used if topMedia is a string src. */
   meta?: MetaItem[]
+  belowMeta?: ReactNode
   /* Legacy hero prop for pages not yet migrated to the structured top block.
      Rendered directly above `children`, unchanged from the old pattern.
      Ignored when `title` is present. */
@@ -60,6 +61,7 @@ export default function CaseStudyShell({
   description,
   topMedia,
   meta,
+  belowMeta,
   hero,
   children,
 }: CaseStudyShellProps) {
@@ -103,7 +105,7 @@ export default function CaseStudyShell({
           <div ref={topBarSentinelRef} aria-hidden style={{ height: 0 }} />
 
           {title ? (
-            <TopBlock title={title} tags={tags} overview={overview} impact={impact} description={description} topMedia={topMedia} meta={meta} />
+            <TopBlock title={title} tags={tags} overview={overview} impact={impact} description={description} topMedia={topMedia} meta={meta} belowMeta={belowMeta} />
           ) : (
             hero
           )}
@@ -134,6 +136,7 @@ interface TopBlockProps {
   description?: ReactNode
   topMedia?: ReactNode
   meta?: MetaItem[]
+  belowMeta?: ReactNode
 }
 
 /*
@@ -142,56 +145,61 @@ interface TopBlockProps {
  * outline section starts. Not itself a scroll target; sits above the first
  * `<section id="...">` in the page body.
  */
-function TopBlock({ title, tags, overview, impact, description, topMedia, meta }: TopBlockProps) {
+function TopBlock({ title, tags, overview, impact, description, topMedia, meta, belowMeta }: TopBlockProps) {
   return (
     <div style={{ marginBottom: 'var(--space-16)' }}>
-      <h1
-        style={{
-          fontSize: 'var(--text-xl)',
-          lineHeight: 1.2,
-          fontWeight: 600,
-          color: 'var(--color-text-title)',
-          margin: `0 0 ${tags && tags.length > 0 ? 'var(--space-2)' : 'var(--space-5)'}`,
-          transition: 'var(--transition-theme)',
-        }}
-      >
-        {title}
-      </h1>
-
-      {tags && tags.length > 0 && (
-        <div
-          className="case-study-top-tags"
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 'var(--space-4)',
-            marginTop: 'var(--space-2)',
-            marginBottom: 'var(--space-5)',
-          }}
-        >
-          {tags.map(tag => (
-            <span key={tag} className="case-study-eyebrow" style={{ ...eyebrowStyle, marginBottom: 0 }}>
-              {tag}
-            </span>
-          ))}
-        </div>
-      )}
-
-      {description && (
-        <div style={{ ...pStyle, margin: '0 0 var(--space-5)' }}>{description}</div>
-      )}
-
       {topMedia && (
         <MediaCard
           style={{ marginBottom: 'var(--space-5)', padding: 0 }}
-          /* 16:10 inner surface — matches the ProjectCard image slot on Home
-             so the case-study placeholder reads as the same "big card image"
-             visual, at full main-column width. Padding zeroed on case-study
-             pages so the thumbnail sits edge-to-edge inside the shell. */
           innerStyle={{ position: 'relative', aspectRatio: '16 / 10', border: 'none' }}
         >
           {topMedia}
         </MediaCard>
+      )}
+
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'baseline',
+          justifyContent: 'space-between',
+          gap: 'var(--space-4)',
+          marginBottom: 'var(--space-4)',
+        }}
+      >
+        <h1
+          style={{
+            fontSize: 'var(--text-xl)',
+            lineHeight: 1.2,
+            fontWeight: 600,
+            color: 'var(--color-text-title)',
+            margin: 0,
+            transition: 'var(--transition-theme)',
+          }}
+        >
+          {title}
+        </h1>
+
+        {tags && tags.length > 0 && (
+          <div
+            className="case-study-top-tags"
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 'var(--space-4)',
+              flexShrink: 0,
+            }}
+          >
+            {tags.map(tag => (
+              <span key={tag} className="case-study-eyebrow" style={{ ...eyebrowStyle, marginBottom: 0 }}>
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {description && (
+        <div style={{ ...pStyle, margin: '0 0 var(--space-10)' }}>{description}</div>
       )}
 
       {(overview || impact) && (
@@ -234,6 +242,12 @@ function TopBlock({ title, tags, overview, impact, description, topMedia, meta }
               <p style={{ ...pStyle, margin: 0 }}>{item.value}</p>
             </div>
           ))}
+        </div>
+      )}
+
+      {belowMeta && (
+        <div style={{ marginTop: 'var(--space-5)' }}>
+          {belowMeta}
         </div>
       )}
     </div>
