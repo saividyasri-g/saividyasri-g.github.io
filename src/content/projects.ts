@@ -6,7 +6,7 @@
  *   video → /<slug>/preview.mp4
  *   image → /<slug>/thumb.webp
  *
- * Produce those with ./scripts/encode-media.sh — see BUILD-STEPS.md Phase 1.
+ * Produce those with ./scripts/encode-media.sh.
  */
 
 /** Caption text. Appears as `{title} / {status} {year}`. */
