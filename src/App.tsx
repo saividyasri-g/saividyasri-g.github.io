@@ -1,10 +1,9 @@
 import { useEffect } from 'react'
-import { HashRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { HashRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import { ThemeProvider } from './context/ThemeContext'
 import Home from './pages/Home'
 import Lab from './pages/Lab'
 import HeroMotoCorp from './pages/hmc'
-import MultiStakeholder from './pages/multi-stakeholder'
 import Marketplace from './pages/marketplace'
 import Fidelity from './pages/fidelity'
 import FidelityScroll from './pages/fidelity-scroll'
@@ -32,7 +31,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/lab" element={<Lab />} />
           <Route path="/hmc" element={<HeroMotoCorp />} />
-          <Route path="/multi-stakeholder" element={<MultiStakeholder />} />
+          <Route path="/multi-stakeholder" element={<Navigate to="/" replace />} />
           <Route path="/marketplace" element={<Marketplace />} />
           <Route path="/fidelity" element={<Fidelity />} />
           <Route path="/fidelity-scroll" element={<FidelityScroll />} />
