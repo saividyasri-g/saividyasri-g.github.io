@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ThemeProvider } from './context/ThemeContext'
-import ReturnScreensaver from './components/effects/ReturnScreensaver'
 import useReducedMotion from './hooks/useReducedMotion'
 import Home from './pages/Home'
 import Lab from './pages/Lab'
@@ -63,7 +62,6 @@ export default function App() {
     <ThemeProvider>
       <HashRouter>
         <ScrollToTop />
-        <ReturnScreensaver />
         <AnimatedRoutes />
       </HashRouter>
     </ThemeProvider>
