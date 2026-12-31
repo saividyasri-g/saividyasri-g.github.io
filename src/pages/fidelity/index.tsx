@@ -45,7 +45,7 @@ function Problem1Annotations() {
         {
           problem: 'Users carried context across multiple modals and tabs',
           description: 'Recalling a manager name from earlier in the path meant navigating back to the modal that held it.',
-          cost: 'Repeated navigation for a single review, and the risk of filing against the wrong associate.',
+          cost: 'Repeated navigation for a single review',
         },
       ]}
     />
@@ -132,7 +132,7 @@ export default function Fidelity() {
       title="Incident Supervision Workbench"
       tags={['Enterprise', 'Compliance', 'Shipped • 2024']}
       overview="A legacy vendor tool that Fidelity managers used to review incidents flagged against their associates and file supervision reports was being migrated to a low-code platform. Each incident was linked to a manager, not to the associate who caused it. For example, with one manager in between (user → manager → associate), the user needed about 7 clicks to reach the associate. And every additional level of management added more clicks."
-      impact="I redesigned the path from an incident to the associate responsible by convincing the dev team to resolve the supervision chain in the query, rather than making users click through each level. This reduced the path from about 7 clicks to 2. User testing revealed the new interaction was hard to discover, so I made it discoverable at the cost of one extra click, to avoid additional dev time."
+      impact="I redesigned the path from an incident to the associate responsible by resolving the supervision chain in the query, rather than making users click through each level. This reduced the path from about 7 clicks to 2 in the prototype. User testing revealed the new interaction was hard to discover, so I made it discoverable at the cost of one extra click, to avoid additional dev time."
       topMedia={
         <video
           src="/fidelity/fid-thumbnail.mp4"
@@ -257,10 +257,10 @@ export default function Fidelity() {
             <section id="why-it-mattered" style={sectionStyle}>
               <Block
                 eyebrow="Problem discovery"
-                header=" I ran contextual inquiries to learn the user behaviour and pain points of this legacy vendor tool."
+                header="I learned how people used this legacy vendor tool through walkthroughs."
               >
                 <p style={{ ...pStyle, margin: 0 }}>
-                  Coming in with the no domain knowledge, I struggled to understand what the tool did. I worked with the business analysts to gather the training modules and documentation, which taught me the functions but not how people actually used them. I ran interviews in person with 5 participants (Managers and Supervisory Principals) observing them complete real reviews in the vendor tool.
+                  Coming in with the no domain knowledge, I struggled to understand what the tool did. I worked with the business analysts to gather the training modules and documentation, which taught me the functions but not how people actually used them. I watched managers present the vendor tool over screenshare, and the analysts and product owner walk through its use cases.
                 </p>
                 <div style={{ marginTop: 'var(--space-8)' }}>
                   <DiagramSection
@@ -483,15 +483,15 @@ export default function Fidelity() {
               <SectionDivider label="Impact" />
               <h2 style={h2Style}>I tested the concept before development, because rebuilding a legacy tool meant users already had habits.</h2>
               <p style={{ ...pStyle, marginTop: '-8px' }}>
-                I ran concept testing with five managers across levels of the supervision chain to test usability, intuitivity and measure the metrics against baseline.
+                I ran concept testing with five participants to test usability and compare the path against the old tool.
               </p>
               <div style={{ marginTop: 'var(--space-8)', background: '#fff', borderRadius: 'var(--radius-card)', padding: 'var(--space-5)' }}>
                 <ZoomableImage src="/fidelity/concept-testing.png" alt="Concept testing" style={{ display: 'block', width: '100%' }} />
               </div>
               <div className="annotation-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-5)', marginTop: 'var(--space-8)' }}>
                 {[
-                  { title: '7 to 3 clicks', description: 'clicks to file one supervision report (task) on an associate' },
-                  { title: '5-7 min → ~2 min', description: 'task completion time, tested across levels of the chain' },
+                  { title: '7 to 3 clicks', description: 'clicks to reach Start Review for one associate' },
+                  { title: '5-7 min → ~2 min', description: 'time to reach Start Review, timed with analysts and internal testers' },
                   { title: '5/5 task success', description: 'all participants completed the task' },
                 ].map((metric, i) => (
                   <div
