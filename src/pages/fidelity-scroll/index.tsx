@@ -1,88 +1,57 @@
-import {
-  CaseStudyShell,
-  sectionStyle,
-  pStyle,
-  Block,
-  SectionDivider,
-  ZoomableImage,
-} from '../../components/case-study'
+import type { ReactNode } from 'react'
+import { CaseStudyShell, sectionStyle, h2Style, eyebrowStyle, ZoomableImage } from '../../components/case-study'
 import Reveal from '../../components/motion/Reveal'
+import { ClickWalkthrough, Clip, LevelGrowth, LinkDiagram, PathComparison } from './visuals'
+import './fidelity-scroll.css'
 
 const outlineItems = [
-  { id: 'context',              label: 'Context' },
-  { id: 'research',     label: 'Research' },
-  { id: 'problem-discovery',    label: 'Problem discovery' },
-  { id: 'solution-exploration', label: 'Solution exploration' },
-  { id: 'constraints-pivots',   label: 'Constraints and pivots' },
-  { id: 'final-solution',       label: 'Final solution' },
-  { id: 'testing',    label: 'Testing & Impact' },
-  { id: 'reflection',           label: 'Learnings' },
+  { id: 'problem', label: 'Problem' },
+  { id: 'cost', label: 'Cost' },
+  { id: 'cause', label: 'Cause' },
+  { id: 'decisions', label: 'Decisions' },
+  { id: 'testing', label: 'Testing' },
+  { id: 'outcome', label: 'Outcome' },
+  { id: 'reflection', label: 'Reflection' },
 ]
 
-/* ── Inline helpers ───────────────────────────────────── */
+/* ── Layout helpers ───────────────────────────────────── */
 
-/** Dashed-outline placeholder for images/videos that aren't wired yet.
- *  Same dashed SVG treatment used by the metric/learning cards. */
-function MediaPlaceholder({ label, aspectRatio = '16 / 9' }: { label: string; aspectRatio?: string }) {
+function Section({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   return (
-    <div
-      style={{
-        background: 'var(--color-surface-card)',
-        backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3e%3crect width='100%25' height='100%25' fill='none' rx='10' ry='10' stroke='%23BEC1C3' stroke-width='0.6' stroke-dasharray='2%2c2'/%3e%3c/svg%3e")`,
-        borderRadius: 'var(--radius-card)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        aspectRatio,
-        color: 'var(--color-text-secondary)',
-        fontSize: 'var(--text-sm)',
-        fontStyle: 'italic',
-        textAlign: 'center',
-        padding: 'var(--space-5)',
-        transition: 'var(--transition-theme)',
-      }}
-    >
-      {label}
+    <section id={id} style={sectionStyle}>
+      <span className="case-study-eyebrow" style={eyebrowStyle}>{label}</span>
+      {children}
+    </section>
+  )
+}
+
+/** One idea: a header that carries the point, a line or two, one visual. */
+function Beat({ header, body, children }: { header: string; body?: string; children?: ReactNode }) {
+  return (
+    <Reveal className="fid-beat">
+      <h2 style={h2Style}>{header}</h2>
+      {body && <p className="fid-beat__body">{body}</p>}
+      {children}
+    </Reveal>
+  )
+}
+
+function Stat({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="fid-stat">
+      <p className="fid-stat__value">{value}</p>
+      <p className="fid-caption">{label}</p>
     </div>
   )
 }
 
-const captionStyle: React.CSSProperties = {
-  ...pStyle,
-  fontSize: 'var(--text-sm)',
-  fontStyle: 'italic',
-  color: 'var(--color-text-meta)',
-  margin: 'var(--space-2) 0 0',
-}
-
-const findingCardEyebrow: React.CSSProperties = {
-  display: 'block',
-  marginBottom: 'var(--space-2)',
-  fontFamily: 'var(--font-eyebrow)',
-  fontSize: 'var(--text-xs)',
-  fontWeight: 500,
-  letterSpacing: 'var(--tracking-badge-label)',
-  textTransform: 'uppercase',
-  color: 'var(--color-text-eyebrow)',
-  transition: 'var(--transition-theme)',
-}
-
-const findingCardHeader: React.CSSProperties = {
-  margin: '0 0 8px',
-  fontSize: 'var(--text-base)',
-  fontWeight: 400,
-  lineHeight: 1.2,
-  color: 'var(--color-text-body)',
-  transition: 'var(--transition-theme)',
-}
-
-const findingCardDesc: React.CSSProperties = {
-  fontSize: 'var(--text-sm)',
-  fontWeight: 300,
-  lineHeight: 1.6,
-  color: 'var(--color-text-secondary)',
-  margin: 0,
-  transition: 'var(--transition-theme)',
+function Note({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="fid-note">
+      <h3 className="fid-note__title">{title}</h3>
+      <p className="fid-caption">{children}</p>
+    </div>
+  )
 }
 
 /* ── Page ─────────────────────────────────────────────── */
@@ -92,326 +61,149 @@ export default function FidelityScroll() {
     <CaseStudyShell
       outline={outlineItems}
       title="Incident Supervision Workbench"
-      tags={['Supervisory Workstation']}
+      tags={['Fidelity Investments']}
+      description="I redesigned how managers at Fidelity get from a flagged incident to a supervision review, taking the path from 7 clicks to 3. Screens are simplified recreations; the original interfaces are confidential."
       topMedia={
         <img
           src="/fidelity/casestudy-thumbnail.png"
-          alt="Incident Supervisor Tool — dashboard overview"
+          alt="Redesigned Supervisory Workstation showing the incident overview"
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       }
+      meta={[
+        { label: 'My Role', value: 'Sole UX Designer' },
+        { label: 'Team', value: 'Product Manager, Business Analysts, Engineering' },
+        { label: 'Duration', value: '6 weeks (2023)' },
+      ]}
     >
-              {/* ════════════════════════════════════════ */}
-              {/* 1. CONTEXT                              */}
-              {/* ════════════════════════════════════════ */}
-              <Reveal>
-              <section id="context" style={sectionStyle}>
-                <Block
-                  eyebrow="Context"
-                  header="A legacy vendor tool, used by managers to review incidents flagged against their associates, was moving to a new platform."
-                >
-                  <div className="media-card">
-                    <ZoomableImage
-                      src="/fidelity/vendor-tool.png"
-                      alt="Supervisory Workstation on the legacy vendor platform"
-                      style={{ display: 'block', width: '100%' }}
-                    />
-                  </div>
-                  <p style={captionStyle}>
-                    This dated workbench tool is used by 4,000+ employees daily as a compliance task.
-                  </p>
-                  <p style={{ ...pStyle, marginTop: 'var(--space-5)', fontWeight: 500, color: 'var(--color-text-title)' }}>
-                    …It was being rebuilt on a low-code platform with lighter front-end engineering.
-                  </p>
-                  <p style={pStyle}>
-                    The redesign was limited to 1. design layout 2. data presentation within big structures 3. no new analysis.
-                  </p>
-                </Block>
-              </section>
-              </Reveal>
+      <Section id="problem" label="Problem">
+        <Beat
+          header="Starting one review took 7 clicks."
+          body="When an incident is flagged, a manager finds the associate responsible and starts a supervision review. This is that path in the old tool, with one manager in between."
+        >
+          <ClickWalkthrough />
+        </Beat>
+      </Section>
 
-              {/* ════════════════════════════════════════ */}
-              {/* 2. RESEARCH                             */}
-              {/* ════════════════════════════════════════ */}
-              <Reveal>
-              <section id="research" style={sectionStyle}>
-                <Block
-                  eyebrow="Research methods"
-                  header="I worked through the database and query layer to understand what the workbench's interface structure would allow."
-                >
-                  {/* 2-column layout matching Figma: body left, methods grid right. */}
-                  <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 'var(--space-6)', alignItems: 'start' }}>
-                    <p style={{ ...pStyle, margin: 0 }}>
-                      I led stakeholder interviews and walkthroughs to observe and understand how users used the tool. I looked into query layers in the database, to learn what each data point meant.
-                    </p>
-                    <div>
-                      <div
-                        style={{
-                          background: 'var(--color-surface-card)',
-                          border: '0.4px solid var(--color-border-hair)',
-                          borderRadius: 'var(--radius-card)',
-                          padding: 'var(--space-1)',
-                          display: 'grid',
-                          gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-                          gridTemplateRows: 'repeat(2, minmax(0, 1fr))',
-                          gap: 'var(--space-1)',
-                          aspectRatio: '4 / 3',
-                          transition: 'var(--transition-theme)',
-                        }}
-                      >
-                        {[
-                          { label: 'observational walkthroughs', highlight: true, col: '1', row: '1' },
-                          { label: 'querying dbs, tool materials, PDs', highlight: true, col: '1', row: '2' },
-                          { label: 'stakeholder interviews', highlight: false, col: '2', row: '1 / span 2' },
-                        ].map(m => (
-                          <div
-                            key={m.label}
-                            style={{
-                              gridColumn: m.col,
-                              gridRow: m.row,
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              textAlign: 'center',
-                              padding: 'var(--space-2)',
-                              borderRadius: 'var(--radius-card)',
-                              background: m.highlight ? 'var(--color-highlight-bg)' : 'var(--color-surface-sidebar)',
-                              color: 'var(--color-text-secondary)',
-                              fontSize: 'var(--text-xs)',
-                              lineHeight: 1.3,
-                              transition: 'var(--transition-theme)',
-                            }}
-                          >
-                            {m.label}
-                          </div>
-                        ))}
-                      </div>
-                      <p style={captionStyle}>
-                        Hover to see process notes — I can't share the process artefacts.
-                      </p>
-                    </div>
-                  </div>
-                </Block>
-              </section>
-              </Reveal>
+      <Section id="cost" label="Cost">
+        <Beat
+          header="Reaching a review took 5 to 7 minutes, before the review began."
+          body="The time went on opening screens, closing modals and scrolling to find a name."
+        >
+          <div className="fid-stats">
+            <Stat value="5–7 min" label="to reach Start review, timed with analysts and internal testers" />
+            <Stat value="~4,000" label="managers and Supervisory Principals using the tool" />
+            <Stat value="4,000+ hours" label="a year spent reaching reviews, estimated" />
+          </div>
+          <p className="fid-caption">
+            The number of users is approximate. The yearly figure assumes each of them starts one review a month.
+          </p>
+        </Beat>
 
-              {/* ════════════════════════════════════════ */}
-              {/* 3. PROBLEM DISCOVERY                    */}
-              {/* ════════════════════════════════════════ */}
-              <Reveal>
-              <section id="problem-discovery" style={sectionStyle}>
-                <Block
-                  eyebrow="Problem discovery"
-                  header="Supervision had levels of hierarchy and that impacted the user experience."
-                >
-                  <p style={pStyle}>
-                    Users with deeper supervision hierarchy navigated through increasing # of screens of no value to reach the associate who caused the incident. Investigating an incident back to an associate (in the process of monitoring) was tedious.
-                  </p>
-                  <MediaPlaceholder label="Video — click-through pain across supervision levels" />
-                  <p style={captionStyle}>
-                    Some users took about 7 clicks, time increasing with the loading time on each screen.
-                  </p>
-                </Block>
-              </section>
-              </Reveal>
+        <Beat
+          header="Every level of managers added another modal."
+          body="The most senior people had the longest path. The tool was being rebuilt, and keeping this path would have carried it into the replacement."
+        >
+          <LevelGrowth />
+        </Beat>
+      </Section>
 
-              {/* ════════════════════════════════════════ */}
-              {/* 4. SOLUTION EXPLORATION                 */}
-              {/* ════════════════════════════════════════ */}
-              <Reveal>
-              <section id="solution-exploration" style={sectionStyle}>
-                <Block
-                  eyebrow="Solution exploration"
-                  header="I proposed a prototype where the incident to an associate is direct with no click."
-                >
-                  <p style={pStyle}>
-                    Selecting an incident would surface the responsible associate immediately, without stepping through the managers in between.
-                  </p>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)', marginTop: 'var(--space-2)' }}>
-                    <div>
-                      <MediaPlaceholder label="Instead of this — image" />
-                      <p style={captionStyle}>Instead of this.</p>
-                    </div>
-                    <div>
-                      <div className="media-card">
-                        <video
-                          src="/fidelity/exploration.mp4"
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
-                          style={{ display: 'block', width: '100%', borderRadius: 'var(--radius-sm)' }}
-                        />
-                      </div>
-                      <p style={captionStyle}>Two-panel tables on the left show details on the right.</p>
-                    </div>
-                  </div>
-                </Block>
-              </section>
-              </Reveal>
+      <Section id="cause" label="Cause">
+        <Beat
+          header="The tool linked each incident to a manager, so users had to find the associate themselves."
+          body="I watched managers, analysts and the product owner walk through the tool, then requested database access. Each screen matched one step in the data."
+        >
+          <LinkDiagram />
+        </Beat>
+      </Section>
 
-              {/* ════════════════════════════════════════ */}
-              {/* 5. CONSTRAINTS AND PIVOTS               */}
-              {/* ════════════════════════════════════════ */}
-              <Reveal>
-              <section id="constraints-pivots" style={sectionStyle}>
-                <Block
-                  eyebrow="Constraints and pivots"
-                  header="The PM and dev team flagged two constraints: technical feasibility and compliance."
-                >
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)', marginTop: 'var(--space-2)' }}>
-                    {[
-                      {
-                        n: '#1',
-                        header: "PowerApps couldn't handle a load of 100s–200s associates on the table.",
-                        caption: "A Supervisory Principal's first click would return 100s of associate records, which would increase the page loading time.",
-                      },
-                      {
-                        n: '#2',
-                        header: 'The manager who owns the incident has to be included for compliance audit.',
-                        caption: 'Removing the owning manager and reporting manager from the audit would violate the compliance requirement.',
-                      },
-                    ].map(c => (
-                      <div
-                        key={c.n}
-                        style={{
-                          display: 'grid',
-                          gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
-                          gap: 'var(--space-6)',
-                          alignItems: 'start',
-                        }}
-                      >
-                        <div style={{ paddingTop: 'var(--space-2)' }}>
-                          <span style={findingCardEyebrow}>{c.n}</span>
-                          <p style={{ ...findingCardHeader, margin: 0 }}>{c.header}</p>
-                        </div>
-                        <div>
-                          <MediaPlaceholder label={`Constraint ${c.n} — supporting image`} aspectRatio="4 / 3" />
-                          <p style={captionStyle}>{c.caption}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </Block>
-              </section>
-              </Reveal>
+      <Section id="decisions" label="Decisions">
+        <Beat
+          header="First, I proposed showing the associate as soon as an incident was selected."
+        >
+          <Clip
+            src="/fidelity/exploration.mp4"
+            poster="/fidelity/exploration-poster.webp"
+            label="First concept: selecting an incident lists the associates responsible, each with a Start review button"
+          />
+          <div className="fid-notes fid-notes--two">
+            <Note title="The report has to name the managers">
+              The developer pointed out that a supervision report records who was accountable.
+            </Note>
+            <Note title="One click could load hundreds of rows">
+              I realized a senior user&rsquo;s first click would slow PowerApps, the platform the tool was moving to.
+            </Note>
+          </div>
+        </Beat>
 
-              {/* ════════════════════════════════════════ */}
-              {/* 6. FINAL SOLUTION                       */}
-              {/* ════════════════════════════════════════ */}
-              <Reveal>
-              <section id="final-solution" style={sectionStyle}>
-                <Block
-                  eyebrow="Final solution"
-                  header="I pivoted to a solution that shows the incident and its owning manager together with no click, leaving the associate one click away."
-                >
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)', marginTop: 'var(--space-2)' }}>
-                    {[
-                      'Showing the owning manager satisfies the compliance audit.',
-                      'Selecting the manager opens the associate incidents on a new page.',
-                      "Filters let the user move to another manager's incidents without going back and forth. Loading the new page on Filter → Apply keeps the row count within what PowerApps can carry.",
-                    ].map((caption, i) => (
-                      <div key={i}>
-                        <MediaPlaceholder label={`Final solution — step ${i + 1}`} />
-                        <p style={captionStyle}>{caption}</p>
-                      </div>
-                    ))}
-                  </div>
-                </Block>
-              </section>
-              </Reveal>
+        <Beat
+          header="Then I put the associate, their managers and Start Review in one row."
+          body="The chain of managers moved from the clicks into the query."
+        >
+          <ZoomableImage
+            src="/fidelity/final-screen.webp"
+            alt="Final design: a filtered table where each row shows severity, incident, associate, reporting manager, manager, monthly counts and a Start Review button"
+            style={{ display: 'block', width: '100%' }}
+          />
+          <div className="fid-notes">
+            <Note title="Managers are columns">The report keeps its record of who was accountable.</Note>
+            <Note title="Start Review is in the row">Users no longer copy an ID and search for it.</Note>
+            <Note title="Filters limit the rows">Users change manager or incident on the same page.</Note>
+          </div>
+        </Beat>
+      </Section>
 
-              {/* ════════════════════════════════════════ */}
-              {/* 7. TESTING & IMPACT                     */}
-              {/* ════════════════════════════════════════ */}
-              <Reveal>
-              <section id="testing" style={sectionStyle}>
-                <Block
-                  eyebrow="Testing & Impact"
-                  header="Discovering the new interaction was a hiccup."
-                >
-                  <p style={pStyle}>
-                    I ran concept testing with five managers from different levels of the supervision chain, to test usability, to check how readily the new interaction was understood, and to measure against the baseline.
-                  </p>
-                  <div className="media-card" style={{ marginTop: 'var(--space-5)' }}>
-                    <ZoomableImage src="/fidelity/concept-testing.png" alt="Concept testing" style={{ display: 'block', width: '100%' }} />
-                  </div>
-                  <div className="annotation-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-5)', marginTop: 'var(--space-8)' }}>
-                    {[
-                      { title: '7 to 3 clicks', description: 'clicks to file one supervision report (task) on an associate' },
-                      { title: '5-7 min → ~2 min', description: 'task completion time, tested across levels of the chain' },
-                      { title: '5/5 task success', description: 'all participants completed the task' },
-                    ].map((metric, i) => (
-                      <div
-                        key={i}
-                        style={{
-                          borderRadius: 'var(--radius-card)',
-                          background: 'var(--color-surface-card)',
-                          backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3e%3crect width='100%25' height='100%25' fill='none' rx='10' ry='10' stroke='%23BEC1C3' stroke-width='0.6' stroke-dasharray='2%2c2'/%3e%3c/svg%3e")`,
-                          padding: '20px 24px',
-                          transition: 'var(--transition-theme)',
-                        }}
-                      >
-                        <h4
-                          style={{
-                            margin: '0 0 10px',
-                            fontSize: 'var(--text-lg)',
-                            fontWeight: 600,
-                            lineHeight: 1.3,
-                            color: 'var(--color-text-title)',
-                            transition: 'var(--transition-theme)',
-                          }}
-                        >
-                          {metric.title}
-                        </h4>
-                        <p style={{ ...pStyle, margin: 0 }}>{metric.description}</p>
-                      </div>
-                    ))}
-                  </div>
-                </Block>
-              </section>
-              </Reveal>
+      <Section id="testing" label="Testing">
+        <Beat
+          header="3 of 5 participants didn't realize they could select another row."
+          body="I replaced the preselected row with an instruction. It added one click, from 2 to 3, and avoided the development a tooltip needed."
+        >
+          <div className="fid-pair">
+            <figure>
+              <ZoomableImage
+                src="/fidelity/testing-before.webp"
+                alt="First version: the first incident is already selected and its details fill the right panel"
+                style={{ display: 'block', width: '100%' }}
+              />
+              <figcaption>
+                <p className="fid-note__title">First version</p>
+                <p className="fid-caption">The first row was already selected.</p>
+              </figcaption>
+            </figure>
+            <figure>
+              <ZoomableImage
+                src="/fidelity/testing-after.webp"
+                alt="Revised version: no incident is selected and the right panel says to click on a table row to see details"
+                style={{ display: 'block', width: '100%' }}
+              />
+              <figcaption>
+                <p className="fid-note__title">Revised version</p>
+                <p className="fid-caption">The panel says &ldquo;Click on a table row to see details.&rdquo; All 5 participants completed the task.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </Beat>
+      </Section>
 
-              {/* ════════════════════════════════════════ */}
-              {/* 9. REFLECTION (retained, renamed)       */}
-              {/* ════════════════════════════════════════ */}
-              <Reveal>
-              <section id="reflection" style={sectionStyle}>
-                <SectionDivider label="Learnings" />
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-5)' }}>
-                  {[
-                    {
-                      title: 'Questioning the unquestioned revealed more insights',
-                      description: 'I proposed removing the intermediate managers. Checking that against the data model and the platform is what surfaced both the compliance requirement and the load cost. Neither would have come up if I had designed around the existing structure.',
-                    },
-                    {
-                      title: 'Learning the data model empowered my design choices',
-                      description: 'Learning that surfacing associate - reporting manager - owning manager was possible was the breakthrough moment.',
-                    },
-                    {
-                      title: 'Being new to the domain cut both ways',
-                      description: 'Having no compliance background is why I questioned how the data was presented. It is also why I did not know the compliance requirement in supervision record.',
-                    },
-                  ].map((learning, i) => (
-                    <div
-                      key={i}
-                      style={{
-                        background: 'var(--color-surface-card)',
-                        borderRadius: 'var(--radius-card)',
-                        backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3e%3crect width='100%25' height='100%25' fill='none' rx='10' ry='10' stroke='%23BEC1C3' stroke-width='0.6' stroke-dasharray='2%2c2'/%3e%3c/svg%3e")`,
-                        padding: 'var(--space-5)',
-                        transition: 'var(--transition-theme)',
-                      }}
-                    >
-                      <span style={findingCardEyebrow}>#{i + 1}</span>
-                      <p style={findingCardHeader}>{learning.title}</p>
-                      <div style={findingCardDesc}>{learning.description}</div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-              </Reveal>
+      <Section id="outcome" label="Outcome">
+        <Beat
+          header="7 clicks became 3, and the path stays the same length at every level of supervision."
+          body="In prototype testing, reaching a review took about 2 minutes. I measured up to Start Review because the review itself takes longer for some incidents than others."
+        >
+          <PathComparison />
+        </Beat>
+      </Section>
 
+      <Section id="reflection" label="Reflection">
+        <Beat
+          header="I would measure the cost before designing."
+          body="I chose this problem from walkthroughs, with little user data. I would now ask how often managers start a review, how long it takes them, and whether the path had ever caused a mistake."
+        />
+        <Beat
+          header="Proposing to remove the managers is what surfaced the constraints."
+          body="Checking that idea against the data and the platform revealed both the reporting requirement and the load cost. Neither would have come up if I had designed around the existing structure."
+        />
+      </Section>
     </CaseStudyShell>
   )
 }
